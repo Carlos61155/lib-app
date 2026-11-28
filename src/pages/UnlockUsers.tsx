@@ -13,6 +13,7 @@ export default function UnlockUsers() {
   const [readers, setReaders] = useState<Reader[] | null>(null)
   const [selectedReaderId, setSelectedReaderId] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [criteriaMissing, setCriteriaMissing] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; cpf?: string }>({})
   const [loading, setLoading] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -43,9 +44,11 @@ export default function UnlockUsers() {
     setUnlockResult(null)
     setOverdueBlocked(false)
     setConfirmMessage('')
+    setCriteriaMissing(false)
     if (!name && !registrationNumber && !cpf) {
       setFieldErrors({})
-      setError('Informe ao menos um critério de busca.')
+      setError('')
+      setCriteriaMissing(true)
       setReaders(null)
       return
     }
@@ -56,9 +59,11 @@ export default function UnlockUsers() {
     if (Object.keys(nextFieldErrors).length) {
       setFieldErrors(nextFieldErrors)
       setError('')
+      setCriteriaMissing(false)
       setReaders(null)
       return
     }
+    setCriteriaMissing(false)
     setFieldErrors({})
     setLoading(true)
     setError('')
@@ -76,7 +81,7 @@ export default function UnlockUsers() {
     }
   }
 
-  function clear() { setFilters(empty); setReaders(null); setSelectedReaderId(null); setError(''); setFieldErrors({}); setConfirming(false); setConfirmMessage(''); setUnlocked(false); setUnlockResult(null); setOverdueBlocked(false) }
+  function clear() { setFilters(empty); setReaders(null); setSelectedReaderId(null); setError(''); setFieldErrors({}); setConfirming(false); setConfirmMessage(''); setUnlocked(false); setUnlockResult(null); setOverdueBlocked(false); setCriteriaMissing(false) }
 
   async function confirmUnlock() {
     if (!selectedReader) return
@@ -142,8 +147,9 @@ export default function UnlockUsers() {
         {/* TODO(backend): obter motivo do bloqueio e resumo dos atrasos atuais. */}
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#e6e9ef] pt-3"><button type="button" onClick={()=>setSelectedReaderId(null)} className="h-[38px] rounded-[8px] border border-[#c6cedb] bg-white px-4 text-[11px] font-semibold text-[#19294c] transition hover:bg-[#f7f9fc]">Voltar</button><button type="button" onClick={()=>{setConfirming(true);setConfirmMessage('')}} className="h-[38px] rounded-[8px] bg-[#315bbd] px-5 text-[11px] font-semibold text-white transition hover:bg-[#294fa9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315bbd]/30">Desbloquear</button></div>
       </article>
-    </section> : <section aria-live="polite" className={`mt-4 ${pageCardClass}`}>
-      {readers?.length ? <><h2 className="mb-2 px-2 text-[12px] font-bold text-[#19294c]">Leitores bloqueados encontrados</h2><div className="overflow-x-auto"><table className="w-full min-w-[640px] border-collapse text-left text-[11px] text-[#19294c]"><thead><tr className="bg-[#f1f3f7] text-[9px] font-medium uppercase text-[#8792a5]"><th className="px-3 py-2">Nome</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Matrícula</th><th className="px-3 py-2">Data de bloqueio</th><th aria-label="Selecionar leitor"/></tr></thead><tbody>{readers.map(reader=>{const isSelected=selectedReaderId===`${reader.type}-${reader.id}`;return <tr key={`${reader.type}-${reader.id}`} className={`border-b border-[#c6cedb] last:border-0 ${isSelected?'bg-[#eef3ff]':'hover:bg-[#fafbfe]'}`}><td className="px-3 py-3 font-semibold">{reader.name}</td><td className="px-3 py-3">{reader.type==='STUDENT'?'aluno':'professor'}</td><td className="px-3 py-3">{reader.registrationNumber}</td><td className="px-3 py-3">{reader.blockedAt ? new Intl.DateTimeFormat('pt-BR').format(new Date(reader.blockedAt)) : '—'}</td><td className="px-3 py-3 text-right"><button type="button" aria-pressed={isSelected} onClick={()=>setSelectedReaderId(isSelected?null:`${reader.type}-${reader.id}`)} className="inline-flex items-center gap-1 rounded px-1 py-1 text-[10px] font-semibold text-[#315bbd] transition hover:bg-[#eef3ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315bbd]/30">{isSelected?'selecionado':'selecionar'}<ChevronRight aria-hidden="true" className="size-3.5"/></button></td></tr>})}</tbody></table></div></>
+    </section> : <section aria-live="polite" className={`mt-4 ${pageCardClass} ${criteriaMissing?'border border-dashed border-[#c6cedb]':''}`}>
+      {criteriaMissing ? <div className="flex min-h-[170px] flex-col items-center justify-center px-4 py-8 text-center"><span className="mb-3 flex size-10 items-center justify-center rounded-full bg-[#eef3ff] text-[#315bbd]"><Info aria-hidden="true" className="size-5"/></span><h2 className="text-[13px] font-bold text-[#19294c]">Informe ao menos um critério de busca</h2><p className="mt-1 max-w-[360px] text-[10px] leading-4 text-[#718096]">Use nome, matrícula ou CPF para identificar o leitor bloqueado.</p></div>
+      : readers?.length ? <><h2 className="mb-2 px-2 text-[12px] font-bold text-[#19294c]">Leitores bloqueados encontrados</h2><div className="overflow-x-auto"><table className="w-full min-w-[640px] border-collapse text-left text-[11px] text-[#19294c]"><thead><tr className="bg-[#f1f3f7] text-[9px] font-medium uppercase text-[#8792a5]"><th className="px-3 py-2">Nome</th><th className="px-3 py-2">Tipo</th><th className="px-3 py-2">Matrícula</th><th className="px-3 py-2">Data de bloqueio</th><th aria-label="Selecionar leitor"/></tr></thead><tbody>{readers.map(reader=>{const isSelected=selectedReaderId===`${reader.type}-${reader.id}`;return <tr key={`${reader.type}-${reader.id}`} className={`border-b border-[#c6cedb] last:border-0 ${isSelected?'bg-[#eef3ff]':'hover:bg-[#fafbfe]'}`}><td className="px-3 py-3 font-semibold">{reader.name}</td><td className="px-3 py-3">{reader.type==='STUDENT'?'aluno':'professor'}</td><td className="px-3 py-3">{reader.registrationNumber}</td><td className="px-3 py-3">{reader.blockedAt ? new Intl.DateTimeFormat('pt-BR').format(new Date(reader.blockedAt)) : '—'}</td><td className="px-3 py-3 text-right"><button type="button" aria-pressed={isSelected} onClick={()=>setSelectedReaderId(isSelected?null:`${reader.type}-${reader.id}`)} className="inline-flex items-center gap-1 rounded px-1 py-1 text-[10px] font-semibold text-[#315bbd] transition hover:bg-[#eef3ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315bbd]/30">{isSelected?'selecionado':'selecionar'}<ChevronRight aria-hidden="true" className="size-3.5"/></button></td></tr>})}</tbody></table></div></>
       : readers ? <div className="flex min-h-[170px] flex-col items-center justify-center text-center"><span className="mb-3 flex size-10 items-center justify-center rounded-full bg-[#eef3ff] text-[#315bbd]"><UsersRound aria-hidden="true" className="size-5"/></span><h2 className="text-[13px] font-bold text-[#19294c]">Nenhum leitor bloqueado encontrado</h2><p className="mt-1 text-[11px] text-[#718096]">Revise os dados informados e tente novamente.</p></div>
       : <div className="flex min-h-[170px] flex-col items-center justify-center px-4 py-8 text-center"><span className="mb-3 flex size-10 items-center justify-center rounded-full bg-[#eef3ff] text-[#315bbd]"><UsersRound aria-hidden="true" className="size-5"/></span><h2 className="text-[13px] font-bold text-[#19294c]">Comece definindo os critérios</h2><p className="mt-1 max-w-[360px] text-[11px] leading-[17px] text-[#718096]">Informe nome, matrícula ou CPF para identificar o leitor bloqueado.</p></div>}
     </section>}
