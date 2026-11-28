@@ -6,7 +6,7 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 
 | Tela/estado | Status | Fonte de design | Observações |
 | --- | --- | --- | --- |
-| Busca de leitor bloqueado — estado inicial | concluída | screenshot `1.png` | Formulário, validação básica, estado inicial, loading, erro de API e chamada a `searchBlockedReaders`; rota e navegação adicionadas. |
+| Busca de leitor bloqueado — estado inicial | em andamento | screenshot `1.png` | Formulário, validação básica, estado inicial, loading, erro de API e chamada a `searchBlockedReaders`; rota e navegação adicionadas. Conteúdo e hierarquia comparados com a referência; falta comparar a renderização do app. |
 | Busca — erro de validação | em andamento | screenshots `2.png` e `3.png` | Critério ausente aparece no painel de resultados; nome curto e CPF incompleto mostram erros inline associados aos campos por `aria-describedby`. Conteúdo e hierarquia foram comparados com os screenshots; falta comparar a renderização do app. |
 | Leitores bloqueados encontrados | em andamento | screenshot `5.png` | Tabela com nome, tipo, matrícula, data do bloqueio e ação de seleção; tabela nomeada pelo título e cabeçalhos definidos para acessibilidade. Conteúdo e hierarquia comparados com a referência; falta comparar a renderização do app. |
 | Leitor selecionado e detalhes do bloqueio | em andamento | screenshot `6.png` | Selecionar leitor abre os cards de identidade e bloqueio; motivo e total de atrasos informam que não são retornados pela API. A elegibilidade é verificada pelo backend ao confirmar. A hierarquia foi comparada com a referência; falta comparar com render do app. |
