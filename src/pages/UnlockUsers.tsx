@@ -30,7 +30,7 @@ export default function UnlockUsers() {
   const [unlockResult, setUnlockResult] = useState<UnlockResult | null>(null)
   const [librarianName, setLibrarianName] = useState('Bibliotecário')
   const selectedReader = readers?.find(reader => `${reader.type}-${reader.id}` === selectedReaderId)
-  const currentStep = unlockResult ? 4 : confirming ? 3 : selectedReader ? 2 : 1
+  const currentStep = unlockResult ? 4 : overdueBlocked ? 2 : confirming ? 3 : selectedReader ? 2 : 1
 
   useEffect(() => {
     let cancelled = false
