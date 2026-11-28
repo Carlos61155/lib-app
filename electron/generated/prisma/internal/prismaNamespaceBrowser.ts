@@ -69,6 +69,7 @@ export const ModelName = {
   BookAuthor: 'BookAuthor',
   BookGenre: 'BookGenre',
   Loan: 'Loan',
+  ReaderUnlockLog: 'ReaderUnlockLog',
   LoanRule: 'LoanRule',
   LoanRuleChangeLog: 'LoanRuleChangeLog'
 } as const
@@ -311,6 +312,18 @@ export const LoanScalarFieldEnum = {
 } as const
 
 export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
+
+
+export const ReaderUnlockLogScalarFieldEnum = {
+  id: 'id',
+  studentId: 'studentId',
+  professorId: 'professorId',
+  librarianId: 'librarianId',
+  blockedAt: 'blockedAt',
+  unlockedAt: 'unlockedAt'
+} as const
+
+export type ReaderUnlockLogScalarFieldEnum = (typeof ReaderUnlockLogScalarFieldEnum)[keyof typeof ReaderUnlockLogScalarFieldEnum]
 
 
 export const LoanRuleScalarFieldEnum = {

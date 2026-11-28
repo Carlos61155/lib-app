@@ -23,9 +23,13 @@ electron.contextBridge.exposeInMainWorld("authAPI", {
   createCopies: (input) => electron.ipcRenderer.invoke("copy:create", input),
   listLoanRules: () => electron.ipcRenderer.invoke("loan-rules:list"),
   updateLoanRule: (input) => electron.ipcRenderer.invoke("loan-rules:update", input),
+  createLoan: (input) => electron.ipcRenderer.invoke("loan:create", input),
   searchCopies: (filters) => electron.ipcRenderer.invoke("copy:search", filters),
   getCopyDetails: (copyId) => electron.ipcRenderer.invoke("copy:details", copyId),
   searchBooksForCopyFilter: (query) => electron.ipcRenderer.invoke("copy:search-books-for-filter", query),
   searchBooks: (filters) => electron.ipcRenderer.invoke("book:search", filters),
-  getBookSearchDetails: (bookId) => electron.ipcRenderer.invoke("book:search-details", bookId)
+  getBookSearchDetails: (bookId) => electron.ipcRenderer.invoke("book:search-details", bookId),
+  searchUsers: (filters) => electron.ipcRenderer.invoke("user:search", filters),
+  searchBlockedReaders: (filters) => electron.ipcRenderer.invoke("user:search-blocked", filters),
+  unlockReader: (input) => electron.ipcRenderer.invoke("user:unlock", input)
 });
