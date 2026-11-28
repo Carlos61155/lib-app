@@ -19,7 +19,7 @@ type NavigationItem = {
 }
 
 const navigationItems: NavigationItem[] = [
-  { label: 'Usuários', icon: UsersRound, children: [{ label: 'Cadastrar usuário', to: '/users/register' }] },
+  { label: 'Usuários', icon: UsersRound, children: [{ label: 'Cadastrar usuário', to: '/users/register' }, { label: 'Desbloquear usuários', to: '/users/unlock' }] },
   { label: 'Autores', icon: UserRound, children: [{ label: 'Cadastrar autor', to: '/authors/register' }] },
   { label: 'Gêneros', icon: Tags, children: [{ label: 'Cadastrar gênero', to: '/genres/register' }] },
   { label: 'Livros', icon: BookOpen, children: [
