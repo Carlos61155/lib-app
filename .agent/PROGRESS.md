@@ -9,8 +9,8 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 | Busca de leitor bloqueado — estado inicial | concluída | screenshot `1.png` | Formulário, validação básica, estado inicial, loading, erro de API e chamada a `searchBlockedReaders`; rota e navegação adicionadas. |
 | Busca — erro de validação | em andamento | screenshot `3.png` | Implementando mensagens por campo e estados visuais para nome curto e CPF incompleto. |
 | Leitores bloqueados encontrados | em andamento | screenshot `5.png` | Tabela de resultados com nome, tipo, matrícula, data do bloqueio e ação de seleção; comparação do alvo feita contra a referência, falta validar a renderização do app. |
-| Leitor selecionado e detalhes do bloqueio | em andamento | screenshot `6.png` | Selecionar leitor abre os cards de identidade e bloqueio; motivo/atrasos são explicitamente indisponíveis e a ação fica desativada até existir a consulta necessária. Falta comparação com render do app. |
-| Confirmação do desbloqueio | pendente | screenshot `7.png` | Resumo e confirmação identificados. |
+| Leitor selecionado e detalhes do bloqueio | em andamento | screenshot `6.png` | Selecionar leitor abre os cards de identidade e bloqueio; motivo/atrasos são explicitamente indisponíveis. A elegibilidade é verificada pelo backend ao confirmar. Falta comparar com render do app. |
+| Confirmação do desbloqueio | em andamento | screenshot `7.png` | Resumo, aviso e confirmação chamando a API existente `unlockReader`; falta comparar com render do app e consolidar os estados finais nas telas próprias. |
 | Leitor desbloqueado | pendente | screenshot `8.png` | Estado de sucesso identificado. |
 | Falha ao gravar o desbloqueio | pendente | screenshot `10.png` | Estado de erro identificado. |
 | Recusa por empréstimo em atraso | pendente | screenshot `9.png` | Estado de impedimento identificado. |
@@ -23,3 +23,4 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 - Verificação lint indisponível: dependências locais não instaladas (`eslint: not found`).
 - Na lista de resultados, seguir as proporções e hierarquia do screenshot `5.png`, mantendo os tokens de fonte, botões e cores existentes no projeto.
 - Na tela de detalhes, manter os cards de leitor e bloqueio em separado, status de bloqueio em vermelho e ação principal alinhada à direita, conforme screenshot `6.png`.
+- Na confirmação, separar identidade e resumo, destacar o aviso azul claro e manter cancelar/confirmar no rodapé, conforme screenshot `7.png`.
