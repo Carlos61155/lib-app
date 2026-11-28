@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, Search, UsersRound, LoaderCircle, Info, ChevronRight, CheckCircle2 } from 'lucide-react'
 import { DashboardLayout } from '@/components/DashboardLayout'
 import { pageCardClass, pageContentClass, pageDescriptionClass, pageFieldClass, pageLabelClass, pageTitleClass } from '@/lib/pageStyles'
@@ -14,6 +14,7 @@ const readerUnlockApi = window.authAPI as typeof window.authAPI & ReaderUnlockAp
 const empty: Filters = { name: '', registrationNumber: '', cpf: '' }
 
 export default function UnlockUsers() {
+  const cpfInputRef = useRef<HTMLInputElement>(null)
   const [filters, setFilters] = useState(empty)
   const [readers, setReaders] = useState<Reader[] | null>(null)
   const [selectedReaderId, setSelectedReaderId] = useState<string | null>(null)
@@ -118,7 +119,7 @@ export default function UnlockUsers() {
         {([['name','Nome','Ex: Maria Oliveira'],['registrationNumber','Matrícula','Ex: 2022981667'],['cpf','CPF','000.000.000-00']] as const).map(([key,label,placeholder]) => {
           const fieldError = key === 'name' || key === 'cpf' ? fieldErrors[key] : undefined
           const errorId = fieldError ? `${key}-error` : undefined
-          return <label key={key} className={pageLabelClass}><span>{label}</span><input className={pageFieldClass} value={filters[key]} onChange={e=>{setFilters(v=>({...v,[key]:key==='cpf'?formatCpf(e.target.value):e.target.value}));if(key==='name'||key==='cpf')setFieldErrors(v=>({...v,[key]:undefined}))}} placeholder={placeholder} inputMode={key==='cpf'?'numeric':undefined} autoComplete="off" aria-invalid={Boolean(fieldError)} aria-describedby={errorId}/>{fieldError&&<span id={errorId} className="text-[10px] font-medium leading-4 text-[#c43d4b]" role="alert">{fieldError}</span>}</label>
+          return <label key={key} className={pageLabelClass}><span>{label}</span><input ref={key==='cpf'?cpfInputRef:undefined} className={pageFieldClass} value={filters[key]} onChange={e=>{const raw=e.currentTarget.value;const caret=e.currentTarget.selectionStart??raw.length;const digitsBeforeCaret=raw.slice(0,caret).replace(/\D/g,'').length;const formatted=key==='cpf'?formatCpf(raw):raw;setFilters(v=>({...v,[key]:formatted}));if(key==='cpf')requestAnimationFrame(()=>{const input=cpfInputRef.current;if(!input)return;let digits=0;let position=0;while(position<formatted.length&&digits<digitsBeforeCaret){if(/\d/.test(formatted[position]))digits++;position++}input.setSelectionRange(position,position)});if(key==='name'||key==='cpf')setFieldErrors(v=>({...v,[key]:undefined}))}} placeholder={placeholder} inputMode={key==='cpf'?'numeric':undefined} autoComplete="off" aria-invalid={Boolean(fieldError)} aria-describedby={errorId}/>{fieldError&&<span id={errorId} className="text-[10px] font-medium leading-4 text-[#c43d4b]" role="alert">{fieldError}</span>}</label>
         })}
       </div>
       <div className="mt-4 flex flex-col gap-3 border-t border-[#e6e9ef] pt-3 sm:flex-row sm:items-center"><p className="flex flex-1 items-center gap-2 text-[10px] text-[#718096]"><Info aria-hidden="true" className="size-3.5 shrink-0"/>Dados atualizados em tempo real</p><div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={clear} className="h-[38px] rounded-[8px] border border-[#c6cedb] bg-white px-4 text-[11px] font-semibold text-[#19294c] hover:bg-[#f7f9fc]">Limpar</button><button type="submit" disabled={loading} className="inline-flex h-[38px] items-center justify-center gap-2 rounded-[8px] bg-[#315bbd] px-4 text-[11px] font-semibold text-white hover:bg-[#294fa9] disabled:cursor-wait disabled:opacity-65">{loading?<LoaderCircle aria-hidden="true" className="size-3.5 animate-spin"/>:<Search aria-hidden="true" className="size-3.5"/>}Buscar Leitor</button></div></div>
