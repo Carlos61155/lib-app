@@ -4,16 +4,16 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 
 ## Telas e estados identificados no Figma
 
-| Tela/estado | Status | Observações |
-| --- | --- | --- |
-| Busca de leitor bloqueado — estado inicial | concluída | Formulário, validação básica, estado inicial, loading, erro de API e chamada a `searchBlockedReaders`; rota e navegação adicionadas. |
-| Busca — erro de validação | pendente | Identificado por nome no canvas. |
-| Leitores bloqueados encontrados | pendente | Lista de resultados identificada no canvas. |
-| Leitor selecionado e detalhes do bloqueio | pendente | Estado de revisão antes da confirmação. |
-| Confirmação do desbloqueio | pendente | Modal identificado no canvas. |
-| Leitor desbloqueado | pendente | Estado de sucesso identificado no canvas. |
-| Falha ao gravar o desbloqueio | pendente | Estado de erro identificado no canvas. |
-| Recusa por empréstimo em atraso | pendente | Estado de impedimento identificado no canvas. |
+| Tela/estado | Status | Fonte de design | Observações |
+| --- | --- | --- | --- |
+| Busca de leitor bloqueado — estado inicial | concluída | screenshot `1.png` | Formulário, validação básica, estado inicial, loading, erro de API e chamada a `searchBlockedReaders`; rota e navegação adicionadas. |
+| Busca — erro de validação | pendente | screenshot `3.png` | Estado de validação identificado. |
+| Leitores bloqueados encontrados | em andamento | screenshot `5.png` | Tabela de resultados com nome, tipo, matrícula, data do bloqueio e ação de seleção; comparação do alvo feita contra a referência, falta validar a renderização do app. |
+| Leitor selecionado e detalhes do bloqueio | pendente | screenshot `6.png` | Estado de revisão antes da confirmação. |
+| Confirmação do desbloqueio | pendente | screenshot `7.png` | Resumo e confirmação identificados. |
+| Leitor desbloqueado | pendente | screenshot `8.png` | Estado de sucesso identificado. |
+| Falha ao gravar o desbloqueio | pendente | screenshot `10.png` | Estado de erro identificado. |
+| Recusa por empréstimo em atraso | pendente | screenshot `9.png` | Estado de impedimento identificado. |
 
 ## Decisões de estilo
 
@@ -21,3 +21,4 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 - Preservar o azul e a hierarquia observados no Figma usando tokens/classes já empregados pelo app.
 - Para a busca, usar `pageCardClass`, `pageFieldClass` e `pageLabelClass`, mantendo a escala tipográfica e a paleta da tela de busca de exemplares.
 - Verificação lint indisponível: dependências locais não instaladas (`eslint: not found`).
+- Na lista de resultados, seguir as proporções e hierarquia do screenshot `5.png`, mantendo os tokens de fonte, botões e cores existentes no projeto.
