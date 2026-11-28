@@ -12,6 +12,7 @@ export default function UnlockUsers() {
   const [readers, setReaders] = useState<Reader[] | null>(null)
   const [selectedReaderId, setSelectedReaderId] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; cpf?: string }>({})
   const [loading, setLoading] = useState(false)
 
   async function search(event: FormEvent<HTMLFormElement>) {
@@ -21,15 +22,22 @@ export default function UnlockUsers() {
     const cpf = filters.cpf.replace(/\D/g, '')
     setSelectedReaderId(null)
     if (!name && !registrationNumber && !cpf) {
+      setFieldErrors({})
       setError('Informe ao menos um critério de busca.')
       setReaders(null)
       return
     }
-    if ((name && name.length < 2) || (cpf && cpf.length !== 11)) {
-      setError('Informe um nome com ao menos 2 caracteres ou o CPF completo.')
+    const nextFieldErrors = {
+      ...(name && name.length < 2 ? { name: 'Informe ao menos 2 caracteres' } : {}),
+      ...(cpf && cpf.length !== 11 ? { cpf: 'CPF incompleto, informe o valor completo' } : {}),
+    }
+    if (Object.keys(nextFieldErrors).length) {
+      setFieldErrors(nextFieldErrors)
+      setError('')
       setReaders(null)
       return
     }
+    setFieldErrors({})
     setLoading(true)
     setError('')
     try {
@@ -46,7 +54,7 @@ export default function UnlockUsers() {
     }
   }
 
-  function clear() { setFilters(empty); setReaders(null); setSelectedReaderId(null); setError('') }
+  function clear() { setFilters(empty); setReaders(null); setSelectedReaderId(null); setError(''); setFieldErrors({}) }
 
   return <DashboardLayout><div className={pageContentClass}>
     <header className="mb-5"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#315bbd]">Usuários</p><h1 className={`mt-1 ${pageTitleClass}`}>Desbloquear Usuário</h1><p className={`mt-1 ${pageDescriptionClass}`}>Devolva o direito de empréstimo a um leitor que regularizou seus atrasos.</p></header>
@@ -55,7 +63,7 @@ export default function UnlockUsers() {
       <div className="mb-4 flex items-start gap-3"><span className="flex size-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#eef3ff] text-[#315bbd]"><Search aria-hidden="true" className="size-4"/></span><div><h2 className="text-[14px] font-bold leading-5 text-[#19294c]">Buscar leitor bloqueado</h2><p className="text-[11px] leading-4 text-[#718096]">Informe o nome (mínimo de 2 caracteres), a matrícula ou o CPF completo. Somente leitores bloqueados são listados.</p></div></div>
       {error && <p role="alert" className="mb-3 flex items-center gap-2 rounded-[8px] bg-[#fff0f1] px-3 py-2 text-[11px] font-medium text-[#a52836]"><AlertCircle aria-hidden="true" className="size-4 shrink-0"/>{error}</p>}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {([['name','Nome','Ex: Maria Oliveira'],['registrationNumber','Matrícula','Ex: 2022981667'],['cpf','CPF','Ex: 000.000.000-74']] as const).map(([key,label,placeholder]) => <label key={key} className={pageLabelClass}><span>{label}</span><input className={pageFieldClass} value={filters[key]} onChange={e=>setFilters(v=>({...v,[key]:e.target.value}))} placeholder={placeholder} inputMode={key==='cpf'?'numeric':undefined} autoComplete="off" aria-invalid={!!error}/></label>)}
+        {([['name','Nome','Ex: Maria Oliveira'],['registrationNumber','Matrícula','Ex: 2022981667'],['cpf','CPF','Ex:000.000.000-74']] as const).map(([key,label,placeholder]) => <label key={key} className={pageLabelClass}><span>{label}</span><input className={`${pageFieldClass} ${fieldErrors[key as 'name'|'cpf']?'border-[#c43d4b] focus:border-[#c43d4b] focus:ring-[#c43d4b]/20':''}`} value={filters[key]} onChange={e=>{setFilters(v=>({...v,[key]:e.target.value}));if(key==='name'||key==='cpf')setFieldErrors(v=>({...v,[key]:undefined}))}} placeholder={placeholder} inputMode={key==='cpf'?'numeric':undefined} autoComplete="off" aria-invalid={!!fieldErrors[key as 'name'|'cpf']}/>{fieldErrors[key as 'name'|'cpf']&&<span className="text-[10px] font-medium leading-4 text-[#c43d4b]" role="alert">{fieldErrors[key as 'name'|'cpf']}</span>}</label>)}
       </div>
       <div className="mt-4 flex flex-col gap-3 border-t border-[#e6e9ef] pt-3 sm:flex-row sm:items-center"><p className="flex flex-1 items-center gap-2 text-[10px] text-[#718096]"><Info aria-hidden="true" className="size-3.5 shrink-0"/>Dados atualizados em tempo real</p><div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={clear} className="h-[38px] rounded-[8px] border border-[#c6cedb] bg-white px-4 text-[11px] font-semibold text-[#19294c] hover:bg-[#f7f9fc]">Limpar</button><button type="submit" disabled={loading} className="inline-flex h-[38px] items-center justify-center gap-2 rounded-[8px] bg-[#315bbd] px-4 text-[11px] font-semibold text-white hover:bg-[#294fa9] disabled:cursor-wait disabled:opacity-65">{loading?<LoaderCircle aria-hidden="true" className="size-3.5 animate-spin"/>:<Search aria-hidden="true" className="size-3.5"/>}Buscar Leitor</button></div></div>
       <p className="mt-2 text-[10px] text-[#718096]">Você também pode apertar <kbd className="rounded border border-[#c6cedb] bg-[#f7f9fc] px-1.5 py-0.5 font-semibold">Enter</kbd> para buscar</p>
