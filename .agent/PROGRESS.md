@@ -12,7 +12,7 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 | Leitor selecionado e detalhes do bloqueio | em andamento | screenshot `6.png` | Selecionar leitor abre os cards de identidade e bloqueio; motivo e total de atrasos informam que não são retornados pela API. A elegibilidade é verificada pelo backend ao confirmar. A hierarquia foi comparada com a referência; falta comparar com render do app. |
 | Confirmação do desbloqueio | em andamento | screenshot `7.png` | Resumo, aviso e confirmação chamando a API existente `unlockReader`; a região anuncia estado ocupado enquanto a chamada está em andamento. Hierarquia comparada com a referência; falta comparar com render do app. |
 | Leitor desbloqueado | em andamento | screenshot `8.png` | Estado de sucesso ligado ao retorno real de `unlockReader`, com dados do leitor, bibliotecário da sessão e datas do registro; região de sucesso identificada pelo título para tecnologia assistiva. Hierarquia comparada com a referência; falta comparar com render do app. |
-| Falha ao gravar o desbloqueio | em andamento | screenshot `10.png` | Falha genérica da API exibe aviso com leitor preservado e ação de tentativa novamente; falta comparar com render do app. |
+| Falha ao gravar o desbloqueio | em andamento | screenshot `10.png` | Falha genérica exibe alerta, preserva leitor e resumo e oferece nova tentativa. Comparei o estado com a referência; falta comparar com render do app. |
 | Recusa por empréstimo em atraso | em andamento | screenshot `9.png` | Erro `UNLOCK_READER_HAS_OVERDUE` abre estado de impedimento; lista informa com transparência que detalhes do empréstimo não são retornados pelo backend. Falta comparar com render do app. |
 
 ## Decisões de estilo
