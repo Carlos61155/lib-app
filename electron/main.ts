@@ -23,6 +23,7 @@ import { ensureDefaultLoanRules } from "./loan/loan-rules/loan.rules.seed";
 import { registerLoanHandlers } from "./ipc/loan.handlers";
 import { UserService } from "./user/user.service";
 import { registerUserHandlers } from "./ipc/user.handlers";
+import { ReaderUnlockService } from "./user/unlock.service";
 
 const require = createRequire(import.meta.url);
 const { config: loadDotEnv } = require("dotenv") as {
@@ -38,6 +39,7 @@ const copyService = new CopyService();
 const loanRuleService = new LoanRuleService();
 const loanService = new LoanService();
 const userService = new UserService();
+const readerUnlockService = new ReaderUnlockService();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -139,7 +141,7 @@ registerGenreHandlers(genreService);
 registerBookHandlers(bookService);
 registerCopyHandlers(copyService);
 registerLoanHandlers(loanRuleService, loanService);
-registerUserHandlers(userService);
+registerUserHandlers(userService, readerUnlockService);
 
 app
   .whenReady()

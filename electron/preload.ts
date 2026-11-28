@@ -97,6 +97,18 @@ type SearchUsersFilters = {
   status?: "ACTIVE" | "BLOCKED";
 };
 
+type SearchBlockedReadersFilters = {
+  name?: string;
+  registrationNumber?: string;
+  cpf?: string;
+  type?: "STUDENT" | "PROFESSOR";
+};
+
+type UnlockReaderInput = {
+  readerId: string;
+  readerType: "STUDENT" | "PROFESSOR";
+};
+
 contextBridge.exposeInMainWorld("authAPI", {
   login: (accessCode: string, password: string) =>
     ipcRenderer.invoke("auth:login", { accessCode, password }),
@@ -174,4 +186,10 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   searchUsers: (filters: SearchUsersFilters) =>
     ipcRenderer.invoke("user:search", filters),
+
+  searchBlockedReaders: (filters: SearchBlockedReadersFilters) =>
+    ipcRenderer.invoke("user:search-blocked", filters),
+
+  unlockReader: (input: UnlockReaderInput) =>
+    ipcRenderer.invoke("user:unlock", input),
 });
