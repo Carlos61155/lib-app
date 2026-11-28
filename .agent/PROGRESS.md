@@ -20,7 +20,8 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 - Reutilizar Inter, componentes e escala de formulário já presentes no frontend.
 - Preservar o azul e a hierarquia observados no Figma usando tokens/classes já empregados pelo app.
 - Para a busca, usar `pageCardClass`, `pageFieldClass` e `pageLabelClass`, mantendo a escala tipográfica e a paleta da tela de busca de exemplares.
-- Verificação lint indisponível: dependências locais não instaladas (`eslint: not found`).
+- Verificação atual: `npm run lint -- --no-cache` e `npx tsc --noEmit` passaram após instalar dependências via `npm ci`.
+- Tipos do preload para busca/desbloqueio ainda não constam no ambiente TypeScript do renderer; a página declara o contrato frontend localmente conforme as APIs runtime existentes, sem alterar preload.
 - Na lista de resultados, seguir as proporções e hierarquia do screenshot `5.png`, mantendo os tokens de fonte, botões e cores existentes no projeto.
 - Na tela de detalhes, manter os cards de leitor e bloqueio em separado, status de bloqueio em vermelho e ação principal alinhada à direita, conforme screenshot `6.png`.
 - Na confirmação, separar identidade e resumo, destacar o aviso azul claro e manter cancelar/confirmar no rodapé, conforme screenshot `7.png`.

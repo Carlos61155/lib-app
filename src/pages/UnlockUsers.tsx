@@ -4,8 +4,13 @@ import { DashboardLayout } from '@/components/DashboardLayout'
 import { pageCardClass, pageContentClass, pageDescriptionClass, pageFieldClass, pageLabelClass, pageTitleClass } from '@/lib/pageStyles'
 
 type Filters = { name: string; registrationNumber: string; cpf: string }
-type Reader = Awaited<ReturnType<typeof window.authAPI.searchBlockedReaders>>[number]
-type UnlockResult = Awaited<ReturnType<typeof window.authAPI.unlockReader>>
+type Reader = { id: string; name: string; type: 'STUDENT' | 'PROFESSOR'; registrationNumber: string; blockedAt: Date | string | null }
+type UnlockResult = { id: string; blockedAt: Date | string; unlockedAt: Date | string; reader: { id: string; name: string; type: Reader['type'] } }
+type ReaderUnlockApi = {
+  searchBlockedReaders: (filters: { name?: string; registrationNumber?: string; cpf?: string }) => Promise<Reader[]>
+  unlockReader: (input: { readerId: string; readerType: Reader['type'] }) => Promise<UnlockResult>
+}
+const readerUnlockApi = window.authAPI as typeof window.authAPI & ReaderUnlockApi
 const empty: Filters = { name: '', registrationNumber: '', cpf: '' }
 
 export default function UnlockUsers() {
@@ -68,7 +73,7 @@ export default function UnlockUsers() {
     setLoading(true)
     setError('')
     try {
-      setReaders(await window.authAPI.searchBlockedReaders({
+      setReaders(await readerUnlockApi.searchBlockedReaders({
         ...(name ? { name } : {}),
         ...(registrationNumber ? { registrationNumber } : {}),
         ...(cpf ? { cpf } : {}),
@@ -89,7 +94,7 @@ export default function UnlockUsers() {
     setConfirmMessage('')
     setOverdueBlocked(false)
     try {
-      const result = await window.authAPI.unlockReader({ readerId: selectedReader.id, readerType: selectedReader.type })
+      const result = await readerUnlockApi.unlockReader({ readerId: selectedReader.id, readerType: selectedReader.type })
       setUnlockResult(result)
       setUnlocked(true)
     } catch (reason) {
