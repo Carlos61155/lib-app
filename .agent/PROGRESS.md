@@ -9,7 +9,7 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 | Busca de leitor bloqueado — estado inicial | concluída | screenshot `1.png` | Formulário, validação básica, estado inicial, loading, erro de API e chamada a `searchBlockedReaders`; rota e navegação adicionadas. |
 | Busca — erro de validação | em andamento | screenshot `3.png` | Implementando mensagens por campo e estados visuais para nome curto e CPF incompleto. |
 | Leitores bloqueados encontrados | em andamento | screenshot `5.png` | Tabela de resultados com nome, tipo, matrícula, data do bloqueio e ação de seleção; comparação do alvo feita contra a referência, falta validar a renderização do app. |
-| Leitor selecionado e detalhes do bloqueio | pendente | screenshot `6.png` | Bloqueado nesta iteração: a API expõe data de bloqueio e identidade, mas não o motivo nem os atrasos atuais exibidos no design. |
+| Leitor selecionado e detalhes do bloqueio | em andamento | screenshot `6.png` | Selecionar leitor abre os cards de identidade e bloqueio; motivo/atrasos são explicitamente indisponíveis e a ação fica desativada até existir a consulta necessária. Falta comparação com render do app. |
 | Confirmação do desbloqueio | pendente | screenshot `7.png` | Resumo e confirmação identificados. |
 | Leitor desbloqueado | pendente | screenshot `8.png` | Estado de sucesso identificado. |
 | Falha ao gravar o desbloqueio | pendente | screenshot `10.png` | Estado de erro identificado. |
@@ -22,3 +22,4 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 - Para a busca, usar `pageCardClass`, `pageFieldClass` e `pageLabelClass`, mantendo a escala tipográfica e a paleta da tela de busca de exemplares.
 - Verificação lint indisponível: dependências locais não instaladas (`eslint: not found`).
 - Na lista de resultados, seguir as proporções e hierarquia do screenshot `5.png`, mantendo os tokens de fonte, botões e cores existentes no projeto.
+- Na tela de detalhes, manter os cards de leitor e bloqueio em separado, status de bloqueio em vermelho e ação principal alinhada à direita, conforme screenshot `6.png`.
