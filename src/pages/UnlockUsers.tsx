@@ -19,6 +19,7 @@ export default function UnlockUsers() {
   const [confirmLoading, setConfirmLoading] = useState(false)
   const [confirmMessage, setConfirmMessage] = useState('')
   const [unlocked, setUnlocked] = useState(false)
+  const [overdueBlocked, setOverdueBlocked] = useState(false)
   const [unlockResult, setUnlockResult] = useState<UnlockResult | null>(null)
   const [librarianName, setLibrarianName] = useState('Bibliotecário')
   const selectedReader = readers?.find(reader => `${reader.type}-${reader.id}` === selectedReaderId)
@@ -40,6 +41,7 @@ export default function UnlockUsers() {
     setConfirming(false)
     setUnlocked(false)
     setUnlockResult(null)
+    setOverdueBlocked(false)
     setConfirmMessage('')
     if (!name && !registrationNumber && !cpf) {
       setFieldErrors({})
@@ -74,18 +76,20 @@ export default function UnlockUsers() {
     }
   }
 
-  function clear() { setFilters(empty); setReaders(null); setSelectedReaderId(null); setError(''); setFieldErrors({}); setConfirming(false); setConfirmMessage(''); setUnlocked(false); setUnlockResult(null) }
+  function clear() { setFilters(empty); setReaders(null); setSelectedReaderId(null); setError(''); setFieldErrors({}); setConfirming(false); setConfirmMessage(''); setUnlocked(false); setUnlockResult(null); setOverdueBlocked(false) }
 
   async function confirmUnlock() {
     if (!selectedReader) return
     setConfirmLoading(true)
     setConfirmMessage('')
+    setOverdueBlocked(false)
     try {
       const result = await window.authAPI.unlockReader({ readerId: selectedReader.id, readerType: selectedReader.type })
       setUnlockResult(result)
       setUnlocked(true)
     } catch (reason) {
       const message = reason instanceof Error ? reason.message : String(reason)
+      setOverdueBlocked(message.includes('UNLOCK_READER_HAS_OVERDUE'))
       setConfirmMessage(message.includes('UNLOCK_READER_HAS_OVERDUE')
         ? 'O desbloqueio não é permitido: o leitor ainda tem empréstimo em atraso.'
         : 'Não foi possível desbloquear o leitor. Ele permanece bloqueado; tente novamente.')
@@ -109,7 +113,13 @@ export default function UnlockUsers() {
     {unlockResult ? <section aria-live="polite" className="space-y-3">
       <div role="status" className="rounded-[10px] border border-[#b7e5ce] bg-[#f0fbf5] px-4 py-3"><div className="flex items-start gap-3 text-[#147449]"><CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0"/><div><h2 className="text-[13px] font-bold">Leitor desbloqueado com sucesso</h2><p className="mt-1 text-[11px]">{unlockResult.reader.name} agora está ativo e pode realizar empréstimos e renovações.</p></div></div></div>
       <article className={pageCardClass}><dl className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3"><div><Detail label="Leitor" value={`${unlockResult.reader.name} · ${unlockResult.reader.type==='STUDENT'?'aluno':'professor'}`}/><div className="mt-3"><dt className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#718096]">Situação</dt><dd className="mt-1"><span className="rounded-full bg-[#e5f5ee] px-3 py-1 text-[10px] font-semibold text-[#096644]">ativo</span></dd></div></div><div><Detail label="Desbloqueado por" value={librarianName}/><div className="mt-3"><Detail label="Data e hora" value={formatDateTime(unlockResult.unlockedAt)}/></div></div><div><Detail label="Bloqueio encerrado" value={`${formatDate(unlockResult.blockedAt)} a ${formatDate(unlockResult.unlockedAt)}`}/><div className="mt-3"><Detail label="Histórico" value="Mantido no registro do leitor"/></div></div></dl><div className="mt-4 flex justify-end border-t border-[#dfe3ea] pt-3"><button type="button" onClick={clear} className="h-[38px] rounded-[8px] bg-[#315bbd] px-4 text-[11px] font-semibold text-white transition hover:bg-[#294fa9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315bbd]/30">Desbloquear outro leitor</button></div></article>
-    </section> : selectedReader ? confirming ? <section aria-live="polite" className="space-y-3">
+    </section> : selectedReader ? overdueBlocked ? <section aria-live="polite" className="space-y-3">
+      <article className={pageCardClass}><div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-[14px] font-bold text-[#19294c]">Leitor</h2><button type="button" onClick={()=>{setOverdueBlocked(false);setConfirmMessage('');setConfirming(false);setSelectedReaderId(null)}} className="h-[34px] rounded-[8px] border border-[#c6cedb] bg-white px-3 text-[10px] font-semibold text-[#315bbd] transition hover:bg-[#f7f9fc]">Trocar leitor</button></div><dl className="grid grid-cols-2 gap-4 sm:grid-cols-4"><Detail label="Nome" value={selectedReader.name}/><Detail label="Tipo" value={selectedReader.type==='STUDENT'?'aluno':'professor'}/><Detail label="Matrícula" value={selectedReader.registrationNumber}/><div><dt className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#718096]">Situação</dt><dd className="mt-1"><span className="rounded-full bg-[#fdebec] px-3 py-1 text-[10px] font-semibold text-[#b42331]">bloqueado</span></dd></div></dl></article>
+      <div role="alert" className="rounded-[10px] border border-[#f3b6b6] bg-[#fff5f5] px-4 py-3 text-[#a52828]"><div className="flex items-start gap-3"><AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0"/><div><h2 className="text-[12px] font-bold">Desbloqueio não permitido</h2><p className="mt-1 text-[11px]">O leitor ainda tem um empréstimo em atraso.</p><p className="mt-1 text-[11px]"><strong>O que fazer:</strong> registre a devolução do exemplar ou edite a data prevista para uma data futura. Depois, volte aqui e tente desbloquear novamente.</p></div></div></div>
+      <article className={pageCardClass}><div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-[14px] font-bold text-[#19294c]">Empréstimos em atraso</h2><span className="text-[10px] font-semibold text-[#718096]">Detalhes indisponíveis</span></div><div className="overflow-x-auto"><table className="w-full min-w-[560px] border-collapse text-left text-[10px] text-[#52627f]"><thead><tr className="bg-[#f1f3f7] text-[9px] font-semibold uppercase text-[#718096]"><th className="px-3 py-2">Código de tombo</th><th className="px-3 py-2">Livro</th><th className="px-3 py-2">Previsão de devolução</th><th className="px-3 py-2">Atraso</th></tr></thead><tbody><tr><td colSpan={4} className="px-3 py-4 text-center text-[10px] text-[#718096]">O servidor confirmou um atraso, mas não retornou os dados do empréstimo.</td></tr></tbody></table></div></article>
+      <article className={pageCardClass}><h2 className="mb-3 text-[14px] font-bold text-[#19294c]">Bloqueio atual</h2><dl className="grid grid-cols-1 gap-4 sm:grid-cols-3"><Detail label="Data do bloqueio" value={formatDate(selectedReader.blockedAt)}/><Detail label="Motivo do bloqueio" value="Aguardando integração"/><Detail label="Atrasos atuais" value="Confirmado pelo servidor; detalhes indisponíveis"/></dl><div className="mt-4 flex items-center justify-between gap-3 border-t border-[#e6e9ef] pt-3"><button type="button" onClick={()=>{setOverdueBlocked(false);setConfirmMessage('');setConfirming(true)}} className="h-[38px] rounded-[8px] border border-[#c6cedb] bg-white px-4 text-[11px] font-semibold text-[#315bbd] transition hover:bg-[#f7f9fc]">Voltar</button><button type="button" disabled title="Resolva o empréstimo em atraso antes de tentar novamente" className="h-[38px] rounded-[8px] bg-[#315bbd] px-5 text-[11px] font-semibold text-white opacity-60">Desbloquear</button></div></article>
+      {/* TODO(backend): retornar empréstimos em atraso como inventoryCode, title, dueDate e overdueDays. */}
+    </section> : confirming ? <section aria-live="polite" className="space-y-3">
       {confirmMessage && <div role="alert" className="rounded-[10px] border border-[#f1c4c8] bg-[#fff5f5] px-4 py-3 text-[#a52836]"><div className="flex items-start gap-3"><AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0"/><div><h2 className="text-[12px] font-bold">{confirmMessage.includes('empréstimo em atraso')?'Desbloqueio não permitido':'Não foi possível desbloquear o leitor'}</h2><p className="mt-1 text-[11px] leading-4">{confirmMessage.includes('empréstimo em atraso')?confirmMessage:'Ocorreu um erro ao gravar. O leitor permanece bloqueado e nenhum dado foi alterado. Tente novamente em instantes.'}</p></div></div></div>}
       {unlocked && <div role="status" className="rounded-[10px] border border-[#b7e5ce] bg-[#f0fbf5] px-4 py-3 text-[12px] font-semibold text-[#147449]">Leitor desbloqueado com sucesso.</div>}
       <article className={pageCardClass}>

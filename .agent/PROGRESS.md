@@ -13,7 +13,7 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 | Confirmação do desbloqueio | em andamento | screenshot `7.png` | Resumo, aviso e confirmação chamando a API existente `unlockReader`; falta comparar com render do app e consolidar os estados finais nas telas próprias. |
 | Leitor desbloqueado | em andamento | screenshot `8.png` | Estado de sucesso ligado ao retorno real de `unlockReader`, com dados do leitor, bibliotecário da sessão e datas do registro; falta comparar com render do app. |
 | Falha ao gravar o desbloqueio | em andamento | screenshot `10.png` | Falha genérica da API exibe aviso com leitor preservado e ação de tentativa novamente; falta comparar com render do app. |
-| Recusa por empréstimo em atraso | pendente | screenshot `9.png` | Estado de impedimento identificado. |
+| Recusa por empréstimo em atraso | em andamento | screenshot `9.png` | Erro `UNLOCK_READER_HAS_OVERDUE` abre estado de impedimento; lista informa com transparência que detalhes do empréstimo não são retornados pelo backend. Falta comparar com render do app. |
 
 ## Decisões de estilo
 
@@ -26,3 +26,4 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 - Na confirmação, separar identidade e resumo, destacar o aviso azul claro e manter cancelar/confirmar no rodapé, conforme screenshot `7.png`.
 - No sucesso, usar aviso verde e resumo do registro retornado pela API, com ação para iniciar o desbloqueio de outro leitor, conforme screenshot `8.png`.
 - Na falha genérica, manter o leitor e o resumo no estado de confirmação e exibir banner de erro com tentativa novamente, conforme screenshot `10.png`.
+- No impedimento, exibir orientação de regularização e a tabela de atrasos prevista em `9.png`; preservar placeholders explícitos até o backend retornar os dados reais.
