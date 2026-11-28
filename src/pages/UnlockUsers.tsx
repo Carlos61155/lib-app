@@ -30,6 +30,7 @@ export default function UnlockUsers() {
   const [unlockResult, setUnlockResult] = useState<UnlockResult | null>(null)
   const [librarianName, setLibrarianName] = useState('Bibliotecário')
   const selectedReader = readers?.find(reader => `${reader.type}-${reader.id}` === selectedReaderId)
+  const currentStep = unlockResult ? 4 : confirming ? 3 : selectedReader ? 2 : 1
 
   useEffect(() => {
     let cancelled = false
@@ -111,7 +112,7 @@ export default function UnlockUsers() {
 
   return <DashboardLayout><div className={pageContentClass}>
     <header className="mb-5"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#315bbd]">Usuários</p><h1 className={`mt-1 ${pageTitleClass}`}>Desbloquear Usuário</h1><p className={`mt-1 ${pageDescriptionClass}`}>Devolva o direito de empréstimo a um leitor que regularizou seus atrasos.</p></header>
-    <div className="mb-5 flex items-center gap-3 text-[11px] text-[#718096]"><span className={`font-bold uppercase tracking-[0.06em] ${unlockResult?'text-[#168254]':selectedReader?'text-[#718096]':'text-[#315bbd]'}`}>{unlockResult?'✓':'1'}&nbsp; Leitor</span><span className="h-px w-10 bg-[#c6cedb]"/><span className={`font-bold uppercase tracking-[0.06em] ${unlockResult?'text-[#168254]':selectedReader?'text-[#315bbd]':''}`}>{unlockResult?'✓':'2'}&nbsp; Bloqueio</span><span className="h-px w-10 bg-[#c6cedb]"/><span className={unlockResult?'font-bold text-[#168254]':''}>{unlockResult?'✓':'3'}&nbsp; Confirmação</span></div>
+    <nav aria-label="Progresso do desbloqueio" className="mb-5"><ol className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-[#718096]">{['Leitor','Bloqueio','Confirmação'].map((label,index)=>{const step=index+1;const complete=currentStep>step;const active=currentStep===step;return <li key={label} className="flex items-center gap-2"><span aria-current={active?'step':undefined} className={`flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${complete?'bg-[#dff4e8] text-[#168254]':active?'bg-[#315bbd] text-white':'bg-[#e6e9ef] text-[#8792a5]'}`}>{complete?'✓':step}</span><span className={complete||active?'font-semibold text-[#52627f]':''}>{label}</span>{step<3&&<span aria-hidden="true" className="h-px w-8 bg-[#c6cedb]"/>}</li>})}</ol></nav>
     {!selectedReader && <form onSubmit={search} noValidate className={pageCardClass}>
       <div className="mb-4 flex items-start gap-3"><span className="flex size-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#eef3ff] text-[#315bbd]"><Search aria-hidden="true" className="size-4"/></span><div><h2 className="text-[14px] font-bold leading-5 text-[#19294c]">Buscar leitor bloqueado</h2><p className="text-[11px] leading-4 text-[#718096]">Informe o nome (mínimo de 2 caracteres), a matrícula ou o CPF completo. Somente leitores bloqueados são listados.</p></div></div>
       {error && <p role="alert" className="mb-3 flex items-center gap-2 rounded-[8px] bg-[#fff0f1] px-3 py-2 text-[11px] font-medium text-[#a52836]"><AlertCircle aria-hidden="true" className="size-4 shrink-0"/>{error}</p>}
