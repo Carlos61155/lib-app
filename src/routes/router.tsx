@@ -89,6 +89,13 @@ export const router = createHashRouter([
           return { Component: LoanRules }
         },
       },
+      {
+        path: '/loans/borrow',
+        lazy: async () => {
+          const { default: BorrowCopy } = await import('../pages/BorrowCopy')
+          return { Component: BorrowCopy }
+        },
+      },
       { path: '/home', element: <Navigate replace to="/users/register" /> },
       { path: '/authors', element: <Navigate replace to="/authors/register" /> },
       { path: '/genres', element: <Navigate replace to="/genres/register" /> },
