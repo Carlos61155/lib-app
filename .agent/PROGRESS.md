@@ -12,7 +12,7 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 | Leitor selecionado e detalhes do bloqueio | em andamento | screenshot `6.png` | Selecionar leitor abre os cards de identidade e bloqueio; motivo/atrasos são explicitamente indisponíveis. A elegibilidade é verificada pelo backend ao confirmar. Falta comparar com render do app. |
 | Confirmação do desbloqueio | em andamento | screenshot `7.png` | Resumo, aviso e confirmação chamando a API existente `unlockReader`; falta comparar com render do app e consolidar os estados finais nas telas próprias. |
 | Leitor desbloqueado | em andamento | screenshot `8.png` | Estado de sucesso ligado ao retorno real de `unlockReader`, com dados do leitor, bibliotecário da sessão e datas do registro; falta comparar com render do app. |
-| Falha ao gravar o desbloqueio | pendente | screenshot `10.png` | Estado de erro identificado. |
+| Falha ao gravar o desbloqueio | em andamento | screenshot `10.png` | Falha genérica da API exibe aviso com leitor preservado e ação de tentativa novamente; falta comparar com render do app. |
 | Recusa por empréstimo em atraso | pendente | screenshot `9.png` | Estado de impedimento identificado. |
 
 ## Decisões de estilo
@@ -25,3 +25,4 @@ Design: [BIB-50 — Desbloquear usuário](https://www.figma.com/design/QX6dkM5YJ
 - Na tela de detalhes, manter os cards de leitor e bloqueio em separado, status de bloqueio em vermelho e ação principal alinhada à direita, conforme screenshot `6.png`.
 - Na confirmação, separar identidade e resumo, destacar o aviso azul claro e manter cancelar/confirmar no rodapé, conforme screenshot `7.png`.
 - No sucesso, usar aviso verde e resumo do registro retornado pela API, com ação para iniciar o desbloqueio de outro leitor, conforme screenshot `8.png`.
+- Na falha genérica, manter o leitor e o resumo no estado de confirmação e exibir banner de erro com tentativa novamente, conforme screenshot `10.png`.
