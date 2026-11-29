@@ -20,6 +20,13 @@ export const router = createHashRouter([
         },
       },
       {
+        path: '/users/search',
+        lazy: async () => {
+          const { default: SearchUsers } = await import('../pages/SearchUsers')
+          return { Component: SearchUsers }
+        },
+      },
+      {
         path: '/users/unlock',
         lazy: async () => {
           const { default: UnlockUsers } = await import('../pages/UnlockUsers')

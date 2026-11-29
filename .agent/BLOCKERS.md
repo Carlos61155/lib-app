@@ -6,3 +6,4 @@
 - O Figma MCP atingiu o limite de chamadas do plano Starter na implementação anterior de BIB-50. Os screenshots em `src/utils/desbloquear/` foram usados como fallback. A comparação com screenshot renderizado permaneceu pendente.
 - A inicialização anterior do Electron reportou `CPF_FORMAT_INVALID` em `AuthService.provisionInitialLibrarian` durante a inicialização do SQLite. Backend/main process estão fora do escopo.
 - BIB-50: a API de preload `searchBlockedReaders` não retorna motivo do bloqueio nem resumo dos atrasos atuais; `unlockReader` não retorna a lista de empréstimos em atraso necessária para reproduzir totalmente os screenshots 6 e 9.
+- Figma MCP atingiu o limite do plano Starter ao consultar metadata da tela Buscar Usuários; usados os screenshots locais `src/utils/buscar/1.png` a `5.png` como referência.
