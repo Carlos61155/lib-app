@@ -37,8 +37,10 @@ release
 !/scripts/copy-prisma-engine.mjs
 
 # aux files
-src/utils/
+src/utils/*
 
 /src/generated/prisma
 
 AGENTS.md
+.agents/*
+.agent/*

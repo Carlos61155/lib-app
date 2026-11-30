@@ -68,6 +68,7 @@ export function CopyRegistrationForm({ onSuccess, onCancel }: { onSuccess: (resu
   const [isChoosingBook, setIsChoosingBook] = useState(false)
   const [booksError, setBooksError] = useState('')
   const [copyFeedback, setCopyFeedback] = useState('')
+  const [quantityValue, setQuantityValue] = useState('1')
   const bookId = form.watch('bookId')
   const today = useMemo(() => new Date().toISOString().slice(0, 10), [])
 
@@ -96,8 +97,10 @@ export function CopyRegistrationForm({ onSuccess, onCancel }: { onSuccess: (resu
 
   const changeQuantity = (next: number) => {
     const quantity = Math.max(1, Math.min(10, next))
+    setQuantityValue(String(quantity))
     if (quantity > fields.length) {
-      for (let index = fields.length; index < quantity; index += 1) append({ conservationCondition: 'NEW', shelfLocation: '', observation: '' })
+      const additions = Array.from({ length: quantity - fields.length }, () => ({ conservationCondition: 'NEW' as const, shelfLocation: '', observation: '' }))
+      append(additions, { shouldFocus: false })
     } else if (quantity < fields.length) {
       remove(Array.from({ length: fields.length - quantity }, (_, index) => quantity + index))
     }
@@ -179,12 +182,18 @@ export function CopyRegistrationForm({ onSuccess, onCancel }: { onSuccess: (resu
 
       <div className={labelClass}>
         <span>Quantidade de exemplares <span aria-hidden="true">*</span></span>
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" aria-label="Diminuir quantidade" disabled={fields.length <= 1} onClick={() => changeQuantity(fields.length - 1)} className="h-[42px] w-[42px] rounded-[8px] border border-[#c6cedb] bg-white text-[19px] text-[#19294c] disabled:opacity-45">−</button>
-          <output className="flex h-[42px] w-[88px] items-center justify-center rounded-[8px] border border-[#c6cedb] text-[14px] font-semibold text-[#19294c]" aria-label={`Quantidade de exemplares: ${fields.length}`}>{fields.length}</output>
-          <button type="button" aria-label="Aumentar quantidade" disabled={fields.length >= 10} onClick={() => changeQuantity(fields.length + 1)} className="h-[42px] w-[42px] rounded-[8px] border border-[#c6cedb] bg-white text-[19px] text-[#19294c] disabled:opacity-45">+</button>
-          <span className="ml-1 text-[12px] font-normal text-[#718096]">Máximo de 10 por operação</span>
+        <div className="flex h-[42px] max-w-[240px] items-center rounded-[8px] border border-[#c6cedb] bg-white focus-within:border-[#315bbd] focus-within:ring-2 focus-within:ring-[#315bbd]/20">
+          <input type="number" inputMode="numeric" min={1} max={10} step={1} required value={quantityValue} onChange={(event) => {
+            const digits = event.target.value.replace(/\D/g, '').slice(0, 2)
+            setQuantityValue(digits)
+            const quantity = Number(digits)
+            if (digits && quantity > 0) changeQuantity(quantity)
+          }} onBlur={() => {
+            if (!quantityValue || Number(quantityValue) < 1) setQuantityValue(String(fields.length))
+          }} className="h-full min-w-0 flex-1 rounded-[8px] bg-transparent px-[10px] text-[13px] text-[#19294c] outline-none" aria-label="Quantidade de exemplares" />
+          <span className="shrink-0 px-[10px] text-[11px] text-[#7b8493]">exemplares</span>
         </div>
+        <span className="text-[12px] font-normal text-[#718096]">Máximo de 10 por operação</span>
       </div>
 
       <section aria-label="Dados de cada exemplar">

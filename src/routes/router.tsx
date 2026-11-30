@@ -20,6 +20,20 @@ export const router = createHashRouter([
         },
       },
       {
+        path: '/users/search',
+        lazy: async () => {
+          const { default: SearchUsers } = await import('../pages/SearchUsers')
+          return { Component: SearchUsers }
+        },
+      },
+      {
+        path: '/users/unlock',
+        lazy: async () => {
+          const { default: UnlockUsers } = await import('../pages/UnlockUsers')
+          return { Component: UnlockUsers }
+        },
+      },
+      {
         path: '/authors/register',
         lazy: async () => {
           const { default: Authors } = await import('../pages/Authors')
@@ -80,6 +94,13 @@ export const router = createHashRouter([
         lazy: async () => {
           const { default: LoanRules } = await import('../pages/LoanRules')
           return { Component: LoanRules }
+        },
+      },
+      {
+        path: '/loans/borrow',
+        lazy: async () => {
+          const { default: BorrowCopy } = await import('../pages/BorrowCopy')
+          return { Component: BorrowCopy }
         },
       },
       { path: '/home', element: <Navigate replace to="/users/register" /> },

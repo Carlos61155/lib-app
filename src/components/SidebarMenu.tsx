@@ -9,6 +9,7 @@ import {
   UserRound,
   UsersRound,
   LibraryBig,
+  Handshake,
 } from 'lucide-react'
 
 type NavigationItem = {
@@ -19,7 +20,7 @@ type NavigationItem = {
 }
 
 const navigationItems: NavigationItem[] = [
-  { label: 'Usuários', icon: UsersRound, children: [{ label: 'Cadastrar usuário', to: '/users/register' }] },
+  { label: 'Usuários', icon: UsersRound, children: [{ label: 'Buscar usuário', to: '/users/search' }, { label: 'Cadastrar usuário', to: '/users/register' }, { label: 'Desbloquear usuários', to: '/users/unlock' }] },
   { label: 'Autores', icon: UserRound, children: [{ label: 'Cadastrar autor', to: '/authors/register' }] },
   { label: 'Gêneros', icon: Tags, children: [{ label: 'Cadastrar gênero', to: '/genres/register' }] },
   { label: 'Livros', icon: BookOpen, children: [
@@ -34,6 +35,7 @@ const navigationItems: NavigationItem[] = [
       { label: 'Cadastrar exemplar', to: '/copies/register' },
     ],
   },
+  { label: 'Empréstimos', icon: Handshake, children: [{ label: 'Emprestar exemplar', to: '/loans/borrow' }] },
   { label: 'Regras de empréstimo', icon: LibraryBig, children: [{ label: 'Configurar regras', to: '/loan-rules' }] },
 ]
 
@@ -71,7 +73,7 @@ export function SidebarMenu() {
         {navigationItems.map(({ label, icon: Icon, to, children }) => {
           const isActive = activeLabel === label
           const isExpanded = expandedItem === label
-          const itemClassName = `flex min-h-[45px] w-full items-center gap-3 rounded-[9px] px-4 py-2 text-left text-[14px] font-semibold ${isActive && children ? 'text-white' : isActive ? 'bg-[#5680dc] text-white' : 'text-white'}`
+          const itemClassName = `flex min-h-[45px] w-full items-center gap-3 rounded-[9px] px-4 py-2 text-left text-[14px] font-semibold transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${isActive && children ? 'text-white' : isActive ? 'bg-[#5680dc] text-white' : 'text-white'}`
           const contents = <><Icon aria-hidden="true" className="size-[17px] shrink-0" /><span className="min-w-0 flex-1">{label}</span>{children && <ChevronRight aria-hidden="true" className={`size-4 shrink-0 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />}</>
 
           return (
