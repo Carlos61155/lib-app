@@ -46,6 +46,7 @@ model Librarian {
   copyRegistrationsMade   CopyRegistrationLog[]   @relation("CopyRegistrationCreatedBy")
   loanRuleChangeLogs      LoanRuleChangeLog[]
   loansMade               Loan[]                  @relation("LoanCreatedBy")
+  loanDueDateChanges      LoanDueDateChange[]
   readerUnlocks           ReaderUnlockLog[]
 
   @@map("librarians")
@@ -316,12 +317,30 @@ model Loan {
   professor Professor? @relation(fields: [professorId], references: [id], onDelete: Restrict)
   copy      Copy       @relation(fields: [copyId], references: [id], onDelete: Restrict)
   librarian Librarian  @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
+  dueDateChanges LoanDueDateChange[]
 
   @@index([studentId, status])
   @@index([professorId, status])
   @@index([copyId, status])
   @@index([librarianId, createdAt])
   @@map("loans")
+}
+
+model LoanDueDateChange {
+  id              String   @id @default(uuid())
+  loanId          String   @map("loan_id")
+  librarianId     String   @map("librarian_id")
+  previousDueDate DateTime @map("previous_due_date")
+  newDueDate      DateTime @map("new_due_date")
+  reason          String
+  changedAt       DateTime @default(now()) @map("changed_at")
+
+  loan      Loan      @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  librarian Librarian @relation(fields: [librarianId], references: [id], onDelete: Restrict)
+
+  @@index([loanId, changedAt])
+  @@index([librarianId, changedAt])
+  @@map("loan_due_date_changes")
 }
 
 model ReaderUnlockLog {

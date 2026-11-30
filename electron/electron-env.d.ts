@@ -275,9 +275,7 @@ interface Window {
       inventoryCode: string;
     }) => Promise<
       Awaited<
-        ReturnType<
-          import("./loan/loan.service").LoanService["createLoan"]
-        >
+        ReturnType<import("./loan/loan.service").LoanService["createLoan"]>
       >
     >;
 
@@ -372,6 +370,29 @@ interface Window {
         status: "ACTIVE" | "BLOCKED";
         blockedAt: Date | null;
       }[]
+    >;
+
+    searchOngoingLoans: (filters: {
+      name?: string;
+      registrationNumber?: string;
+      inventoryCode?: string;
+      title?: string;
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./loan/loan.service").LoanService["searchOngoingLoans"]
+        >
+      >
+    >;
+
+    updateLoanDueDate: (input: {
+      loanId: string;
+      newDueDate: string;
+      reason: string;
+    }) => Promise<
+      Awaited<
+        ReturnType<import("./loan/loan.service").LoanService["updateDueDate"]>
+      >
     >;
   };
 }

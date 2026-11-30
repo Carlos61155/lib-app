@@ -108,6 +108,11 @@ export type BookGenre = Prisma.BookGenreModel
  */
 export type Loan = Prisma.LoanModel
 /**
+ * Model LoanDueDateChange
+ * 
+ */
+export type LoanDueDateChange = Prisma.LoanDueDateChangeModel
+/**
  * Model ReaderUnlockLog
  * 
  */
