@@ -1,6 +1,10 @@
 import { Prisma } from "../generated/prisma/client";
 import { prisma } from "../database";
 import { CreateLoanSchema } from "./loan.schemas";
+import {
+  SearchOngoingLoansSchema,
+  UpdateLoanDueDateSchema,
+} from "../loan/due-date.schemas";
 
 function startOfToday(): Date {
   const now = new Date();
@@ -21,6 +25,32 @@ function isDatabaseError(error: unknown): error is { code: string } {
     "code" in error &&
     typeof error.code === "string"
   );
+}
+
+function parseLocalDate(value: string): Date {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function addCalendarMonths(date: Date, months: number): Date {
+  const result = new Date(date);
+  const originalDay = result.getDate();
+
+  result.setDate(1);
+  result.setMonth(result.getMonth() + months);
+
+  const lastDayOfTargetMonth = new Date(
+    result.getFullYear(),
+    result.getMonth() + 1,
+    0,
+  ).getDate();
+
+  result.setDate(Math.min(originalDay, lastDayOfTargetMonth));
+  return result;
+}
+
+function localDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 export class LoanService {
@@ -224,5 +254,161 @@ export class LoanService {
 
       throw error;
     }
+  }
+
+  async searchOngoingLoans(input: unknown) {
+    const parsed = SearchOngoingLoansSchema.safeParse(input);
+
+    if (!parsed.success) {
+      throw new Error("LOAN_SEARCH_INPUT_INVALID");
+    }
+
+    const filters = parsed.data;
+    const andFilters: object[] = [];
+
+    if (filters.name) {
+      andFilters.push({
+        OR: [
+          { student: { person: { name: { contains: filters.name } } } },
+          { professor: { person: { name: { contains: filters.name } } } },
+        ],
+      });
+    }
+
+    if (filters.registrationNumber) {
+      andFilters.push({
+        OR: [
+          {
+            student: {
+              registrationNumber: { contains: filters.registrationNumber },
+            },
+          },
+          {
+            professor: {
+              registrationNumber: { contains: filters.registrationNumber },
+            },
+          },
+        ],
+      });
+    }
+
+    return prisma.loan.findMany({
+      where: {
+        status: "IN_PROGRESS",
+        ...(andFilters.length > 0 ? { AND: andFilters } : {}),
+        ...((filters.inventoryCode || filters.title) && {
+          copy: {
+            ...(filters.inventoryCode && {
+              inventoryCode: { contains: filters.inventoryCode },
+            }),
+            ...(filters.title && {
+              book: { title: { contains: filters.title } },
+            }),
+          },
+        }),
+      },
+      orderBy: [{ dueDate: "asc" }, { loanDate: "desc" }],
+      select: {
+        id: true,
+        loanDate: true,
+        dueDate: true,
+        status: true,
+        renewalCount: true,
+        student: {
+          select: {
+            registrationNumber: true,
+            person: { select: { name: true } },
+          },
+        },
+        professor: {
+          select: {
+            registrationNumber: true,
+            person: { select: { name: true } },
+          },
+        },
+        copy: {
+          select: {
+            inventoryCode: true,
+            book: { select: { title: true } },
+          },
+        },
+      },
+    });
+  }
+
+  async updateDueDate(input: unknown, librarianId: string) {
+    const parsed = UpdateLoanDueDateSchema.safeParse(input);
+
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      throw new Error(issue?.message ?? "LOAN_DUE_DATE_INPUT_INVALID");
+    }
+
+    const { loanId, newDueDate: newDueDateValue, reason } = parsed.data;
+    const newDueDate = parseLocalDate(newDueDateValue);
+    const today = startOfToday();
+
+    if (newDueDate < today) {
+      throw new Error("LOAN_DUE_DATE_BEFORE_TODAY");
+    }
+
+    if (newDueDate > addCalendarMonths(today, 3)) {
+      throw new Error("LOAN_DUE_DATE_LIMIT_EXCEEDED");
+    }
+
+    return prisma.$transaction(async (tx) => {
+      const loan = await tx.loan.findUnique({
+        where: { id: loanId },
+        select: {
+          id: true,
+          loanDate: true,
+          dueDate: true,
+          status: true,
+        },
+      });
+
+      if (!loan) {
+        throw new Error("LOAN_NOT_FOUND");
+      }
+
+      if (loan.status !== "IN_PROGRESS") {
+        throw new Error("LOAN_NOT_IN_PROGRESS");
+      }
+
+      if (newDueDate < localDay(loan.loanDate)) {
+        throw new Error("LOAN_DUE_DATE_BEFORE_LOAN_DATE");
+      }
+
+      const updateResult = await tx.loan.updateMany({
+        where: {
+          id: loan.id,
+          status: "IN_PROGRESS",
+        },
+        data: {
+          dueDate: newDueDate,
+        },
+      });
+
+      if (updateResult.count !== 1) {
+        throw new Error("LOAN_NOT_IN_PROGRESS");
+      }
+
+      await tx.loanDueDateChange.create({
+        data: {
+          loanId: loan.id,
+          librarianId,
+          previousDueDate: loan.dueDate,
+          newDueDate,
+          reason,
+        },
+      });
+
+      return {
+        loanId: loan.id,
+        previousDueDate: loan.dueDate,
+        newDueDate,
+        reason,
+      };
+    });
   }
 }

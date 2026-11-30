@@ -109,6 +109,19 @@ type UnlockReaderInput = {
   readerType: "STUDENT" | "PROFESSOR";
 };
 
+type SearchOngoingLoansFilters = {
+  name?: string;
+  registrationNumber?: string;
+  inventoryCode?: string;
+  title?: string;
+};
+
+type UpdateLoanDueDateInput = {
+  loanId: string;
+  newDueDate: string;
+  reason: string;
+};
+
 contextBridge.exposeInMainWorld("authAPI", {
   login: (accessCode: string, password: string) =>
     ipcRenderer.invoke("auth:login", { accessCode, password }),
@@ -192,4 +205,10 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   unlockReader: (input: UnlockReaderInput) =>
     ipcRenderer.invoke("user:unlock", input),
+
+  searchOngoingLoans: (filters: SearchOngoingLoansFilters) =>
+    ipcRenderer.invoke("loan:search-ongoing", filters),
+
+  updateLoanDueDate: (input: UpdateLoanDueDateInput) =>
+    ipcRenderer.invoke("loan:update-due-date", input),
 });

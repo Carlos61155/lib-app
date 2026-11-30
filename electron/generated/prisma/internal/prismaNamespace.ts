@@ -415,6 +415,7 @@ export const ModelName = {
   BookAuthor: 'BookAuthor',
   BookGenre: 'BookGenre',
   Loan: 'Loan',
+  LoanDueDateChange: 'LoanDueDateChange',
   ReaderUnlockLog: 'ReaderUnlockLog',
   LoanRule: 'LoanRule',
   LoanRuleChangeLog: 'LoanRuleChangeLog'
@@ -433,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "readerUnlockLog" | "loanRule" | "loanRuleChangeLog"
+    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "loanDueDateChange" | "readerUnlockLog" | "loanRule" | "loanRuleChangeLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1769,6 +1770,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LoanDueDateChange: {
+      payload: Prisma.$LoanDueDateChangePayload<ExtArgs>
+      fields: Prisma.LoanDueDateChangeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LoanDueDateChangeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LoanDueDateChangeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>
+        }
+        findFirst: {
+          args: Prisma.LoanDueDateChangeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LoanDueDateChangeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>
+        }
+        findMany: {
+          args: Prisma.LoanDueDateChangeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>[]
+        }
+        create: {
+          args: Prisma.LoanDueDateChangeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>
+        }
+        createMany: {
+          args: Prisma.LoanDueDateChangeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LoanDueDateChangeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>[]
+        }
+        delete: {
+          args: Prisma.LoanDueDateChangeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>
+        }
+        update: {
+          args: Prisma.LoanDueDateChangeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>
+        }
+        deleteMany: {
+          args: Prisma.LoanDueDateChangeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LoanDueDateChangeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LoanDueDateChangeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>[]
+        }
+        upsert: {
+          args: Prisma.LoanDueDateChangeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanDueDateChangePayload>
+        }
+        aggregate: {
+          args: Prisma.LoanDueDateChangeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLoanDueDateChange>
+        }
+        groupBy: {
+          args: Prisma.LoanDueDateChangeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoanDueDateChangeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LoanDueDateChangeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoanDueDateChangeCountAggregateOutputType> | number
+        }
+      }
+    }
     ReaderUnlockLog: {
       payload: Prisma.$ReaderUnlockLogPayload<ExtArgs>
       fields: Prisma.ReaderUnlockLogFieldRefs
@@ -2254,6 +2329,19 @@ export const LoanScalarFieldEnum = {
 export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
 
 
+export const LoanDueDateChangeScalarFieldEnum = {
+  id: 'id',
+  loanId: 'loanId',
+  librarianId: 'librarianId',
+  previousDueDate: 'previousDueDate',
+  newDueDate: 'newDueDate',
+  reason: 'reason',
+  changedAt: 'changedAt'
+} as const
+
+export type LoanDueDateChangeScalarFieldEnum = (typeof LoanDueDateChangeScalarFieldEnum)[keyof typeof LoanDueDateChangeScalarFieldEnum]
+
+
 export const ReaderUnlockLogScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
@@ -2532,6 +2620,7 @@ export type GlobalOmitConfig = {
   bookAuthor?: Prisma.BookAuthorOmit
   bookGenre?: Prisma.BookGenreOmit
   loan?: Prisma.LoanOmit
+  loanDueDateChange?: Prisma.LoanDueDateChangeOmit
   readerUnlockLog?: Prisma.ReaderUnlockLogOmit
   loanRule?: Prisma.LoanRuleOmit
   loanRuleChangeLog?: Prisma.LoanRuleChangeLogOmit
