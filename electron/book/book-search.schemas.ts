@@ -24,7 +24,8 @@ export const SearchBooksSchema = z
       .min(1, "SEARCH_ISBN_INVALID")
       .max(20, "SEARCH_ISBN_INVALID")
       .regex(/^[\dXx\s-]+$/, "SEARCH_ISBN_INVALID")
-      .transform((value) => value.replace(/[\s-]/g, "").toUpperCase()),
+      .transform((value) => value.replace(/[\s-]/g, "").toUpperCase())
+      .optional(),
     yearOfPublication: z
       .string()
       .regex(/^\d{4}$/, "SEARCH_YEAR_INVALID")
