@@ -35,7 +35,7 @@ const navigationItems: NavigationItem[] = [
       { label: 'Cadastrar exemplar', to: '/copies/register' },
     ],
   },
-  { label: 'Empréstimos', icon: Handshake, children: [{ label: 'Emprestar exemplar', to: '/loans/borrow' }] },
+  { label: 'Empréstimos', icon: Handshake, children: [{ label: 'Emprestar exemplar', to: '/loans/borrow' }, { label: 'Editar data de devolução', to: '/loans/edit-due-date' }] },
   { label: 'Regras de empréstimo', icon: LibraryBig, children: [{ label: 'Configurar regras', to: '/loan-rules' }] },
 ]
 

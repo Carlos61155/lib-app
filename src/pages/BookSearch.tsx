@@ -98,6 +98,17 @@ function BookSearchForm() {
   const clear = () => { setFilters(emptyFilters); setResults(null); setError('') }
   const search = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const isbn = filters.isbn.trim()
+    if (!isbn) {
+      setError('Informe o ISBN do livro para buscar.')
+      setResults(null)
+      return
+    }
+    if (isbn.length > 20 || !/^[\dXx\s-]+$/.test(isbn)) {
+      setError('Informe um ISBN válido, com até 20 caracteres.')
+      setResults(null)
+      return
+    }
     const hasCriteria = Object.entries(filters).some(([key, value]) => key !== 'availableOnly' && String(value).trim().length > 0)
     if (!hasCriteria) return
     const query = {
@@ -105,7 +116,7 @@ function BookSearchForm() {
       ...(filters.author.trim() ? { author: filters.author.trim() } : {}),
       ...(filters.genre.trim() ? { genre: filters.genre.trim() } : {}),
       ...(filters.publisher.trim() ? { publisher: filters.publisher.trim() } : {}),
-      ...(filters.isbn.trim() ? { isbn: filters.isbn.trim() } : {}),
+      isbn,
       ...(filters.yearOfPublication ? { yearOfPublication: filters.yearOfPublication } : {}),
       ...(filters.availableOnly ? { availableOnly: true } : {}),
     }
@@ -128,9 +139,9 @@ function BookSearchForm() {
   return <div className={pageContentClass}>
     <header className="mb-4"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#315bbd]">Acervo</p><h1 className={`mt-1 ${pageTitleClass}`}>Buscar Livro</h1><p className={`mt-1 ${pageDescriptionClass}`}>Pesquise livros cadastrados e consulte seus detalhes e exemplares.</p></header>
     <form onSubmit={search} noValidate className={pageCardClass}>
-      <div className="mb-4 flex items-start gap-3"><span className="flex size-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#eef3ff] text-[#315bbd]"><Search aria-hidden="true" className="size-4" /></span><div><h2 className="text-[14px] font-bold leading-5 text-[#19294c]">Critérios de busca</h2><p className="text-[11px] leading-4 text-[#718096]">Preencha um ou mais campos para localizar livros.</p></div></div>
+      <div className="mb-4 flex items-start gap-3"><span className="flex size-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#eef3ff] text-[#315bbd]"><Search aria-hidden="true" className="size-4" /></span><div><h2 className="text-[14px] font-bold leading-5 text-[#19294c]">Critérios de busca</h2><p className="text-[11px] leading-4 text-[#718096]">Informe o ISBN obrigatório. Você também pode combinar outros critérios.</p></div></div>
       {error && <p role="alert" className="mb-3 flex items-center gap-2 rounded-[8px] bg-[#fff0f1] px-3 py-2 text-[11px] font-medium text-[#a52836]"><AlertCircle aria-hidden="true" className="size-4 shrink-0" />{error}</p>}
-      <div className="grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{textFields.map(({ key, label, placeholder }) => <label key={key} className={labelClass}><span>{label}</span><input value={filters[key]} onChange={(event) => update(key, event.target.value)} inputMode={key === 'yearOfPublication' ? 'numeric' : undefined} autoComplete="off" placeholder={placeholder} className={fieldClass} /></label>)}</div>
+      <div className="grid grid-cols-1 gap-x-3 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{textFields.map(({ key, label, placeholder }) => <label key={key} className={labelClass}><span>{label}{key === 'isbn' && <span aria-hidden="true"> *</span>}</span><input value={filters[key]} onChange={(event) => update(key, event.target.value)} inputMode={key === 'yearOfPublication' || key === 'isbn' ? 'numeric' : undefined} autoComplete="off" placeholder={placeholder} required={key === 'isbn'} aria-required={key === 'isbn'} aria-invalid={key === 'isbn' && Boolean(error && (!filters.isbn.trim() || filters.isbn.trim().length > 20 || !/^[\dXx\s-]+$/.test(filters.isbn.trim())))} className={fieldClass} /></label>)}</div>
       <div className="mt-4 flex flex-col gap-3 border-t border-[#e6e9ef] pt-3 sm:flex-row sm:items-center"><label className="flex flex-1 items-center gap-2 text-[11px] font-medium text-[#52627f]"><input type="checkbox" checked={filters.availableOnly} onChange={(event) => update('availableOnly', event.target.checked)} className="size-4 accent-[#315bbd]" />Somente livros com exemplares disponíveis</label><div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={clear} className="h-[38px] rounded-[8px] border border-[#c6cedb] bg-white px-4 text-[11px] font-semibold text-[#19294c] transition hover:bg-[#f7f9fc]">Limpar filtros</button><button type="submit" disabled={loading} className="inline-flex h-[38px] items-center justify-center gap-2 rounded-[8px] bg-[#315bbd] px-4 text-[11px] font-semibold text-white transition hover:bg-[#294fa9] disabled:cursor-wait disabled:opacity-65">{loading ? <LoaderCircle aria-hidden="true" className="size-3.5 animate-spin" /> : <Search aria-hidden="true" className="size-3.5" />}{loading ? 'Buscando...' : 'Buscar livros'}</button></div></div>
     </form>
     <section aria-live="polite" className={`mt-3 ${pageCardClass}`}>
