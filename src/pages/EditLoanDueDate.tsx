@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { AlertCircle, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, LoaderCircle, Search } from 'lucide-react'
+import { AlertCircle, CheckCircle2, LoaderCircle, Search } from 'lucide-react'
 import { DashboardLayout } from '@/components/DashboardLayout'
 import {
   pageCardClass,
@@ -17,7 +17,6 @@ type UpdateResult = Awaited<ReturnType<typeof window.authAPI.updateLoanDueDate>>
 
 const reasonMinLength = 25
 const reasonMaxLength = 100
-const weekdays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 
 function dateKey(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
@@ -41,8 +40,21 @@ function formatDate(value: Date | string) {
   return new Intl.DateTimeFormat('pt-BR').format(localDate(value))
 }
 
-function formatLongDate(value: Date) {
-  return new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(value)
+function formatDateInput(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 8)
+  if (digits.length <= 2) return digits
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`
+}
+
+function parseDateInput(value: string) {
+  if (!value) return undefined
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value)
+  if (!match) return null
+  const [, day, month, year] = match
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)))
+  if (date.getUTCFullYear() !== Number(year) || date.getUTCMonth() !== Number(month) - 1 || date.getUTCDate() !== Number(day)) return null
+  return `${year}-${month}-${day}`
 }
 
 function readerName(loan: Loan) {
@@ -67,52 +79,6 @@ function Detail({ label, value }: { label: string; value: string | number }) {
   return <div className="min-w-0"><dt className="text-[9px] font-semibold uppercase tracking-[0.04em] text-[#718096]">{label}</dt><dd className="mt-1 break-words text-[11px] font-semibold leading-4 text-[#19294c]">{value}</dd></div>
 }
 
-function CalendarPicker({ value, minDate, maxDate, onChange }: {
-  value: string
-  minDate: Date
-  maxDate: Date
-  onChange: (value: string) => void
-}) {
-  const [open, setOpen] = useState(false)
-  const [visibleMonth, setVisibleMonth] = useState(() => {
-    const date = value ? localDate(value) : minDate
-    return new Date(date.getFullYear(), date.getMonth(), 1)
-  })
-  const firstDay = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1)
-  const leadingDays = (firstDay.getDay() + 6) % 7
-  const daysInMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 0).getDate()
-  const days = [...Array(leadingDays).fill(null), ...Array.from({ length: daysInMonth }, (_, index) => index + 1)]
-  const minKey = dateKey(minDate)
-  const maxKey = dateKey(maxDate)
-  const minMonth = new Date(minDate.getFullYear(), minDate.getMonth(), 1)
-  const maxMonth = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1)
-
-  return <div className="relative">
-    <button type="button" aria-label="Escolher nova data de devolução" aria-expanded={open} onClick={() => setOpen((current) => !current)} className={`${pageFieldClass} flex items-center justify-between text-left font-normal`}>
-      <span className={value ? 'font-medium text-[#19294c]' : 'text-[#8792a5]'}>{value ? formatDate(value) : 'dd/mm/aaaa'}</span>
-      <CalendarDays aria-hidden="true" className="size-4 text-[#718096]" />
-    </button>
-    {open && <div role="dialog" aria-label="Seletor de calendário" className="absolute right-0 top-[46px] z-30 w-[280px] rounded-[10px] border border-[#dfe3ea] bg-white p-3 shadow-[0_12px_34px_rgba(24,43,82,0.16)]">
-      <div className="mb-2 flex items-center justify-between">
-        <button type="button" aria-label="Mês anterior" disabled={visibleMonth <= minMonth} onClick={() => setVisibleMonth((current) => new Date(current.getFullYear(), current.getMonth() - 1, 1))} className="flex size-8 items-center justify-center rounded-md text-[#52627f] hover:bg-[#f1f4fa] disabled:opacity-35"><ChevronLeft aria-hidden="true" className="size-4" /></button>
-        <p className="text-[12px] font-bold capitalize text-[#19294c]">{formatLongDate(visibleMonth)}</p>
-        <button type="button" aria-label="Próximo mês" disabled={visibleMonth >= maxMonth} onClick={() => setVisibleMonth((current) => new Date(current.getFullYear(), current.getMonth() + 1, 1))} className="flex size-8 items-center justify-center rounded-md text-[#52627f] hover:bg-[#f1f4fa] disabled:opacity-35"><ChevronRight aria-hidden="true" className="size-4" /></button>
-      </div>
-      <div className="grid grid-cols-7 gap-1 text-center">{weekdays.map((day) => <span key={day} className="py-1 text-[9px] font-semibold text-[#8792a5]">{day}</span>)}
-        {days.map((day, index) => {
-          if (day === null) return <span key={`blank-${index}`} />
-          const date = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), day)
-          const key = dateKey(date)
-          const disabled = key < minKey || key > maxKey
-          const selected = key === value
-          return <button key={key} type="button" disabled={disabled} aria-pressed={selected} onClick={() => { onChange(key); setOpen(false) }} className={`flex size-8 items-center justify-center rounded-full text-[10px] font-medium transition ${selected ? 'bg-[#315bbd] text-white' : disabled ? 'cursor-not-allowed text-[#c6cedb]' : 'text-[#52627f] hover:bg-[#eef3ff] hover:text-[#315bbd]'}`}>{day}</button>
-        })}
-      </div>
-      <p className="mt-2 border-t border-[#e6e9ef] pt-2 text-[9px] text-[#718096]">Datas em cinza não estão disponíveis.</p>
-    </div>}
-  </div>
-}
-
 export default function EditLoanDueDate() {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Loan[] | null>(null)
@@ -133,9 +99,12 @@ export default function EditLoanDueDate() {
   const minDate = selectedLoanDate > today ? selectedLoanDate : today
   const oldDueDate = selected ? localDate(selected.dueDate) : today
   const isOverdue = Boolean(selected && oldDueDate < today)
-  const dateError = newDueDate && (newDueDate < dateKey(minDate)
-    ? 'A nova data não pode ser anterior à data atual nem à data do empréstimo.'
-    : newDueDate > dateKey(maxDate) ? 'A nova data não pode ultrapassar o limite máximo de 3 meses a partir de hoje.' : '')
+  const parsedNewDueDate = parseDateInput(newDueDate)
+  const dateError = !newDueDate ? '' : parsedNewDueDate === null
+    ? 'Informe uma data válida no formato DD/MM/AAAA.'
+    : parsedNewDueDate && (parsedNewDueDate < dateKey(minDate)
+      ? 'A nova data não pode ser anterior à data atual nem à data do empréstimo.'
+      : parsedNewDueDate > dateKey(maxDate) ? 'A nova data não pode ultrapassar o limite máximo de 3 meses a partir de hoje.' : '')
   const reasonError = reason.trim().length > 0 && reason.trim().length < reasonMinLength
     ? `Informe ao menos ${reasonMinLength} caracteres para o motivo.`
     : reason.length > reasonMaxLength ? `O motivo não pode ultrapassar ${reasonMaxLength} caracteres.` : ''
@@ -182,7 +151,7 @@ export default function EditLoanDueDate() {
   const reviewChange = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!selected) return
-    if (!newDueDate) {
+    if (!parsedNewDueDate) {
       setError('Escolha a nova data de devolução.')
       return
     }
@@ -194,7 +163,7 @@ export default function EditLoanDueDate() {
       setError(reasonError || `O motivo deve ter entre ${reasonMinLength} e ${reasonMaxLength} caracteres.`)
       return
     }
-    if (newDueDate === dateKey(oldDueDate)) {
+    if (parsedNewDueDate === dateKey(oldDueDate)) {
       setError('A nova data deve ser diferente da data de devolução vigente.')
       return
     }
@@ -203,11 +172,11 @@ export default function EditLoanDueDate() {
   }
 
   const confirmChange = async () => {
-    if (!selected || !newDueDate) return
+    if (!selected || !parsedNewDueDate) return
     setSaving(true)
     setError('')
     try {
-      const result = await window.authAPI.updateLoanDueDate({ loanId: selected.id, newDueDate, reason: reason.trim() })
+      const result = await window.authAPI.updateLoanDueDate({ loanId: selected.id, newDueDate: parsedNewDueDate, reason: reason.trim() })
       setUpdated(result)
       setCompletedLoan(selected)
       setConfirmOpen(false)
@@ -258,7 +227,7 @@ export default function EditLoanDueDate() {
           <form onSubmit={reviewChange} noValidate>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className={pageLabelClass}><span>Data de devolução vigente</span><span className="flex h-[42px] items-center justify-between rounded-[8px] border border-[#e1e5ec] bg-[#f7f8fa] px-3 text-[12px] font-semibold text-[#52627f]"><span>{formatDate(selected.dueDate)}</span><span className={`rounded-full px-2 py-1 text-[9px] font-semibold ${isOverdue ? 'bg-[#fdebec] text-[#b42331]' : 'bg-[#e5f5ee] text-[#096644]'}`}>{isOverdue ? 'Em atraso' : 'No prazo'}</span></span></label>
-              <label className={pageLabelClass}><span>Nova data de devolução <span aria-hidden="true">*</span></span><CalendarPicker value={newDueDate} minDate={minDate} maxDate={maxDate} onChange={(value) => { setNewDueDate(value); setError('') }} />{dateError && <span role="alert" className="text-[10px] font-normal text-[#b42331]">{dateError}</span>}</label>
+              <label className={pageLabelClass}><span>Nova data de devolução <span aria-hidden="true">*</span></span><input value={newDueDate} onChange={(event) => { setNewDueDate(formatDateInput(event.target.value)); setError('') }} type="text" inputMode="numeric" autoComplete="off" maxLength={10} placeholder="dd/mm/aaaa" className={pageFieldClass} aria-invalid={Boolean(dateError)} aria-describedby={dateError ? 'due-date-error' : undefined} required />{dateError && <span id="due-date-error" role="alert" className="text-[10px] font-normal text-[#b42331]">{dateError}</span>}</label>
             </div>
             <label className={`${pageLabelClass} mt-3`}><span>Motivo da alteração <span aria-hidden="true">*</span></span><textarea value={reason} onChange={(event) => { if (event.target.value.length <= reasonMaxLength) setReason(event.target.value); setError('') }} rows={3} maxLength={reasonMaxLength} placeholder="Explique por que a data está sendo alterada" className="w-full resize-y rounded-[8px] border border-[#c6cedb] bg-white px-[10px] py-2 text-[12px] font-medium text-[#19294c] placeholder:font-normal placeholder:text-[#8792a5] outline-none transition focus:border-[#315bbd] focus:ring-2 focus:ring-[#315bbd]/20 aria-[invalid=true]:border-[#c43d4b]" aria-invalid={Boolean(reasonError)} />
               <span className={`flex justify-between text-[9px] font-normal ${reasonError ? 'text-[#b42331]' : 'text-[#8792a5]'}`}><span>{reasonError || `Mínimo de ${reasonMinLength} caracteres`}</span><span>{reason.length}/{reasonMaxLength}</span></span>
@@ -276,7 +245,7 @@ export default function EditLoanDueDate() {
       <section role="dialog" aria-modal="true" aria-labelledby="edit-due-date-confirm-title" className="my-auto w-full max-w-[560px] rounded-[10px] bg-white p-5 shadow-[0_16px_50px_rgba(16,24,40,0.24)] sm:p-7">
         <h2 id="edit-due-date-confirm-title" className="text-[16px] font-bold leading-6 text-[#19294c]">Confirmar alteração</h2>
         <p className="mt-1 text-[10px] text-[#718096]">{readerName(selected)} · {selected.copy.book.title} · tombo {selected.copy.inventoryCode}</p>
-        <dl className="mt-4 grid gap-3 sm:grid-cols-2"><Detail label="Data anterior" value={formatDate(selected.dueDate)} /><Detail label="Nova data" value={formatDate(newDueDate)} /></dl>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2"><Detail label="Data anterior" value={formatDate(selected.dueDate)} /><Detail label="Nova data" value={formatDate(parsedNewDueDate ?? newDueDate)} /></dl>
         <div className="mt-3"><Detail label="Motivo" value={reason.trim()} /></div>
         <p className="mt-3 rounded-[8px] bg-[#edf2ff] px-3 py-2 text-[9px] leading-4 text-[#365a7e]">Esta edição não consome renovação. Comunique a nova data ao leitor.</p>
         {error && <p role="alert" className="mt-3 text-[10px] text-[#b42331]">{error}</p>}

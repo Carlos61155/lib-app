@@ -13,5 +13,5 @@
 - Reutilizar `DashboardLayout`, Inter, classes de formulário e tokens de `pageStyles`.
 - Manter o azul IFCE, cartões brancos, fundos cinza claros e badges semânticos de situação.
 - Usar etapas com círculos de progresso e campos responsivos em colunas, conforme screenshots.
-- Calendário de data usa seletor em popover e confirmação em diálogo; exibir datas em pt-BR e preservar os estados de validação e sucesso.
+- Campos de data usam máscara `DD/MM/AAAA` e entrada numérica, com validação da data real; confirmação em diálogo e datas exibidas em pt-BR.
 - Na busca de usuários, reutilizar `pageContentClass`, `pageCardClass` e os controles de `pageStyles`; exibir status ativo/bloqueado com badges verde/vermelho e datas em pt-BR.
