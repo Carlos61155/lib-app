@@ -16355,7 +16355,7 @@ const SearchBooksSchema = object({
   author: partialText,
   genre: partialText,
   publisher: string().trim().min(2, "SEARCH_TEXT_TOO_SHORT").max(200).optional(),
-  isbn: string().trim().min(1, "SEARCH_ISBN_INVALID").max(20, "SEARCH_ISBN_INVALID").regex(/^[\dXx\s-]+$/, "SEARCH_ISBN_INVALID").transform((value) => value.replace(/[\s-]/g, "").toUpperCase()),
+  isbn: string().trim().min(1, "SEARCH_ISBN_INVALID").max(20, "SEARCH_ISBN_INVALID").regex(/^[\dXx\s-]+$/, "SEARCH_ISBN_INVALID").transform((value) => value.replace(/[\s-]/g, "").toUpperCase()).optional(),
   yearOfPublication: string().regex(/^\d{4}$/, "SEARCH_YEAR_INVALID").refine(
     (value) => Number(value) <= (/* @__PURE__ */ new Date()).getFullYear(),
     "SEARCH_YEAR_CANNOT_BE_FUTURE"
