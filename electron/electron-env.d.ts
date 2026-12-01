@@ -355,6 +355,8 @@ interface Window {
       >
     >;
 
+    getBookCoverData: (coverPath: string) => Promise<string | null>;
+
     searchUsers: (filters: {
       name?: string;
       registrationNumber?: string;

@@ -197,6 +197,9 @@ contextBridge.exposeInMainWorld("authAPI", {
   getBookSearchDetails: (bookId: string) =>
     ipcRenderer.invoke("book:search-details", bookId),
 
+  getBookCoverData: (coverPath: string) =>
+    ipcRenderer.invoke("book:cover-data", coverPath),
+
   searchUsers: (filters: SearchUsersFilters) =>
     ipcRenderer.invoke("user:search", filters),
 

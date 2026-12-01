@@ -35,6 +35,7 @@ function formatError(error: unknown) {
 function BookDetailsView({ bookId }: { bookId: string }) {
   const navigate = useNavigate()
   const [book, setBook] = useState<BookDetails | null>(null)
+  const [coverDataUrl, setCoverDataUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -42,8 +43,18 @@ function BookDetailsView({ bookId }: { bookId: string }) {
     let cancelled = false
     setLoading(true)
     setError('')
-    window.authAPI.getBookSearchDetails(bookId).then((result) => {
-      if (!cancelled) setBook(result)
+    setCoverDataUrl(null)
+    window.authAPI.getBookSearchDetails(bookId).then(async (result) => {
+      if (cancelled) return
+      setBook(result)
+      if (result.coverPath) {
+        try {
+          const cover = await window.authAPI.getBookCoverData(result.coverPath)
+          if (!cancelled) setCoverDataUrl(cover)
+        } catch {
+          if (!cancelled) setCoverDataUrl(null)
+        }
+      }
     }).catch((reason: unknown) => {
       if (!cancelled) setError(reason instanceof Error && reason.message.includes('BOOK_NOT_FOUND')
         ? 'Este livro não foi encontrado.'
@@ -68,8 +79,7 @@ function BookDetailsView({ bookId }: { bookId: string }) {
             <div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-[14px] font-bold text-[#19294c]">Detalhes do livro</h2><span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-semibold ${book.isActive ? 'bg-[#e5f5ee] text-[#096644]' : 'bg-[#fdebec] text-[#b42331]'}`}>{book.isActive ? 'Ativo' : 'Inativo'}</span></div>
             <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-[112px_minmax(0,1fr)]">
               <div className="flex justify-center sm:justify-start">
-                {/* TODO(backend): expose a safe image URL or data URL for coverPath, which is relative to app userData. */}
-                {book.coverPath ? <img src={`file://${book.coverPath}`} alt={`Capa de ${book.title}`} className="h-[156px] w-[112px] rounded-[8px] object-cover shadow-sm" /> : <div className="flex h-[156px] w-[112px] flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-[#c6cedb] bg-[#f7f9fc] text-[#8792a5]"><BookOpen aria-hidden="true" className="size-7" /><span className="text-[10px]">Sem capa</span></div>}
+                {coverDataUrl ? <img src={coverDataUrl} alt={`Capa de ${book.title}`} className="h-[156px] w-[112px] rounded-[8px] object-cover shadow-sm" /> : <div className="flex h-[156px] w-[112px] flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-[#c6cedb] bg-[#f7f9fc] text-[#8792a5]"><BookOpen aria-hidden="true" className="size-7" /><span className="text-[10px]">{book.coverPath ? 'Capa indisponível' : 'Sem capa'}</span></div>}
               </div>
               <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
               <Detail label="Título" value={book.title} /><Detail label="Autores" value={book.authors.map((author) => author.name).join(', ')} /><Detail label="Gêneros" value={book.genres.map((genre) => genre.name).join(', ')} /><Detail label="ISBN" value={book.isbn} />

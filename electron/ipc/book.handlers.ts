@@ -32,6 +32,50 @@ export function registerBookHandlers(bookService: BookService): void {
     return bookService.getBookDetails(bookId);
   });
 
+  ipcMain.handle("book:cover-data", async (event, coverPath: unknown) => {
+    await requireActiveLibrarian(event);
+
+    if (
+      typeof coverPath !== "string" ||
+      !/^book-covers\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(?:jpg|png|webp)$/i.test(
+        coverPath,
+      )
+    ) {
+      return null;
+    }
+
+    const coverDirectory = path.resolve(app.getPath("userData"), "book-covers");
+    const absoluteCoverPath = path.resolve(
+      coverDirectory,
+      path.basename(coverPath),
+    );
+    if (path.dirname(absoluteCoverPath) !== coverDirectory) return null;
+
+    try {
+      const fileInfo = await stat(absoluteCoverPath);
+      if (!fileInfo.isFile() || fileInfo.size > MAX_BOOK_COVER_BYTES) return null;
+
+      const bytes = await readFile(absoluteCoverPath);
+      if (bytes.length > MAX_BOOK_COVER_BYTES) return null;
+
+      const imageType = detectBookCoverType(bytes);
+      if (!imageType) return null;
+
+      return `data:${imageType.mimeType};base64,${bytes.toString("base64")}`;
+    } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "ENOENT"
+      ) {
+        return null;
+      }
+
+      throw error;
+    }
+  });
+
   ipcMain.handle("book:create", async (event, input: unknown) => {
     const librarianId = await requireActiveLibrarian(event);
 
