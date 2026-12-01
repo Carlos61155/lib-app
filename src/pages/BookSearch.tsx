@@ -68,6 +68,7 @@ function BookDetailsView({ bookId }: { bookId: string }) {
             <div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-[14px] font-bold text-[#19294c]">Detalhes do livro</h2><span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-semibold ${book.isActive ? 'bg-[#e5f5ee] text-[#096644]' : 'bg-[#fdebec] text-[#b42331]'}`}>{book.isActive ? 'Ativo' : 'Inativo'}</span></div>
             <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-[112px_minmax(0,1fr)]">
               <div className="flex justify-center sm:justify-start">
+                {/* TODO(backend): expose a safe image URL or data URL for coverPath, which is relative to app userData. */}
                 {book.coverPath ? <img src={`file://${book.coverPath}`} alt={`Capa de ${book.title}`} className="h-[156px] w-[112px] rounded-[8px] object-cover shadow-sm" /> : <div className="flex h-[156px] w-[112px] flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-[#c6cedb] bg-[#f7f9fc] text-[#8792a5]"><BookOpen aria-hidden="true" className="size-7" /><span className="text-[10px]">Sem capa</span></div>}
               </div>
               <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
