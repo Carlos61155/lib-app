@@ -1,7 +1,3 @@
-# Libapp
-
-Aplicativo desktop de gestão da biblioteca do IFCE. Permite cadastrar usuários, autores, gêneros, livros e exemplares; pesquisar livros e exemplares; e configurar regras de empréstimo.
-
 ## Principais tecnologias usadas
 
 Electron, React, TypeScript, Vite, Tailwind CSS, Prisma e SQLite.
