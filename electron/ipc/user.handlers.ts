@@ -12,6 +12,11 @@ export function registerUserHandlers(
     return userService.searchUsers(filters);
   });
 
+  ipcMain.handle("user:details", async (event, input: unknown) => {
+    await requireActiveLibrarian(event);
+    return userService.getUserDetails(input);
+  });
+
   ipcMain.handle("user:search-blocked", async (event, filters: unknown) => {
     await requireActiveLibrarian(event);
     return unlockService.searchBlockedReaders(filters);

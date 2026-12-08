@@ -374,6 +374,15 @@ interface Window {
       }[]
     >;
 
+    getUserDetails: (input: {
+      readerId: string;
+      readerType: "STUDENT" | "PROFESSOR";
+    }) => Promise<
+      Awaited<
+        ReturnType<import("./user/user.service").UserService["getUserDetails"]>
+      >
+    >;
+
     searchOngoingLoans: (filters: {
       name?: string;
       registrationNumber?: string;
