@@ -203,6 +203,11 @@ contextBridge.exposeInMainWorld("authAPI", {
   searchUsers: (filters: SearchUsersFilters) =>
     ipcRenderer.invoke("user:search", filters),
 
+  getUserDetails: (input: {
+    readerId: string;
+    readerType: "STUDENT" | "PROFESSOR";
+  }) => ipcRenderer.invoke("user:details", input),
+
   searchBlockedReaders: (filters: SearchBlockedReadersFilters) =>
     ipcRenderer.invoke("user:search-blocked", filters),
 
