@@ -393,6 +393,19 @@ export class LoanService {
         throw new Error("LOAN_NOT_IN_PROGRESS");
       }
 
+      await tx.loanNotification.updateMany({
+        where: {
+          loanId: loan.id,
+          dueDate: loan.dueDate,
+          status: "PENDING",
+        },
+        data: {
+          status: "UNDELIVERED",
+          failureReason:
+            "A data de devolução foi alterada; aviso anterior substituído.",
+        },
+      });
+
       await tx.loanDueDateChange.create({
         data: {
           loanId: loan.id,

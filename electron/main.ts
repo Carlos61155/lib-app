@@ -24,6 +24,8 @@ import { registerLoanHandlers } from "./ipc/loan.handlers";
 import { UserService } from "./user/user.service";
 import { registerUserHandlers } from "./ipc/user.handlers";
 import { ReaderUnlockService } from "./user/unlock.service";
+import { LoanNotificationService } from "./loan/loan-notification.service";
+import { registerLoanNotificationHandlers } from "./ipc/loan-notification.handlers";
 
 const require = createRequire(import.meta.url);
 const { config: loadDotEnv } = require("dotenv") as {
@@ -40,6 +42,7 @@ const loanRuleService = new LoanRuleService();
 const loanService = new LoanService();
 const userService = new UserService();
 const readerUnlockService = new ReaderUnlockService();
+const loanNotificationService = new LoanNotificationService();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -142,6 +145,7 @@ registerBookHandlers(bookService);
 registerCopyHandlers(copyService);
 registerLoanHandlers(loanRuleService, loanService);
 registerUserHandlers(userService, readerUnlockService);
+registerLoanNotificationHandlers(loanNotificationService);
 
 app
   .whenReady()
@@ -187,6 +191,21 @@ app
       : path.resolve(app.getAppPath(), "prisma", "migrations");
     await applySqliteMigrations(migrationsDirectory);
     await ensureDefaultLoanRules(prisma);
+
+    const runLoanNotificationCheck = () => {
+      void loanNotificationService
+        .checkAndSend()
+        .then((result) => {
+          if (result.sent || result.pending || result.failed) {
+            console.info("Loan notification check completed:", result);
+          }
+        })
+        .catch((error: unknown) => {
+          console.error("Loan notification check failed:", error);
+        });
+    };
+    runLoanNotificationCheck();
+    setInterval(runLoanNotificationCheck, 60 * 60 * 1000);
 
     const librarianCreated = await authService.provisionInitialLibrarian({
       name: process.env.INITIAL_LIBRARIAN_NAME,

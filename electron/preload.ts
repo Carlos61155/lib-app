@@ -219,4 +219,7 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   updateLoanDueDate: (input: UpdateLoanDueDateInput) =>
     ipcRenderer.invoke("loan:update-due-date", input),
+
+  listUndeliveredLoanNotifications: () =>
+    ipcRenderer.invoke("loan-notifications:list-undelivered"),
 });

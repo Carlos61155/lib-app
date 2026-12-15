@@ -318,12 +318,49 @@ model Loan {
   copy      Copy       @relation(fields: [copyId], references: [id], onDelete: Restrict)
   librarian Librarian  @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
   dueDateChanges LoanDueDateChange[]
+  notifications  LoanNotification[]
 
   @@index([studentId, status])
   @@index([professorId, status])
   @@index([copyId, status])
   @@index([librarianId, createdAt])
   @@map("loans")
+}
+
+enum LoanNotificationType {
+  DUE_SOON
+  OVERDUE
+
+  @@map("loan_notification_type")
+}
+
+enum LoanNotificationStatus {
+  SENT
+  PENDING
+  UNDELIVERED
+
+  @@map("loan_notification_status")
+}
+
+model LoanNotification {
+  id               String                  @id @default(uuid())
+  loanId           String                  @map("loan_id")
+  dueDate          DateTime                @map("due_date")
+  type             LoanNotificationType
+  recipient        String
+  status           LoanNotificationStatus  @default(PENDING)
+  attempts         Int                     @default(0)
+  lastAttemptAt    DateTime?               @map("last_attempt_at")
+  sentAt           DateTime?               @map("sent_at")
+  failureReason    String?                 @map("failure_reason")
+  createdAt        DateTime                @default(now()) @map("created_at")
+  updatedAt        DateTime                @updatedAt @map("updated_at")
+
+  loan Loan @relation(fields: [loanId], references: [id], onDelete: Restrict)
+
+  @@unique([loanId, dueDate, type])
+  @@index([status, createdAt])
+  @@map("loan_notifications")
 }
 
 model LoanDueDateChange {
