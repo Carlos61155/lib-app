@@ -26,6 +26,7 @@ import { registerUserHandlers } from "./ipc/user.handlers";
 import { ReaderUnlockService } from "./user/unlock.service";
 import { LoanNotificationService } from "./loan/loan-notification.service";
 import { registerLoanNotificationHandlers } from "./ipc/loan-notification.handlers";
+import { ReaderBlockService } from "./user/reader-block.service";
 
 const require = createRequire(import.meta.url);
 const { config: loadDotEnv } = require("dotenv") as {
@@ -42,6 +43,7 @@ const loanRuleService = new LoanRuleService();
 const loanService = new LoanService();
 const userService = new UserService();
 const readerUnlockService = new ReaderUnlockService();
+const readerBlockService = new ReaderBlockService();
 const loanNotificationService = new LoanNotificationService();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -144,7 +146,7 @@ registerGenreHandlers(genreService);
 registerBookHandlers(bookService);
 registerCopyHandlers(copyService);
 registerLoanHandlers(loanRuleService, loanService);
-registerUserHandlers(userService, readerUnlockService);
+registerUserHandlers(userService, readerUnlockService, readerBlockService);
 registerLoanNotificationHandlers(loanNotificationService);
 
 app

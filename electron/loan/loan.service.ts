@@ -116,6 +116,17 @@ export class LoanService {
             throw new Error("LOAN_READER_BLOCKED");
           }
 
+          const activeBlock = await tx.readerBlock.findFirst({
+            where: {
+              ...(readerType === "STUDENT"
+                ? { studentId: readerId }
+                : { professorId: readerId }),
+              unblockedAt: null,
+            },
+            select: { id: true },
+          });
+          if (activeBlock) throw new Error("LOAN_READER_BLOCKED");
+
           const rule = await tx.loanRule.findUnique({
             where: { profile: readerType },
             select: {
@@ -244,6 +255,31 @@ export class LoanService {
         },
       );
     } catch (error) {
+      if (error instanceof Error && error.message === "LOAN_READER_HAS_OVERDUE") {
+        const readerFilter = readerType === "STUDENT"
+          ? { studentId: readerId }
+          : { professorId: readerId };
+        const current = await prisma.readerBlock.findFirst({
+          where: { ...readerFilter, unblockedAt: null },
+          select: { id: true },
+        });
+        if (!current) {
+          try {
+            await prisma.readerBlock.create({
+              data: {
+                ...readerFilter,
+                source: "OVERDUE",
+                blockedAt: new Date(),
+                reason: "Empréstimo(s) em atraso",
+              },
+            });
+          } catch (blockError) {
+            if (!isDatabaseError(blockError) || blockError.code !== "P2002") {
+              throw blockError;
+            }
+          }
+        }
+      }
       if (error instanceof Error && error.message.startsWith("LOAN_")) {
         throw error;
       }

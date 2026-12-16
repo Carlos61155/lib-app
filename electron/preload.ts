@@ -109,6 +109,8 @@ type UnlockReaderInput = {
   readerType: "STUDENT" | "PROFESSOR";
 };
 
+type BlockReaderInput = UnlockReaderInput & { reason: string };
+
 type SearchOngoingLoansFilters = {
   name?: string;
   registrationNumber?: string;
@@ -210,6 +212,12 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   searchBlockedReaders: (filters: SearchBlockedReadersFilters) =>
     ipcRenderer.invoke("user:search-blocked", filters),
+
+  searchReadersForBlocking: (filters: SearchUsersFilters) =>
+    ipcRenderer.invoke("user:search-for-block", filters),
+
+  blockReader: (input: BlockReaderInput) =>
+    ipcRenderer.invoke("user:block-reader", input),
 
   unlockReader: (input: UnlockReaderInput) =>
     ipcRenderer.invoke("user:unlock", input),

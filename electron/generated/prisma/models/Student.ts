@@ -30,7 +30,6 @@ export type StudentMinAggregateOutputType = {
   registrationNumber: string | null
   course: string | null
   isActive: boolean | null
-  blockedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -41,7 +40,6 @@ export type StudentMaxAggregateOutputType = {
   registrationNumber: string | null
   course: string | null
   isActive: boolean | null
-  blockedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,7 +50,6 @@ export type StudentCountAggregateOutputType = {
   registrationNumber: number
   course: number
   isActive: number
-  blockedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -65,7 +62,6 @@ export type StudentMinAggregateInputType = {
   registrationNumber?: true
   course?: true
   isActive?: true
-  blockedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,7 +72,6 @@ export type StudentMaxAggregateInputType = {
   registrationNumber?: true
   course?: true
   isActive?: true
-  blockedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,7 +82,6 @@ export type StudentCountAggregateInputType = {
   registrationNumber?: true
   course?: true
   isActive?: true
-  blockedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -171,7 +165,6 @@ export type StudentGroupByOutputType = {
   registrationNumber: string
   course: string
   isActive: boolean
-  blockedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: StudentCountAggregateOutputType | null
@@ -203,12 +196,11 @@ export type StudentWhereInput = {
   registrationNumber?: Prisma.StringFilter<"Student"> | string
   course?: Prisma.StringFilter<"Student"> | string
   isActive?: Prisma.BoolFilter<"Student"> | boolean
-  blockedAt?: Prisma.DateTimeNullableFilter<"Student"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   loans?: Prisma.LoanListRelationFilter
-  unlockLogs?: Prisma.ReaderUnlockLogListRelationFilter
+  readerBlocks?: Prisma.ReaderBlockListRelationFilter
 }
 
 export type StudentOrderByWithRelationInput = {
@@ -217,12 +209,11 @@ export type StudentOrderByWithRelationInput = {
   registrationNumber?: Prisma.SortOrder
   course?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  blockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   person?: Prisma.PersonOrderByWithRelationInput
   loans?: Prisma.LoanOrderByRelationAggregateInput
-  unlockLogs?: Prisma.ReaderUnlockLogOrderByRelationAggregateInput
+  readerBlocks?: Prisma.ReaderBlockOrderByRelationAggregateInput
 }
 
 export type StudentWhereUniqueInput = Prisma.AtLeast<{
@@ -234,12 +225,11 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StudentWhereInput | Prisma.StudentWhereInput[]
   course?: Prisma.StringFilter<"Student"> | string
   isActive?: Prisma.BoolFilter<"Student"> | boolean
-  blockedAt?: Prisma.DateTimeNullableFilter<"Student"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Student"> | Date | string
   person?: Prisma.XOR<Prisma.PersonScalarRelationFilter, Prisma.PersonWhereInput>
   loans?: Prisma.LoanListRelationFilter
-  unlockLogs?: Prisma.ReaderUnlockLogListRelationFilter
+  readerBlocks?: Prisma.ReaderBlockListRelationFilter
 }, "id" | "personId" | "registrationNumber">
 
 export type StudentOrderByWithAggregationInput = {
@@ -248,7 +238,6 @@ export type StudentOrderByWithAggregationInput = {
   registrationNumber?: Prisma.SortOrder
   course?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  blockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StudentCountOrderByAggregateInput
@@ -265,7 +254,6 @@ export type StudentScalarWhereWithAggregatesInput = {
   registrationNumber?: Prisma.StringWithAggregatesFilter<"Student"> | string
   course?: Prisma.StringWithAggregatesFilter<"Student"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"Student"> | boolean
-  blockedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Student"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Student"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Student"> | Date | string
 }
@@ -275,12 +263,11 @@ export type StudentCreateInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   person: Prisma.PersonCreateNestedOneWithoutStudentInput
   loans?: Prisma.LoanCreateNestedManyWithoutStudentInput
-  unlockLogs?: Prisma.ReaderUnlockLogCreateNestedManyWithoutStudentInput
+  readerBlocks?: Prisma.ReaderBlockCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateInput = {
@@ -289,11 +276,10 @@ export type StudentUncheckedCreateInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   loans?: Prisma.LoanUncheckedCreateNestedManyWithoutStudentInput
-  unlockLogs?: Prisma.ReaderUnlockLogUncheckedCreateNestedManyWithoutStudentInput
+  readerBlocks?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUpdateInput = {
@@ -301,12 +287,11 @@ export type StudentUpdateInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutStudentNestedInput
   loans?: Prisma.LoanUpdateManyWithoutStudentNestedInput
-  unlockLogs?: Prisma.ReaderUnlockLogUpdateManyWithoutStudentNestedInput
+  readerBlocks?: Prisma.ReaderBlockUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateInput = {
@@ -315,11 +300,10 @@ export type StudentUncheckedUpdateInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUncheckedUpdateManyWithoutStudentNestedInput
-  unlockLogs?: Prisma.ReaderUnlockLogUncheckedUpdateManyWithoutStudentNestedInput
+  readerBlocks?: Prisma.ReaderBlockUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManyInput = {
@@ -328,7 +312,6 @@ export type StudentCreateManyInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -338,7 +321,6 @@ export type StudentUpdateManyMutationInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -349,7 +331,6 @@ export type StudentUncheckedUpdateManyInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -365,7 +346,6 @@ export type StudentCountOrderByAggregateInput = {
   registrationNumber?: Prisma.SortOrder
   course?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  blockedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -376,7 +356,6 @@ export type StudentMaxOrderByAggregateInput = {
   registrationNumber?: Prisma.SortOrder
   course?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  blockedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -387,7 +366,6 @@ export type StudentMinOrderByAggregateInput = {
   registrationNumber?: Prisma.SortOrder
   course?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  blockedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -440,20 +418,20 @@ export type StudentUpdateOneWithoutLoansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutLoansInput, Prisma.StudentUpdateWithoutLoansInput>, Prisma.StudentUncheckedUpdateWithoutLoansInput>
 }
 
-export type StudentCreateNestedOneWithoutUnlockLogsInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutUnlockLogsInput, Prisma.StudentUncheckedCreateWithoutUnlockLogsInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutUnlockLogsInput
+export type StudentCreateNestedOneWithoutReaderBlocksInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutReaderBlocksInput, Prisma.StudentUncheckedCreateWithoutReaderBlocksInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutReaderBlocksInput
   connect?: Prisma.StudentWhereUniqueInput
 }
 
-export type StudentUpdateOneWithoutUnlockLogsNestedInput = {
-  create?: Prisma.XOR<Prisma.StudentCreateWithoutUnlockLogsInput, Prisma.StudentUncheckedCreateWithoutUnlockLogsInput>
-  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutUnlockLogsInput
-  upsert?: Prisma.StudentUpsertWithoutUnlockLogsInput
+export type StudentUpdateOneWithoutReaderBlocksNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutReaderBlocksInput, Prisma.StudentUncheckedCreateWithoutReaderBlocksInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutReaderBlocksInput
+  upsert?: Prisma.StudentUpsertWithoutReaderBlocksInput
   disconnect?: Prisma.StudentWhereInput | boolean
   delete?: Prisma.StudentWhereInput | boolean
   connect?: Prisma.StudentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutUnlockLogsInput, Prisma.StudentUpdateWithoutUnlockLogsInput>, Prisma.StudentUncheckedUpdateWithoutUnlockLogsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutReaderBlocksInput, Prisma.StudentUpdateWithoutReaderBlocksInput>, Prisma.StudentUncheckedUpdateWithoutReaderBlocksInput>
 }
 
 export type StudentCreateWithoutPersonInput = {
@@ -461,11 +439,10 @@ export type StudentCreateWithoutPersonInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   loans?: Prisma.LoanCreateNestedManyWithoutStudentInput
-  unlockLogs?: Prisma.ReaderUnlockLogCreateNestedManyWithoutStudentInput
+  readerBlocks?: Prisma.ReaderBlockCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutPersonInput = {
@@ -473,11 +450,10 @@ export type StudentUncheckedCreateWithoutPersonInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   loans?: Prisma.LoanUncheckedCreateNestedManyWithoutStudentInput
-  unlockLogs?: Prisma.ReaderUnlockLogUncheckedCreateNestedManyWithoutStudentInput
+  readerBlocks?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutPersonInput = {
@@ -501,11 +477,10 @@ export type StudentUpdateWithoutPersonInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUpdateManyWithoutStudentNestedInput
-  unlockLogs?: Prisma.ReaderUnlockLogUpdateManyWithoutStudentNestedInput
+  readerBlocks?: Prisma.ReaderBlockUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutPersonInput = {
@@ -513,11 +488,10 @@ export type StudentUncheckedUpdateWithoutPersonInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUncheckedUpdateManyWithoutStudentNestedInput
-  unlockLogs?: Prisma.ReaderUnlockLogUncheckedUpdateManyWithoutStudentNestedInput
+  readerBlocks?: Prisma.ReaderBlockUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateWithoutLoansInput = {
@@ -525,11 +499,10 @@ export type StudentCreateWithoutLoansInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   person: Prisma.PersonCreateNestedOneWithoutStudentInput
-  unlockLogs?: Prisma.ReaderUnlockLogCreateNestedManyWithoutStudentInput
+  readerBlocks?: Prisma.ReaderBlockCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutLoansInput = {
@@ -538,10 +511,9 @@ export type StudentUncheckedCreateWithoutLoansInput = {
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  unlockLogs?: Prisma.ReaderUnlockLogUncheckedCreateNestedManyWithoutStudentInput
+  readerBlocks?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutLoansInput = {
@@ -565,11 +537,10 @@ export type StudentUpdateWithoutLoansInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutStudentNestedInput
-  unlockLogs?: Prisma.ReaderUnlockLogUpdateManyWithoutStudentNestedInput
+  readerBlocks?: Prisma.ReaderBlockUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutLoansInput = {
@@ -578,71 +549,66 @@ export type StudentUncheckedUpdateWithoutLoansInput = {
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  unlockLogs?: Prisma.ReaderUnlockLogUncheckedUpdateManyWithoutStudentNestedInput
+  readerBlocks?: Prisma.ReaderBlockUncheckedUpdateManyWithoutStudentNestedInput
 }
 
-export type StudentCreateWithoutUnlockLogsInput = {
+export type StudentCreateWithoutReaderBlocksInput = {
   id?: string
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   person: Prisma.PersonCreateNestedOneWithoutStudentInput
   loans?: Prisma.LoanCreateNestedManyWithoutStudentInput
 }
 
-export type StudentUncheckedCreateWithoutUnlockLogsInput = {
+export type StudentUncheckedCreateWithoutReaderBlocksInput = {
   id?: string
   personId: string
   registrationNumber: string
   course: string
   isActive?: boolean
-  blockedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   loans?: Prisma.LoanUncheckedCreateNestedManyWithoutStudentInput
 }
 
-export type StudentCreateOrConnectWithoutUnlockLogsInput = {
+export type StudentCreateOrConnectWithoutReaderBlocksInput = {
   where: Prisma.StudentWhereUniqueInput
-  create: Prisma.XOR<Prisma.StudentCreateWithoutUnlockLogsInput, Prisma.StudentUncheckedCreateWithoutUnlockLogsInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutReaderBlocksInput, Prisma.StudentUncheckedCreateWithoutReaderBlocksInput>
 }
 
-export type StudentUpsertWithoutUnlockLogsInput = {
-  update: Prisma.XOR<Prisma.StudentUpdateWithoutUnlockLogsInput, Prisma.StudentUncheckedUpdateWithoutUnlockLogsInput>
-  create: Prisma.XOR<Prisma.StudentCreateWithoutUnlockLogsInput, Prisma.StudentUncheckedCreateWithoutUnlockLogsInput>
+export type StudentUpsertWithoutReaderBlocksInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutReaderBlocksInput, Prisma.StudentUncheckedUpdateWithoutReaderBlocksInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutReaderBlocksInput, Prisma.StudentUncheckedCreateWithoutReaderBlocksInput>
   where?: Prisma.StudentWhereInput
 }
 
-export type StudentUpdateToOneWithWhereWithoutUnlockLogsInput = {
+export type StudentUpdateToOneWithWhereWithoutReaderBlocksInput = {
   where?: Prisma.StudentWhereInput
-  data: Prisma.XOR<Prisma.StudentUpdateWithoutUnlockLogsInput, Prisma.StudentUncheckedUpdateWithoutUnlockLogsInput>
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutReaderBlocksInput, Prisma.StudentUncheckedUpdateWithoutReaderBlocksInput>
 }
 
-export type StudentUpdateWithoutUnlockLogsInput = {
+export type StudentUpdateWithoutReaderBlocksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   person?: Prisma.PersonUpdateOneRequiredWithoutStudentNestedInput
   loans?: Prisma.LoanUpdateManyWithoutStudentNestedInput
 }
 
-export type StudentUncheckedUpdateWithoutUnlockLogsInput = {
+export type StudentUncheckedUpdateWithoutReaderBlocksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   personId?: Prisma.StringFieldUpdateOperationsInput | string
   registrationNumber?: Prisma.StringFieldUpdateOperationsInput | string
   course?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUncheckedUpdateManyWithoutStudentNestedInput
@@ -655,12 +621,12 @@ export type StudentUncheckedUpdateWithoutUnlockLogsInput = {
 
 export type StudentCountOutputType = {
   loans: number
-  unlockLogs: number
+  readerBlocks: number
 }
 
 export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   loans?: boolean | StudentCountOutputTypeCountLoansArgs
-  unlockLogs?: boolean | StudentCountOutputTypeCountUnlockLogsArgs
+  readerBlocks?: boolean | StudentCountOutputTypeCountReaderBlocksArgs
 }
 
 /**
@@ -683,8 +649,8 @@ export type StudentCountOutputTypeCountLoansArgs<ExtArgs extends runtime.Types.E
 /**
  * StudentCountOutputType without action
  */
-export type StudentCountOutputTypeCountUnlockLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ReaderUnlockLogWhereInput
+export type StudentCountOutputTypeCountReaderBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReaderBlockWhereInput
 }
 
 
@@ -694,12 +660,11 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   registrationNumber?: boolean
   course?: boolean
   isActive?: boolean
-  blockedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   loans?: boolean | Prisma.Student$loansArgs<ExtArgs>
-  unlockLogs?: boolean | Prisma.Student$unlockLogsArgs<ExtArgs>
+  readerBlocks?: boolean | Prisma.Student$readerBlocksArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
 
@@ -709,7 +674,6 @@ export type StudentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   registrationNumber?: boolean
   course?: boolean
   isActive?: boolean
-  blockedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
@@ -721,7 +685,6 @@ export type StudentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   registrationNumber?: boolean
   course?: boolean
   isActive?: boolean
-  blockedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
@@ -733,16 +696,15 @@ export type StudentSelectScalar = {
   registrationNumber?: boolean
   course?: boolean
   isActive?: boolean
-  blockedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "personId" | "registrationNumber" | "course" | "isActive" | "blockedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["student"]>
+export type StudentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "personId" | "registrationNumber" | "course" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["student"]>
 export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   person?: boolean | Prisma.PersonDefaultArgs<ExtArgs>
   loans?: boolean | Prisma.Student$loansArgs<ExtArgs>
-  unlockLogs?: boolean | Prisma.Student$unlockLogsArgs<ExtArgs>
+  readerBlocks?: boolean | Prisma.Student$readerBlocksArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -757,7 +719,7 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     person: Prisma.$PersonPayload<ExtArgs>
     loans: Prisma.$LoanPayload<ExtArgs>[]
-    unlockLogs: Prisma.$ReaderUnlockLogPayload<ExtArgs>[]
+    readerBlocks: Prisma.$ReaderBlockPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -765,7 +727,6 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     registrationNumber: string
     course: string
     isActive: boolean
-    blockedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["student"]>
@@ -1164,7 +1125,7 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   person<T extends Prisma.PersonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PersonDefaultArgs<ExtArgs>>): Prisma.Prisma__PersonClient<runtime.Types.Result.GetResult<Prisma.$PersonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   loans<T extends Prisma.Student$loansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$loansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  unlockLogs<T extends Prisma.Student$unlockLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$unlockLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReaderUnlockLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  readerBlocks<T extends Prisma.Student$readerBlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$readerBlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReaderBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1199,7 +1160,6 @@ export interface StudentFieldRefs {
   readonly registrationNumber: Prisma.FieldRef<"Student", 'String'>
   readonly course: Prisma.FieldRef<"Student", 'String'>
   readonly isActive: Prisma.FieldRef<"Student", 'Boolean'>
-  readonly blockedAt: Prisma.FieldRef<"Student", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Student", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Student", 'DateTime'>
 }
@@ -1625,27 +1585,27 @@ export type Student$loansArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * Student.unlockLogs
+ * Student.readerBlocks
  */
-export type Student$unlockLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Student$readerBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ReaderUnlockLog
+   * Select specific fields to fetch from the ReaderBlock
    */
-  select?: Prisma.ReaderUnlockLogSelect<ExtArgs> | null
+  select?: Prisma.ReaderBlockSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ReaderUnlockLog
+   * Omit specific fields from the ReaderBlock
    */
-  omit?: Prisma.ReaderUnlockLogOmit<ExtArgs> | null
+  omit?: Prisma.ReaderBlockOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ReaderUnlockLogInclude<ExtArgs> | null
-  where?: Prisma.ReaderUnlockLogWhereInput
-  orderBy?: Prisma.ReaderUnlockLogOrderByWithRelationInput | Prisma.ReaderUnlockLogOrderByWithRelationInput[]
-  cursor?: Prisma.ReaderUnlockLogWhereUniqueInput
+  include?: Prisma.ReaderBlockInclude<ExtArgs> | null
+  where?: Prisma.ReaderBlockWhereInput
+  orderBy?: Prisma.ReaderBlockOrderByWithRelationInput | Prisma.ReaderBlockOrderByWithRelationInput[]
+  cursor?: Prisma.ReaderBlockWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ReaderUnlockLogScalarFieldEnum | Prisma.ReaderUnlockLogScalarFieldEnum[]
+  distinct?: Prisma.ReaderBlockScalarFieldEnum | Prisma.ReaderBlockScalarFieldEnum[]
 }
 
 /**

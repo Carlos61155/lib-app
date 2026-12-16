@@ -47,41 +47,40 @@ model Librarian {
   loanRuleChangeLogs      LoanRuleChangeLog[]
   loansMade               Loan[]                  @relation("LoanCreatedBy")
   loanDueDateChanges      LoanDueDateChange[]
-  readerUnlocks           ReaderUnlockLog[]
+  readerBlocksCreated     ReaderBlock[] @relation("ReaderBlockCreatedBy")
+  readerBlocksEnded       ReaderBlock[] @relation("ReaderBlockEndedBy")
 
   @@map("librarians")
 }
 
 model Student {
-  id                 String    @id @default(uuid())
-  personId           String    @unique @map("person_id")
-  registrationNumber String    @unique @map("registration_number")
-  course             String
-  isActive           Boolean   @default(true) @map("is_active")
-  blockedAt          DateTime? @map("blocked_at")
-  createdAt          DateTime  @default(now()) @map("created_at")
-  updatedAt          DateTime  @updatedAt @map("updated_at")
+  id                   String    @id @default(uuid())
+  personId             String    @unique @map("person_id")
+  registrationNumber   String    @unique @map("registration_number")
+  course               String
+  isActive             Boolean   @default(true) @map("is_active")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
 
-  person     Person            @relation(fields: [personId], references: [id], onDelete: Restrict)
-  loans      Loan[]
-  unlockLogs ReaderUnlockLog[]
+  person             Person            @relation(fields: [personId], references: [id], onDelete: Restrict)
+  loans              Loan[]
+  readerBlocks       ReaderBlock[]
 
   @@map("students")
 }
 
 model Professor {
-  id                 String    @id @default(uuid())
-  personId           String    @unique @map("person_id")
-  department         String
-  registrationNumber String    @unique @map("registration_number")
-  isActive           Boolean   @default(true) @map("is_active")
-  blockedAt          DateTime? @map("blocked_at")
-  createdAt          DateTime  @default(now()) @map("created_at")
-  updatedAt          DateTime  @updatedAt @map("updated_at")
+  id                   String    @id @default(uuid())
+  personId             String    @unique @map("person_id")
+  department           String
+  registrationNumber   String    @unique @map("registration_number")
+  isActive             Boolean   @default(true) @map("is_active")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
 
-  person     Person            @relation(fields: [personId], references: [id], onDelete: Restrict)
-  loans      Loan[]
-  unlockLogs ReaderUnlockLog[]
+  person             Person            @relation(fields: [personId], references: [id], onDelete: Restrict)
+  loans              Loan[]
+  readerBlocks       ReaderBlock[]
 
   @@map("professors")
 }
@@ -313,10 +312,10 @@ model Loan {
   loanPeriodDaysAtLoan Int        @map("loan_period_days_at_loan")
   createdAt            DateTime   @default(now()) @map("created_at")
 
-  student   Student?   @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  professor Professor? @relation(fields: [professorId], references: [id], onDelete: Restrict)
-  copy      Copy       @relation(fields: [copyId], references: [id], onDelete: Restrict)
-  librarian Librarian  @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
+  student        Student?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  professor      Professor?          @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  copy           Copy                @relation(fields: [copyId], references: [id], onDelete: Restrict)
+  librarian      Librarian           @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
   dueDateChanges LoanDueDateChange[]
   notifications  LoanNotification[]
 
@@ -343,18 +342,18 @@ enum LoanNotificationStatus {
 }
 
 model LoanNotification {
-  id               String                  @id @default(uuid())
-  loanId           String                  @map("loan_id")
-  dueDate          DateTime                @map("due_date")
-  type             LoanNotificationType
-  recipient        String
-  status           LoanNotificationStatus  @default(PENDING)
-  attempts         Int                     @default(0)
-  lastAttemptAt    DateTime?               @map("last_attempt_at")
-  sentAt           DateTime?               @map("sent_at")
-  failureReason    String?                 @map("failure_reason")
-  createdAt        DateTime                @default(now()) @map("created_at")
-  updatedAt        DateTime                @updatedAt @map("updated_at")
+  id            String                 @id @default(uuid())
+  loanId        String                 @map("loan_id")
+  dueDate       DateTime               @map("due_date")
+  type          LoanNotificationType
+  recipient     String
+  status        LoanNotificationStatus @default(PENDING)
+  attempts      Int                    @default(0)
+  lastAttemptAt DateTime?              @map("last_attempt_at")
+  sentAt        DateTime?              @map("sent_at")
+  failureReason String?                @map("failure_reason")
+  createdAt     DateTime               @default(now()) @map("created_at")
+  updatedAt     DateTime               @updatedAt @map("updated_at")
 
   loan Loan @relation(fields: [loanId], references: [id], onDelete: Restrict)
 
@@ -380,22 +379,34 @@ model LoanDueDateChange {
   @@map("loan_due_date_changes")
 }
 
-model ReaderUnlockLog {
-  id          String   @id @default(uuid())
-  studentId   String?  @map("student_id")
-  professorId String?  @map("professor_id")
-  librarianId String   @map("librarian_id")
-  blockedAt   DateTime @map("blocked_at")
-  unlockedAt  DateTime @default(now()) @map("unlocked_at")
+enum ReaderBlockSource {
+  OVERDUE
+  MANUAL
 
-  student   Student?   @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  professor Professor? @relation(fields: [professorId], references: [id], onDelete: Restrict)
-  librarian Librarian  @relation(fields: [librarianId], references: [id], onDelete: Restrict)
+  @@map("reader_block_source")
+}
 
-  @@index([studentId, unlockedAt])
-  @@index([professorId, unlockedAt])
-  @@index([librarianId, unlockedAt])
-  @@map("reader_unlock_logs")
+model ReaderBlock {
+  id                   String   @id @default(uuid())
+  studentId            String?  @map("student_id")
+  professorId          String?  @map("professor_id")
+  source               ReaderBlockSource
+  createdByLibrarianId String?  @map("created_by_librarian_id")
+  endedByLibrarianId   String?  @map("ended_by_librarian_id")
+  blockedAt            DateTime @map("blocked_at")
+  unblockedAt          DateTime? @map("unblocked_at")
+  reason               String
+
+  student            Student?   @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  professor          Professor? @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  createdBy          Librarian? @relation("ReaderBlockCreatedBy", fields: [createdByLibrarianId], references: [id], onDelete: Restrict)
+  endedBy            Librarian? @relation("ReaderBlockEndedBy", fields: [endedByLibrarianId], references: [id], onDelete: Restrict)
+
+  @@index([studentId, blockedAt])
+  @@index([professorId, blockedAt])
+  @@index([createdByLibrarianId, blockedAt])
+  @@index([endedByLibrarianId, unblockedAt])
+  @@map("reader_blocks")
 }
 
 model LoanRule {
