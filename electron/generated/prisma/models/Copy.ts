@@ -233,6 +233,7 @@ export type CopyWhereInput = {
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
   registrationLog?: Prisma.XOR<Prisma.CopyRegistrationLogScalarRelationFilter, Prisma.CopyRegistrationLogWhereInput>
   loans?: Prisma.LoanListRelationFilter
+  waitlistEntries?: Prisma.BookWaitlistEntryListRelationFilter
 }
 
 export type CopyOrderByWithRelationInput = {
@@ -250,6 +251,7 @@ export type CopyOrderByWithRelationInput = {
   book?: Prisma.BookOrderByWithRelationInput
   registrationLog?: Prisma.CopyRegistrationLogOrderByWithRelationInput
   loans?: Prisma.LoanOrderByRelationAggregateInput
+  waitlistEntries?: Prisma.BookWaitlistEntryOrderByRelationAggregateInput
 }
 
 export type CopyWhereUniqueInput = Prisma.AtLeast<{
@@ -270,6 +272,7 @@ export type CopyWhereUniqueInput = Prisma.AtLeast<{
   book?: Prisma.XOR<Prisma.BookScalarRelationFilter, Prisma.BookWhereInput>
   registrationLog?: Prisma.XOR<Prisma.CopyRegistrationLogScalarRelationFilter, Prisma.CopyRegistrationLogWhereInput>
   loans?: Prisma.LoanListRelationFilter
+  waitlistEntries?: Prisma.BookWaitlistEntryListRelationFilter
 }, "id" | "inventoryCode">
 
 export type CopyOrderByWithAggregationInput = {
@@ -319,6 +322,7 @@ export type CopyCreateInput = {
   book: Prisma.BookCreateNestedOneWithoutCopiesInput
   registrationLog: Prisma.CopyRegistrationLogCreateNestedOneWithoutCopiesInput
   loans?: Prisma.LoanCreateNestedManyWithoutCopyInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyUncheckedCreateInput = {
@@ -334,6 +338,7 @@ export type CopyUncheckedCreateInput = {
   registrationLogId: string
   createdAt?: Date | string
   loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCopyInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyUpdateInput = {
@@ -349,6 +354,7 @@ export type CopyUpdateInput = {
   book?: Prisma.BookUpdateOneRequiredWithoutCopiesNestedInput
   registrationLog?: Prisma.CopyRegistrationLogUpdateOneRequiredWithoutCopiesNestedInput
   loans?: Prisma.LoanUpdateManyWithoutCopyNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyUncheckedUpdateInput = {
@@ -364,6 +370,7 @@ export type CopyUncheckedUpdateInput = {
   registrationLogId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUncheckedUpdateManyWithoutCopyNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyCreateManyInput = {
@@ -461,6 +468,11 @@ export type CopyMinOrderByAggregateInput = {
 export type CopyScalarRelationFilter = {
   is?: Prisma.CopyWhereInput
   isNot?: Prisma.CopyWhereInput
+}
+
+export type CopyNullableScalarRelationFilter = {
+  is?: Prisma.CopyWhereInput | null
+  isNot?: Prisma.CopyWhereInput | null
 }
 
 export type CopyCreateNestedManyWithoutBookInput = {
@@ -561,6 +573,22 @@ export type CopyUpdateOneRequiredWithoutLoansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CopyUpdateToOneWithWhereWithoutLoansInput, Prisma.CopyUpdateWithoutLoansInput>, Prisma.CopyUncheckedUpdateWithoutLoansInput>
 }
 
+export type CopyCreateNestedOneWithoutWaitlistEntriesInput = {
+  create?: Prisma.XOR<Prisma.CopyCreateWithoutWaitlistEntriesInput, Prisma.CopyUncheckedCreateWithoutWaitlistEntriesInput>
+  connectOrCreate?: Prisma.CopyCreateOrConnectWithoutWaitlistEntriesInput
+  connect?: Prisma.CopyWhereUniqueInput
+}
+
+export type CopyUpdateOneWithoutWaitlistEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.CopyCreateWithoutWaitlistEntriesInput, Prisma.CopyUncheckedCreateWithoutWaitlistEntriesInput>
+  connectOrCreate?: Prisma.CopyCreateOrConnectWithoutWaitlistEntriesInput
+  upsert?: Prisma.CopyUpsertWithoutWaitlistEntriesInput
+  disconnect?: Prisma.CopyWhereInput | boolean
+  delete?: Prisma.CopyWhereInput | boolean
+  connect?: Prisma.CopyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CopyUpdateToOneWithWhereWithoutWaitlistEntriesInput, Prisma.CopyUpdateWithoutWaitlistEntriesInput>, Prisma.CopyUncheckedUpdateWithoutWaitlistEntriesInput>
+}
+
 export type CopyCreateWithoutBookInput = {
   id?: string
   inventoryCode: string
@@ -573,6 +601,7 @@ export type CopyCreateWithoutBookInput = {
   createdAt?: Date | string
   registrationLog: Prisma.CopyRegistrationLogCreateNestedOneWithoutCopiesInput
   loans?: Prisma.LoanCreateNestedManyWithoutCopyInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyUncheckedCreateWithoutBookInput = {
@@ -587,6 +616,7 @@ export type CopyUncheckedCreateWithoutBookInput = {
   registrationLogId: string
   createdAt?: Date | string
   loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCopyInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyCreateOrConnectWithoutBookInput = {
@@ -643,6 +673,7 @@ export type CopyCreateWithoutRegistrationLogInput = {
   createdAt?: Date | string
   book: Prisma.BookCreateNestedOneWithoutCopiesInput
   loans?: Prisma.LoanCreateNestedManyWithoutCopyInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyUncheckedCreateWithoutRegistrationLogInput = {
@@ -657,6 +688,7 @@ export type CopyUncheckedCreateWithoutRegistrationLogInput = {
   acquisitionMethod?: string | null
   createdAt?: Date | string
   loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCopyInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyCreateOrConnectWithoutRegistrationLogInput = {
@@ -696,6 +728,7 @@ export type CopyCreateWithoutLoansInput = {
   createdAt?: Date | string
   book: Prisma.BookCreateNestedOneWithoutCopiesInput
   registrationLog: Prisma.CopyRegistrationLogCreateNestedOneWithoutCopiesInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyUncheckedCreateWithoutLoansInput = {
@@ -710,6 +743,7 @@ export type CopyUncheckedCreateWithoutLoansInput = {
   acquisitionMethod?: string | null
   registrationLogId: string
   createdAt?: Date | string
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutReservedCopyInput
 }
 
 export type CopyCreateOrConnectWithoutLoansInput = {
@@ -740,6 +774,7 @@ export type CopyUpdateWithoutLoansInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   book?: Prisma.BookUpdateOneRequiredWithoutCopiesNestedInput
   registrationLog?: Prisma.CopyRegistrationLogUpdateOneRequiredWithoutCopiesNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyUncheckedUpdateWithoutLoansInput = {
@@ -754,6 +789,83 @@ export type CopyUncheckedUpdateWithoutLoansInput = {
   acquisitionMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationLogId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutReservedCopyNestedInput
+}
+
+export type CopyCreateWithoutWaitlistEntriesInput = {
+  id?: string
+  inventoryCode: string
+  status?: string
+  shelfLocation?: string | null
+  conservationCondition?: string | null
+  observation?: string | null
+  acquisitionDate?: Date | string | null
+  acquisitionMethod?: string | null
+  createdAt?: Date | string
+  book: Prisma.BookCreateNestedOneWithoutCopiesInput
+  registrationLog: Prisma.CopyRegistrationLogCreateNestedOneWithoutCopiesInput
+  loans?: Prisma.LoanCreateNestedManyWithoutCopyInput
+}
+
+export type CopyUncheckedCreateWithoutWaitlistEntriesInput = {
+  id?: string
+  inventoryCode: string
+  bookId: string
+  status?: string
+  shelfLocation?: string | null
+  conservationCondition?: string | null
+  observation?: string | null
+  acquisitionDate?: Date | string | null
+  acquisitionMethod?: string | null
+  registrationLogId: string
+  createdAt?: Date | string
+  loans?: Prisma.LoanUncheckedCreateNestedManyWithoutCopyInput
+}
+
+export type CopyCreateOrConnectWithoutWaitlistEntriesInput = {
+  where: Prisma.CopyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CopyCreateWithoutWaitlistEntriesInput, Prisma.CopyUncheckedCreateWithoutWaitlistEntriesInput>
+}
+
+export type CopyUpsertWithoutWaitlistEntriesInput = {
+  update: Prisma.XOR<Prisma.CopyUpdateWithoutWaitlistEntriesInput, Prisma.CopyUncheckedUpdateWithoutWaitlistEntriesInput>
+  create: Prisma.XOR<Prisma.CopyCreateWithoutWaitlistEntriesInput, Prisma.CopyUncheckedCreateWithoutWaitlistEntriesInput>
+  where?: Prisma.CopyWhereInput
+}
+
+export type CopyUpdateToOneWithWhereWithoutWaitlistEntriesInput = {
+  where?: Prisma.CopyWhereInput
+  data: Prisma.XOR<Prisma.CopyUpdateWithoutWaitlistEntriesInput, Prisma.CopyUncheckedUpdateWithoutWaitlistEntriesInput>
+}
+
+export type CopyUpdateWithoutWaitlistEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryCode?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shelfLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conservationCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  observation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acquisitionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acquisitionMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  book?: Prisma.BookUpdateOneRequiredWithoutCopiesNestedInput
+  registrationLog?: Prisma.CopyRegistrationLogUpdateOneRequiredWithoutCopiesNestedInput
+  loans?: Prisma.LoanUpdateManyWithoutCopyNestedInput
+}
+
+export type CopyUncheckedUpdateWithoutWaitlistEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inventoryCode?: Prisma.StringFieldUpdateOperationsInput | string
+  bookId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  shelfLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conservationCondition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  observation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acquisitionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acquisitionMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationLogId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  loans?: Prisma.LoanUncheckedUpdateManyWithoutCopyNestedInput
 }
 
 export type CopyCreateManyBookInput = {
@@ -781,6 +893,7 @@ export type CopyUpdateWithoutBookInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrationLog?: Prisma.CopyRegistrationLogUpdateOneRequiredWithoutCopiesNestedInput
   loans?: Prisma.LoanUpdateManyWithoutCopyNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyUncheckedUpdateWithoutBookInput = {
@@ -795,6 +908,7 @@ export type CopyUncheckedUpdateWithoutBookInput = {
   registrationLogId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUncheckedUpdateManyWithoutCopyNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyUncheckedUpdateManyWithoutBookInput = {
@@ -835,6 +949,7 @@ export type CopyUpdateWithoutRegistrationLogInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   book?: Prisma.BookUpdateOneRequiredWithoutCopiesNestedInput
   loans?: Prisma.LoanUpdateManyWithoutCopyNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyUncheckedUpdateWithoutRegistrationLogInput = {
@@ -849,6 +964,7 @@ export type CopyUncheckedUpdateWithoutRegistrationLogInput = {
   acquisitionMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   loans?: Prisma.LoanUncheckedUpdateManyWithoutCopyNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutReservedCopyNestedInput
 }
 
 export type CopyUncheckedUpdateManyWithoutRegistrationLogInput = {
@@ -871,10 +987,12 @@ export type CopyUncheckedUpdateManyWithoutRegistrationLogInput = {
 
 export type CopyCountOutputType = {
   loans: number
+  waitlistEntries: number
 }
 
 export type CopyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   loans?: boolean | CopyCountOutputTypeCountLoansArgs
+  waitlistEntries?: boolean | CopyCountOutputTypeCountWaitlistEntriesArgs
 }
 
 /**
@@ -894,6 +1012,13 @@ export type CopyCountOutputTypeCountLoansArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.LoanWhereInput
 }
 
+/**
+ * CopyCountOutputType without action
+ */
+export type CopyCountOutputTypeCountWaitlistEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookWaitlistEntryWhereInput
+}
+
 
 export type CopySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -910,6 +1035,7 @@ export type CopySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
   registrationLog?: boolean | Prisma.CopyRegistrationLogDefaultArgs<ExtArgs>
   loans?: boolean | Prisma.Copy$loansArgs<ExtArgs>
+  waitlistEntries?: boolean | Prisma.Copy$waitlistEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.CopyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["copy"]>
 
@@ -964,6 +1090,7 @@ export type CopyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   book?: boolean | Prisma.BookDefaultArgs<ExtArgs>
   registrationLog?: boolean | Prisma.CopyRegistrationLogDefaultArgs<ExtArgs>
   loans?: boolean | Prisma.Copy$loansArgs<ExtArgs>
+  waitlistEntries?: boolean | Prisma.Copy$waitlistEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.CopyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CopyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -981,6 +1108,7 @@ export type $CopyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     book: Prisma.$BookPayload<ExtArgs>
     registrationLog: Prisma.$CopyRegistrationLogPayload<ExtArgs>
     loans: Prisma.$LoanPayload<ExtArgs>[]
+    waitlistEntries: Prisma.$BookWaitlistEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1391,6 +1519,7 @@ export interface Prisma__CopyClient<T, Null = never, ExtArgs extends runtime.Typ
   book<T extends Prisma.BookDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BookDefaultArgs<ExtArgs>>): Prisma.Prisma__BookClient<runtime.Types.Result.GetResult<Prisma.$BookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   registrationLog<T extends Prisma.CopyRegistrationLogDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CopyRegistrationLogDefaultArgs<ExtArgs>>): Prisma.Prisma__CopyRegistrationLogClient<runtime.Types.Result.GetResult<Prisma.$CopyRegistrationLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   loans<T extends Prisma.Copy$loansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Copy$loansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  waitlistEntries<T extends Prisma.Copy$waitlistEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Copy$waitlistEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookWaitlistEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1851,6 +1980,30 @@ export type Copy$loansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.LoanScalarFieldEnum | Prisma.LoanScalarFieldEnum[]
+}
+
+/**
+ * Copy.waitlistEntries
+ */
+export type Copy$waitlistEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookWaitlistEntry
+   */
+  select?: Prisma.BookWaitlistEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookWaitlistEntry
+   */
+  omit?: Prisma.BookWaitlistEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookWaitlistEntryInclude<ExtArgs> | null
+  where?: Prisma.BookWaitlistEntryWhereInput
+  orderBy?: Prisma.BookWaitlistEntryOrderByWithRelationInput | Prisma.BookWaitlistEntryOrderByWithRelationInput[]
+  cursor?: Prisma.BookWaitlistEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookWaitlistEntryScalarFieldEnum | Prisma.BookWaitlistEntryScalarFieldEnum[]
 }
 
 /**

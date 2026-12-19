@@ -69,6 +69,9 @@ export const ModelName = {
   BookAuthor: 'BookAuthor',
   BookGenre: 'BookGenre',
   Loan: 'Loan',
+  BookWaitlistNotificationAttempt: 'BookWaitlistNotificationAttempt',
+  BookWaitlistEntry: 'BookWaitlistEntry',
+  BookWaitlistEvent: 'BookWaitlistEvent',
   LoanNotification: 'LoanNotification',
   LoanDueDateChange: 'LoanDueDateChange',
   ReaderBlock: 'ReaderBlock',
@@ -312,6 +315,54 @@ export const LoanScalarFieldEnum = {
 } as const
 
 export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
+
+
+export const BookWaitlistNotificationAttemptScalarFieldEnum = {
+  id: 'id',
+  entryId: 'entryId',
+  attemptNumber: 'attemptNumber',
+  status: 'status',
+  recipient: 'recipient',
+  failureReason: 'failureReason',
+  attemptedAt: 'attemptedAt'
+} as const
+
+export type BookWaitlistNotificationAttemptScalarFieldEnum = (typeof BookWaitlistNotificationAttemptScalarFieldEnum)[keyof typeof BookWaitlistNotificationAttemptScalarFieldEnum]
+
+
+export const BookWaitlistEntryScalarFieldEnum = {
+  id: 'id',
+  bookId: 'bookId',
+  studentId: 'studentId',
+  professorId: 'professorId',
+  status: 'status',
+  position: 'position',
+  createdByLibrarianId: 'createdByLibrarianId',
+  reservedCopyId: 'reservedCopyId',
+  notifiedAt: 'notifiedAt',
+  pickupDeadline: 'pickupDeadline',
+  notificationStatus: 'notificationStatus',
+  notificationAttempts: 'notificationAttempts',
+  notificationFailureReason: 'notificationFailureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookWaitlistEntryScalarFieldEnum = (typeof BookWaitlistEntryScalarFieldEnum)[keyof typeof BookWaitlistEntryScalarFieldEnum]
+
+
+export const BookWaitlistEventScalarFieldEnum = {
+  id: 'id',
+  bookId: 'bookId',
+  entryId: 'entryId',
+  type: 'type',
+  librarianId: 'librarianId',
+  copyId: 'copyId',
+  loanId: 'loanId',
+  createdAt: 'createdAt'
+} as const
+
+export type BookWaitlistEventScalarFieldEnum = (typeof BookWaitlistEventScalarFieldEnum)[keyof typeof BookWaitlistEventScalarFieldEnum]
 
 
 export const LoanNotificationScalarFieldEnum = {

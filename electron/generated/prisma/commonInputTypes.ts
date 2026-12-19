@@ -215,6 +215,40 @@ export type EnumLoanStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
 }
 
+export type EnumBookWaitlistStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistStatus | Prisma.EnumBookWaitlistStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistStatus[]
+  notIn?: $Enums.BookWaitlistStatus[]
+  not?: Prisma.NestedEnumBookWaitlistStatusFilter<$PrismaModel> | $Enums.BookWaitlistStatus
+}
+
+export type EnumBookWaitlistStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistStatus | Prisma.EnumBookWaitlistStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistStatus[]
+  notIn?: $Enums.BookWaitlistStatus[]
+  not?: Prisma.NestedEnumBookWaitlistStatusWithAggregatesFilter<$PrismaModel> | $Enums.BookWaitlistStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBookWaitlistStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBookWaitlistStatusFilter<$PrismaModel>
+}
+
+export type EnumBookWaitlistEventTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistEventType | Prisma.EnumBookWaitlistEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistEventType[]
+  notIn?: $Enums.BookWaitlistEventType[]
+  not?: Prisma.NestedEnumBookWaitlistEventTypeFilter<$PrismaModel> | $Enums.BookWaitlistEventType
+}
+
+export type EnumBookWaitlistEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistEventType | Prisma.EnumBookWaitlistEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistEventType[]
+  notIn?: $Enums.BookWaitlistEventType[]
+  not?: Prisma.NestedEnumBookWaitlistEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.BookWaitlistEventType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBookWaitlistEventTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBookWaitlistEventTypeFilter<$PrismaModel>
+}
+
 export type EnumLoanNotificationTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.LoanNotificationType | Prisma.EnumLoanNotificationTypeFieldRefInput<$PrismaModel>
   in?: $Enums.LoanNotificationType[]
@@ -499,6 +533,40 @@ export type NestedEnumLoanStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumBookWaitlistStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistStatus | Prisma.EnumBookWaitlistStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistStatus[]
+  notIn?: $Enums.BookWaitlistStatus[]
+  not?: Prisma.NestedEnumBookWaitlistStatusFilter<$PrismaModel> | $Enums.BookWaitlistStatus
+}
+
+export type NestedEnumBookWaitlistStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistStatus | Prisma.EnumBookWaitlistStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistStatus[]
+  notIn?: $Enums.BookWaitlistStatus[]
+  not?: Prisma.NestedEnumBookWaitlistStatusWithAggregatesFilter<$PrismaModel> | $Enums.BookWaitlistStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBookWaitlistStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBookWaitlistStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumBookWaitlistEventTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistEventType | Prisma.EnumBookWaitlistEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistEventType[]
+  notIn?: $Enums.BookWaitlistEventType[]
+  not?: Prisma.NestedEnumBookWaitlistEventTypeFilter<$PrismaModel> | $Enums.BookWaitlistEventType
+}
+
+export type NestedEnumBookWaitlistEventTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BookWaitlistEventType | Prisma.EnumBookWaitlistEventTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.BookWaitlistEventType[]
+  notIn?: $Enums.BookWaitlistEventType[]
+  not?: Prisma.NestedEnumBookWaitlistEventTypeWithAggregatesFilter<$PrismaModel> | $Enums.BookWaitlistEventType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBookWaitlistEventTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBookWaitlistEventTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumLoanNotificationTypeFilter<$PrismaModel = never> = {

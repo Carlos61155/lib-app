@@ -65,7 +65,18 @@ export async function applySqliteMigrations(
         migrationName === "20261018151416_add_cpf_and_professor_department" &&
         applied[0].checksum ===
           "d66836df46923ff4b5799cd260947de8d7c2b0afb8f65684f8b3ac9d087255a3";
-      if (applied[0].checksum !== checksum && !acceptedLegacyChecksum) {
+      // Some existing databases applied the reader-block migration before its
+      // active-block indexes were added. A forward migration below installs
+      // those indexes without rerunning the table/data migration.
+      const acceptedReaderBlockChecksum =
+        migrationName === "20261216192210_add_reader_block" &&
+        applied[0].checksum ===
+          "9a26f2b36b22c2427d96e5de37a894c6814a621c077487b528f2fce0129ca485";
+      if (
+        applied[0].checksum !== checksum &&
+        !acceptedLegacyChecksum &&
+        !acceptedReaderBlockChecksum
+      ) {
         throw new Error(`MIGRATION_CHECKSUM_MISMATCH:${migrationName}`);
       }
       continue;

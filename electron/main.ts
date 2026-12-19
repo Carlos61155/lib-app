@@ -27,6 +27,8 @@ import { ReaderUnlockService } from "./user/unlock.service";
 import { LoanNotificationService } from "./loan/loan-notification.service";
 import { registerLoanNotificationHandlers } from "./ipc/loan-notification.handlers";
 import { ReaderBlockService } from "./user/reader-block.service";
+import { WaitlistService } from "./waitlist/waitlist.service";
+import { registerWaitlistHandlers } from "./ipc/waitlist.handlers";
 
 const require = createRequire(import.meta.url);
 const { config: loadDotEnv } = require("dotenv") as {
@@ -45,6 +47,7 @@ const userService = new UserService();
 const readerUnlockService = new ReaderUnlockService();
 const readerBlockService = new ReaderBlockService();
 const loanNotificationService = new LoanNotificationService();
+const waitlistService = new WaitlistService();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -148,6 +151,7 @@ registerCopyHandlers(copyService);
 registerLoanHandlers(loanRuleService, loanService);
 registerUserHandlers(userService, readerUnlockService, readerBlockService);
 registerLoanNotificationHandlers(loanNotificationService);
+registerWaitlistHandlers(waitlistService);
 
 app
   .whenReady()
@@ -208,6 +212,8 @@ app
     };
     runLoanNotificationCheck();
     setInterval(runLoanNotificationCheck, 60 * 60 * 1000);
+    void waitlistService.process();
+    setInterval(() => void waitlistService.process(), 60 * 1000);
 
     const librarianCreated = await authService.provisionInitialLibrarian({
       name: process.env.INITIAL_LIBRARIAN_NAME,

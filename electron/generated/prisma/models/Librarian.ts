@@ -276,6 +276,8 @@ export type LibrarianWhereInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeListRelationFilter
   readerBlocksCreated?: Prisma.ReaderBlockListRelationFilter
   readerBlocksEnded?: Prisma.ReaderBlockListRelationFilter
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryListRelationFilter
+  waitlistEvents?: Prisma.BookWaitlistEventListRelationFilter
 }
 
 export type LibrarianOrderByWithRelationInput = {
@@ -302,6 +304,8 @@ export type LibrarianOrderByWithRelationInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeOrderByRelationAggregateInput
   readerBlocksCreated?: Prisma.ReaderBlockOrderByRelationAggregateInput
   readerBlocksEnded?: Prisma.ReaderBlockOrderByRelationAggregateInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryOrderByRelationAggregateInput
+  waitlistEvents?: Prisma.BookWaitlistEventOrderByRelationAggregateInput
 }
 
 export type LibrarianWhereUniqueInput = Prisma.AtLeast<{
@@ -331,6 +335,8 @@ export type LibrarianWhereUniqueInput = Prisma.AtLeast<{
   loanDueDateChanges?: Prisma.LoanDueDateChangeListRelationFilter
   readerBlocksCreated?: Prisma.ReaderBlockListRelationFilter
   readerBlocksEnded?: Prisma.ReaderBlockListRelationFilter
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryListRelationFilter
+  waitlistEvents?: Prisma.BookWaitlistEventListRelationFilter
 }, "id" | "personId" | "accessCode">
 
 export type LibrarianOrderByWithAggregationInput = {
@@ -392,6 +398,8 @@ export type LibrarianCreateInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateInput = {
@@ -417,6 +425,8 @@ export type LibrarianUncheckedCreateInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUpdateInput = {
@@ -442,6 +452,8 @@ export type LibrarianUpdateInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateInput = {
@@ -467,6 +479,8 @@ export type LibrarianUncheckedUpdateInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateManyInput = {
@@ -720,6 +734,36 @@ export type LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LibrarianUpdateToOneWithWhereWithoutLoansMadeInput, Prisma.LibrarianUpdateWithoutLoansMadeInput>, Prisma.LibrarianUncheckedUpdateWithoutLoansMadeInput>
 }
 
+export type LibrarianCreateNestedOneWithoutWaitlistEntriesCreatedInput = {
+  create?: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEntriesCreatedInput>
+  connectOrCreate?: Prisma.LibrarianCreateOrConnectWithoutWaitlistEntriesCreatedInput
+  connect?: Prisma.LibrarianWhereUniqueInput
+}
+
+export type LibrarianUpdateOneRequiredWithoutWaitlistEntriesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEntriesCreatedInput>
+  connectOrCreate?: Prisma.LibrarianCreateOrConnectWithoutWaitlistEntriesCreatedInput
+  upsert?: Prisma.LibrarianUpsertWithoutWaitlistEntriesCreatedInput
+  connect?: Prisma.LibrarianWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LibrarianUpdateToOneWithWhereWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUpdateWithoutWaitlistEntriesCreatedInput>, Prisma.LibrarianUncheckedUpdateWithoutWaitlistEntriesCreatedInput>
+}
+
+export type LibrarianCreateNestedOneWithoutWaitlistEventsInput = {
+  create?: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEventsInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEventsInput>
+  connectOrCreate?: Prisma.LibrarianCreateOrConnectWithoutWaitlistEventsInput
+  connect?: Prisma.LibrarianWhereUniqueInput
+}
+
+export type LibrarianUpdateOneWithoutWaitlistEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEventsInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEventsInput>
+  connectOrCreate?: Prisma.LibrarianCreateOrConnectWithoutWaitlistEventsInput
+  upsert?: Prisma.LibrarianUpsertWithoutWaitlistEventsInput
+  disconnect?: Prisma.LibrarianWhereInput | boolean
+  delete?: Prisma.LibrarianWhereInput | boolean
+  connect?: Prisma.LibrarianWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LibrarianUpdateToOneWithWhereWithoutWaitlistEventsInput, Prisma.LibrarianUpdateWithoutWaitlistEventsInput>, Prisma.LibrarianUncheckedUpdateWithoutWaitlistEventsInput>
+}
+
 export type LibrarianCreateNestedOneWithoutLoanDueDateChangesInput = {
   create?: Prisma.XOR<Prisma.LibrarianCreateWithoutLoanDueDateChangesInput, Prisma.LibrarianUncheckedCreateWithoutLoanDueDateChangesInput>
   connectOrCreate?: Prisma.LibrarianCreateOrConnectWithoutLoanDueDateChangesInput
@@ -802,6 +846,8 @@ export type LibrarianCreateWithoutPersonInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutPersonInput = {
@@ -826,6 +872,8 @@ export type LibrarianUncheckedCreateWithoutPersonInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutPersonInput = {
@@ -866,6 +914,8 @@ export type LibrarianUpdateWithoutPersonInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutPersonInput = {
@@ -890,6 +940,8 @@ export type LibrarianUncheckedUpdateWithoutPersonInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutAccessLogsInput = {
@@ -914,6 +966,8 @@ export type LibrarianCreateWithoutAccessLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutAccessLogsInput = {
@@ -938,6 +992,8 @@ export type LibrarianUncheckedCreateWithoutAccessLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutAccessLogsInput = {
@@ -978,6 +1034,8 @@ export type LibrarianUpdateWithoutAccessLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutAccessLogsInput = {
@@ -1002,6 +1060,8 @@ export type LibrarianUncheckedUpdateWithoutAccessLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutRegistrationsMadeInput = {
@@ -1026,6 +1086,8 @@ export type LibrarianCreateWithoutRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutRegistrationsMadeInput = {
@@ -1050,6 +1112,8 @@ export type LibrarianUncheckedCreateWithoutRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutRegistrationsMadeInput = {
@@ -1090,6 +1154,8 @@ export type LibrarianUpdateWithoutRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutRegistrationsMadeInput = {
@@ -1114,6 +1180,8 @@ export type LibrarianUncheckedUpdateWithoutRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutAuthorRegistrationsMadeInput = {
@@ -1138,6 +1206,8 @@ export type LibrarianCreateWithoutAuthorRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutAuthorRegistrationsMadeInput = {
@@ -1162,6 +1232,8 @@ export type LibrarianUncheckedCreateWithoutAuthorRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutAuthorRegistrationsMadeInput = {
@@ -1202,6 +1274,8 @@ export type LibrarianUpdateWithoutAuthorRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutAuthorRegistrationsMadeInput = {
@@ -1226,6 +1300,8 @@ export type LibrarianUncheckedUpdateWithoutAuthorRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutGenreRegistrationsMadeInput = {
@@ -1250,6 +1326,8 @@ export type LibrarianCreateWithoutGenreRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutGenreRegistrationsMadeInput = {
@@ -1274,6 +1352,8 @@ export type LibrarianUncheckedCreateWithoutGenreRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutGenreRegistrationsMadeInput = {
@@ -1314,6 +1394,8 @@ export type LibrarianUpdateWithoutGenreRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutGenreRegistrationsMadeInput = {
@@ -1338,6 +1420,8 @@ export type LibrarianUncheckedUpdateWithoutGenreRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutBookRegistrationsMadeInput = {
@@ -1362,6 +1446,8 @@ export type LibrarianCreateWithoutBookRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutBookRegistrationsMadeInput = {
@@ -1386,6 +1472,8 @@ export type LibrarianUncheckedCreateWithoutBookRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutBookRegistrationsMadeInput = {
@@ -1426,6 +1514,8 @@ export type LibrarianUpdateWithoutBookRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutBookRegistrationsMadeInput = {
@@ -1450,6 +1540,8 @@ export type LibrarianUncheckedUpdateWithoutBookRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutCopyRegistrationsMadeInput = {
@@ -1474,6 +1566,8 @@ export type LibrarianCreateWithoutCopyRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutCopyRegistrationsMadeInput = {
@@ -1498,6 +1592,8 @@ export type LibrarianUncheckedCreateWithoutCopyRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutCopyRegistrationsMadeInput = {
@@ -1538,6 +1634,8 @@ export type LibrarianUpdateWithoutCopyRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutCopyRegistrationsMadeInput = {
@@ -1562,6 +1660,8 @@ export type LibrarianUncheckedUpdateWithoutCopyRegistrationsMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutLoansMadeInput = {
@@ -1586,6 +1686,8 @@ export type LibrarianCreateWithoutLoansMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutLoansMadeInput = {
@@ -1610,6 +1712,8 @@ export type LibrarianUncheckedCreateWithoutLoansMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutLoansMadeInput = {
@@ -1650,6 +1754,8 @@ export type LibrarianUpdateWithoutLoansMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutLoansMadeInput = {
@@ -1674,6 +1780,248 @@ export type LibrarianUncheckedUpdateWithoutLoansMadeInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
+}
+
+export type LibrarianCreateWithoutWaitlistEntriesCreatedInput = {
+  id?: string
+  accessCode: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  failedLoginAttempts?: number
+  lastFailedLoginAt?: Date | string | null
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  person: Prisma.PersonCreateNestedOneWithoutLibrarianInput
+  accessLogs?: Prisma.AccessLogCreateNestedManyWithoutLibrarianInput
+  registrationsMade?: Prisma.RegistrationLogCreateNestedManyWithoutCreatedByLibrarianInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogCreateNestedManyWithoutCreatedByLibrarianInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogCreateNestedManyWithoutCreatedByLibrarianInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogCreateNestedManyWithoutCreatedByLibrarianInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogCreateNestedManyWithoutCreatedByLibrarianInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogCreateNestedManyWithoutLibrarianInput
+  loansMade?: Prisma.LoanCreateNestedManyWithoutLibrarianInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
+  readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
+  readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
+}
+
+export type LibrarianUncheckedCreateWithoutWaitlistEntriesCreatedInput = {
+  id?: string
+  personId: string
+  accessCode: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  failedLoginAttempts?: number
+  lastFailedLoginAt?: Date | string | null
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutLibrarianInput
+  registrationsMade?: Prisma.RegistrationLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogUncheckedCreateNestedManyWithoutLibrarianInput
+  loansMade?: Prisma.LoanUncheckedCreateNestedManyWithoutLibrarianInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
+  readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
+  readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
+}
+
+export type LibrarianCreateOrConnectWithoutWaitlistEntriesCreatedInput = {
+  where: Prisma.LibrarianWhereUniqueInput
+  create: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEntriesCreatedInput>
+}
+
+export type LibrarianUpsertWithoutWaitlistEntriesCreatedInput = {
+  update: Prisma.XOR<Prisma.LibrarianUpdateWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUncheckedUpdateWithoutWaitlistEntriesCreatedInput>
+  create: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEntriesCreatedInput>
+  where?: Prisma.LibrarianWhereInput
+}
+
+export type LibrarianUpdateToOneWithWhereWithoutWaitlistEntriesCreatedInput = {
+  where?: Prisma.LibrarianWhereInput
+  data: Prisma.XOR<Prisma.LibrarianUpdateWithoutWaitlistEntriesCreatedInput, Prisma.LibrarianUncheckedUpdateWithoutWaitlistEntriesCreatedInput>
+}
+
+export type LibrarianUpdateWithoutWaitlistEntriesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFailedLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  person?: Prisma.PersonUpdateOneRequiredWithoutLibrarianNestedInput
+  accessLogs?: Prisma.AccessLogUpdateManyWithoutLibrarianNestedInput
+  registrationsMade?: Prisma.RegistrationLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogUpdateManyWithoutLibrarianNestedInput
+  loansMade?: Prisma.LoanUpdateManyWithoutLibrarianNestedInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
+  readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
+  readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
+}
+
+export type LibrarianUncheckedUpdateWithoutWaitlistEntriesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  personId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFailedLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutLibrarianNestedInput
+  registrationsMade?: Prisma.RegistrationLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogUncheckedUpdateManyWithoutLibrarianNestedInput
+  loansMade?: Prisma.LoanUncheckedUpdateManyWithoutLibrarianNestedInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
+  readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
+  readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
+}
+
+export type LibrarianCreateWithoutWaitlistEventsInput = {
+  id?: string
+  accessCode: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  failedLoginAttempts?: number
+  lastFailedLoginAt?: Date | string | null
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  person: Prisma.PersonCreateNestedOneWithoutLibrarianInput
+  accessLogs?: Prisma.AccessLogCreateNestedManyWithoutLibrarianInput
+  registrationsMade?: Prisma.RegistrationLogCreateNestedManyWithoutCreatedByLibrarianInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogCreateNestedManyWithoutCreatedByLibrarianInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogCreateNestedManyWithoutCreatedByLibrarianInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogCreateNestedManyWithoutCreatedByLibrarianInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogCreateNestedManyWithoutCreatedByLibrarianInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogCreateNestedManyWithoutLibrarianInput
+  loansMade?: Prisma.LoanCreateNestedManyWithoutLibrarianInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
+  readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
+  readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+}
+
+export type LibrarianUncheckedCreateWithoutWaitlistEventsInput = {
+  id?: string
+  personId: string
+  accessCode: string
+  passwordHash: string
+  isActive?: boolean
+  mustChangePassword?: boolean
+  failedLoginAttempts?: number
+  lastFailedLoginAt?: Date | string | null
+  lockedUntil?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutLibrarianInput
+  registrationsMade?: Prisma.RegistrationLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogUncheckedCreateNestedManyWithoutLibrarianInput
+  loansMade?: Prisma.LoanUncheckedCreateNestedManyWithoutLibrarianInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
+  readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
+  readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+}
+
+export type LibrarianCreateOrConnectWithoutWaitlistEventsInput = {
+  where: Prisma.LibrarianWhereUniqueInput
+  create: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEventsInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEventsInput>
+}
+
+export type LibrarianUpsertWithoutWaitlistEventsInput = {
+  update: Prisma.XOR<Prisma.LibrarianUpdateWithoutWaitlistEventsInput, Prisma.LibrarianUncheckedUpdateWithoutWaitlistEventsInput>
+  create: Prisma.XOR<Prisma.LibrarianCreateWithoutWaitlistEventsInput, Prisma.LibrarianUncheckedCreateWithoutWaitlistEventsInput>
+  where?: Prisma.LibrarianWhereInput
+}
+
+export type LibrarianUpdateToOneWithWhereWithoutWaitlistEventsInput = {
+  where?: Prisma.LibrarianWhereInput
+  data: Prisma.XOR<Prisma.LibrarianUpdateWithoutWaitlistEventsInput, Prisma.LibrarianUncheckedUpdateWithoutWaitlistEventsInput>
+}
+
+export type LibrarianUpdateWithoutWaitlistEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFailedLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  person?: Prisma.PersonUpdateOneRequiredWithoutLibrarianNestedInput
+  accessLogs?: Prisma.AccessLogUpdateManyWithoutLibrarianNestedInput
+  registrationsMade?: Prisma.RegistrationLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogUpdateManyWithoutCreatedByLibrarianNestedInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogUpdateManyWithoutLibrarianNestedInput
+  loansMade?: Prisma.LoanUpdateManyWithoutLibrarianNestedInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
+  readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
+  readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+}
+
+export type LibrarianUncheckedUpdateWithoutWaitlistEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  personId?: Prisma.StringFieldUpdateOperationsInput | string
+  accessCode?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lastFailedLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutLibrarianNestedInput
+  registrationsMade?: Prisma.RegistrationLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  authorRegistrationsMade?: Prisma.RegistrationAuthorLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  genreRegistrationsMade?: Prisma.RegistrationGenreLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  bookRegistrationsMade?: Prisma.RegistrationBookLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  copyRegistrationsMade?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  loanRuleChangeLogs?: Prisma.LoanRuleChangeLogUncheckedUpdateManyWithoutLibrarianNestedInput
+  loansMade?: Prisma.LoanUncheckedUpdateManyWithoutLibrarianNestedInput
+  loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
+  readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
+  readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutLoanDueDateChangesInput = {
@@ -1698,6 +2046,8 @@ export type LibrarianCreateWithoutLoanDueDateChangesInput = {
   loansMade?: Prisma.LoanCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutLoanDueDateChangesInput = {
@@ -1722,6 +2072,8 @@ export type LibrarianUncheckedCreateWithoutLoanDueDateChangesInput = {
   loansMade?: Prisma.LoanUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutLoanDueDateChangesInput = {
@@ -1762,6 +2114,8 @@ export type LibrarianUpdateWithoutLoanDueDateChangesInput = {
   loansMade?: Prisma.LoanUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutLoanDueDateChangesInput = {
@@ -1786,6 +2140,8 @@ export type LibrarianUncheckedUpdateWithoutLoanDueDateChangesInput = {
   loansMade?: Prisma.LoanUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutReaderBlocksCreatedInput = {
@@ -1810,6 +2166,8 @@ export type LibrarianCreateWithoutReaderBlocksCreatedInput = {
   loansMade?: Prisma.LoanCreateNestedManyWithoutLibrarianInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutReaderBlocksCreatedInput = {
@@ -1834,6 +2192,8 @@ export type LibrarianUncheckedCreateWithoutReaderBlocksCreatedInput = {
   loansMade?: Prisma.LoanUncheckedCreateNestedManyWithoutLibrarianInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutReaderBlocksCreatedInput = {
@@ -1863,6 +2223,8 @@ export type LibrarianCreateWithoutReaderBlocksEndedInput = {
   loansMade?: Prisma.LoanCreateNestedManyWithoutLibrarianInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutReaderBlocksEndedInput = {
@@ -1887,6 +2249,8 @@ export type LibrarianUncheckedCreateWithoutReaderBlocksEndedInput = {
   loansMade?: Prisma.LoanUncheckedCreateNestedManyWithoutLibrarianInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutReaderBlocksEndedInput = {
@@ -1927,6 +2291,8 @@ export type LibrarianUpdateWithoutReaderBlocksCreatedInput = {
   loansMade?: Prisma.LoanUpdateManyWithoutLibrarianNestedInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutReaderBlocksCreatedInput = {
@@ -1951,6 +2317,8 @@ export type LibrarianUncheckedUpdateWithoutReaderBlocksCreatedInput = {
   loansMade?: Prisma.LoanUncheckedUpdateManyWithoutLibrarianNestedInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUpsertWithoutReaderBlocksEndedInput = {
@@ -1986,6 +2354,8 @@ export type LibrarianUpdateWithoutReaderBlocksEndedInput = {
   loansMade?: Prisma.LoanUpdateManyWithoutLibrarianNestedInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutReaderBlocksEndedInput = {
@@ -2010,6 +2380,8 @@ export type LibrarianUncheckedUpdateWithoutReaderBlocksEndedInput = {
   loansMade?: Prisma.LoanUncheckedUpdateManyWithoutLibrarianNestedInput
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianCreateWithoutLoanRuleChangeLogsInput = {
@@ -2034,6 +2406,8 @@ export type LibrarianCreateWithoutLoanRuleChangeLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianUncheckedCreateWithoutLoanRuleChangeLogsInput = {
@@ -2058,6 +2432,8 @@ export type LibrarianUncheckedCreateWithoutLoanRuleChangeLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLibrarianInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutCreatedByInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedCreateNestedManyWithoutEndedByInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutCreatedByLibrarianInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLibrarianInput
 }
 
 export type LibrarianCreateOrConnectWithoutLoanRuleChangeLogsInput = {
@@ -2098,6 +2474,8 @@ export type LibrarianUpdateWithoutLoanRuleChangeLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLibrarianNestedInput
 }
 
 export type LibrarianUncheckedUpdateWithoutLoanRuleChangeLogsInput = {
@@ -2122,6 +2500,8 @@ export type LibrarianUncheckedUpdateWithoutLoanRuleChangeLogsInput = {
   loanDueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLibrarianNestedInput
   readerBlocksCreated?: Prisma.ReaderBlockUncheckedUpdateManyWithoutCreatedByNestedInput
   readerBlocksEnded?: Prisma.ReaderBlockUncheckedUpdateManyWithoutEndedByNestedInput
+  waitlistEntriesCreated?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutCreatedByLibrarianNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLibrarianNestedInput
 }
 
 
@@ -2141,6 +2521,8 @@ export type LibrarianCountOutputType = {
   loanDueDateChanges: number
   readerBlocksCreated: number
   readerBlocksEnded: number
+  waitlistEntriesCreated: number
+  waitlistEvents: number
 }
 
 export type LibrarianCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2155,6 +2537,8 @@ export type LibrarianCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   loanDueDateChanges?: boolean | LibrarianCountOutputTypeCountLoanDueDateChangesArgs
   readerBlocksCreated?: boolean | LibrarianCountOutputTypeCountReaderBlocksCreatedArgs
   readerBlocksEnded?: boolean | LibrarianCountOutputTypeCountReaderBlocksEndedArgs
+  waitlistEntriesCreated?: boolean | LibrarianCountOutputTypeCountWaitlistEntriesCreatedArgs
+  waitlistEvents?: boolean | LibrarianCountOutputTypeCountWaitlistEventsArgs
 }
 
 /**
@@ -2244,6 +2628,20 @@ export type LibrarianCountOutputTypeCountReaderBlocksEndedArgs<ExtArgs extends r
   where?: Prisma.ReaderBlockWhereInput
 }
 
+/**
+ * LibrarianCountOutputType without action
+ */
+export type LibrarianCountOutputTypeCountWaitlistEntriesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookWaitlistEntryWhereInput
+}
+
+/**
+ * LibrarianCountOutputType without action
+ */
+export type LibrarianCountOutputTypeCountWaitlistEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookWaitlistEventWhereInput
+}
+
 
 export type LibrarianSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2269,6 +2667,8 @@ export type LibrarianSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   loanDueDateChanges?: boolean | Prisma.Librarian$loanDueDateChangesArgs<ExtArgs>
   readerBlocksCreated?: boolean | Prisma.Librarian$readerBlocksCreatedArgs<ExtArgs>
   readerBlocksEnded?: boolean | Prisma.Librarian$readerBlocksEndedArgs<ExtArgs>
+  waitlistEntriesCreated?: boolean | Prisma.Librarian$waitlistEntriesCreatedArgs<ExtArgs>
+  waitlistEvents?: boolean | Prisma.Librarian$waitlistEventsArgs<ExtArgs>
   _count?: boolean | Prisma.LibrarianCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["librarian"]>
 
@@ -2330,6 +2730,8 @@ export type LibrarianInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   loanDueDateChanges?: boolean | Prisma.Librarian$loanDueDateChangesArgs<ExtArgs>
   readerBlocksCreated?: boolean | Prisma.Librarian$readerBlocksCreatedArgs<ExtArgs>
   readerBlocksEnded?: boolean | Prisma.Librarian$readerBlocksEndedArgs<ExtArgs>
+  waitlistEntriesCreated?: boolean | Prisma.Librarian$waitlistEntriesCreatedArgs<ExtArgs>
+  waitlistEvents?: boolean | Prisma.Librarian$waitlistEventsArgs<ExtArgs>
   _count?: boolean | Prisma.LibrarianCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LibrarianIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2354,6 +2756,8 @@ export type $LibrarianPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     loanDueDateChanges: Prisma.$LoanDueDateChangePayload<ExtArgs>[]
     readerBlocksCreated: Prisma.$ReaderBlockPayload<ExtArgs>[]
     readerBlocksEnded: Prisma.$ReaderBlockPayload<ExtArgs>[]
+    waitlistEntriesCreated: Prisma.$BookWaitlistEntryPayload<ExtArgs>[]
+    waitlistEvents: Prisma.$BookWaitlistEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2773,6 +3177,8 @@ export interface Prisma__LibrarianClient<T, Null = never, ExtArgs extends runtim
   loanDueDateChanges<T extends Prisma.Librarian$loanDueDateChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Librarian$loanDueDateChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanDueDateChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   readerBlocksCreated<T extends Prisma.Librarian$readerBlocksCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Librarian$readerBlocksCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReaderBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   readerBlocksEnded<T extends Prisma.Librarian$readerBlocksEndedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Librarian$readerBlocksEndedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReaderBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  waitlistEntriesCreated<T extends Prisma.Librarian$waitlistEntriesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Librarian$waitlistEntriesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookWaitlistEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  waitlistEvents<T extends Prisma.Librarian$waitlistEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Librarian$waitlistEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookWaitlistEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3473,6 +3879,54 @@ export type Librarian$readerBlocksEndedArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.ReaderBlockScalarFieldEnum | Prisma.ReaderBlockScalarFieldEnum[]
+}
+
+/**
+ * Librarian.waitlistEntriesCreated
+ */
+export type Librarian$waitlistEntriesCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookWaitlistEntry
+   */
+  select?: Prisma.BookWaitlistEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookWaitlistEntry
+   */
+  omit?: Prisma.BookWaitlistEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookWaitlistEntryInclude<ExtArgs> | null
+  where?: Prisma.BookWaitlistEntryWhereInput
+  orderBy?: Prisma.BookWaitlistEntryOrderByWithRelationInput | Prisma.BookWaitlistEntryOrderByWithRelationInput[]
+  cursor?: Prisma.BookWaitlistEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookWaitlistEntryScalarFieldEnum | Prisma.BookWaitlistEntryScalarFieldEnum[]
+}
+
+/**
+ * Librarian.waitlistEvents
+ */
+export type Librarian$waitlistEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookWaitlistEvent
+   */
+  select?: Prisma.BookWaitlistEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookWaitlistEvent
+   */
+  omit?: Prisma.BookWaitlistEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookWaitlistEventInclude<ExtArgs> | null
+  where?: Prisma.BookWaitlistEventWhereInput
+  orderBy?: Prisma.BookWaitlistEventOrderByWithRelationInput | Prisma.BookWaitlistEventOrderByWithRelationInput[]
+  cursor?: Prisma.BookWaitlistEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookWaitlistEventScalarFieldEnum | Prisma.BookWaitlistEventScalarFieldEnum[]
 }
 
 /**
