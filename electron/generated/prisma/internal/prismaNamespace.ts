@@ -415,8 +415,9 @@ export const ModelName = {
   BookAuthor: 'BookAuthor',
   BookGenre: 'BookGenre',
   Loan: 'Loan',
+  LoanNotification: 'LoanNotification',
   LoanDueDateChange: 'LoanDueDateChange',
-  ReaderUnlockLog: 'ReaderUnlockLog',
+  ReaderBlock: 'ReaderBlock',
   LoanRule: 'LoanRule',
   LoanRuleChangeLog: 'LoanRuleChangeLog'
 } as const
@@ -434,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "loanDueDateChange" | "readerUnlockLog" | "loanRule" | "loanRuleChangeLog"
+    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "loanNotification" | "loanDueDateChange" | "readerBlock" | "loanRule" | "loanRuleChangeLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1770,6 +1771,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LoanNotification: {
+      payload: Prisma.$LoanNotificationPayload<ExtArgs>
+      fields: Prisma.LoanNotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LoanNotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LoanNotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.LoanNotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LoanNotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>
+        }
+        findMany: {
+          args: Prisma.LoanNotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>[]
+        }
+        create: {
+          args: Prisma.LoanNotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>
+        }
+        createMany: {
+          args: Prisma.LoanNotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LoanNotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.LoanNotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>
+        }
+        update: {
+          args: Prisma.LoanNotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.LoanNotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LoanNotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LoanNotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.LoanNotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanNotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.LoanNotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLoanNotification>
+        }
+        groupBy: {
+          args: Prisma.LoanNotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoanNotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LoanNotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoanNotificationCountAggregateOutputType> | number
+        }
+      }
+    }
     LoanDueDateChange: {
       payload: Prisma.$LoanDueDateChangePayload<ExtArgs>
       fields: Prisma.LoanDueDateChangeFieldRefs
@@ -1844,77 +1919,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ReaderUnlockLog: {
-      payload: Prisma.$ReaderUnlockLogPayload<ExtArgs>
-      fields: Prisma.ReaderUnlockLogFieldRefs
+    ReaderBlock: {
+      payload: Prisma.$ReaderBlockPayload<ExtArgs>
+      fields: Prisma.ReaderBlockFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ReaderUnlockLogFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload> | null
+          args: Prisma.ReaderBlockFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ReaderUnlockLogFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>
+          args: Prisma.ReaderBlockFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>
         }
         findFirst: {
-          args: Prisma.ReaderUnlockLogFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload> | null
+          args: Prisma.ReaderBlockFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ReaderUnlockLogFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>
+          args: Prisma.ReaderBlockFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>
         }
         findMany: {
-          args: Prisma.ReaderUnlockLogFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>[]
+          args: Prisma.ReaderBlockFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>[]
         }
         create: {
-          args: Prisma.ReaderUnlockLogCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>
+          args: Prisma.ReaderBlockCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>
         }
         createMany: {
-          args: Prisma.ReaderUnlockLogCreateManyArgs<ExtArgs>
+          args: Prisma.ReaderBlockCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ReaderUnlockLogCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>[]
+          args: Prisma.ReaderBlockCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>[]
         }
         delete: {
-          args: Prisma.ReaderUnlockLogDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>
+          args: Prisma.ReaderBlockDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>
         }
         update: {
-          args: Prisma.ReaderUnlockLogUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>
+          args: Prisma.ReaderBlockUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>
         }
         deleteMany: {
-          args: Prisma.ReaderUnlockLogDeleteManyArgs<ExtArgs>
+          args: Prisma.ReaderBlockDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ReaderUnlockLogUpdateManyArgs<ExtArgs>
+          args: Prisma.ReaderBlockUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ReaderUnlockLogUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>[]
+          args: Prisma.ReaderBlockUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>[]
         }
         upsert: {
-          args: Prisma.ReaderUnlockLogUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderUnlockLogPayload>
+          args: Prisma.ReaderBlockUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReaderBlockPayload>
         }
         aggregate: {
-          args: Prisma.ReaderUnlockLogAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateReaderUnlockLog>
+          args: Prisma.ReaderBlockAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReaderBlock>
         }
         groupBy: {
-          args: Prisma.ReaderUnlockLogGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReaderUnlockLogGroupByOutputType>[]
+          args: Prisma.ReaderBlockGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReaderBlockGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ReaderUnlockLogCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ReaderUnlockLogCountAggregateOutputType> | number
+          args: Prisma.ReaderBlockCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReaderBlockCountAggregateOutputType> | number
         }
       }
     }
@@ -2137,7 +2212,6 @@ export const StudentScalarFieldEnum = {
   registrationNumber: 'registrationNumber',
   course: 'course',
   isActive: 'isActive',
-  blockedAt: 'blockedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2151,7 +2225,6 @@ export const ProfessorScalarFieldEnum = {
   department: 'department',
   registrationNumber: 'registrationNumber',
   isActive: 'isActive',
-  blockedAt: 'blockedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2329,6 +2402,24 @@ export const LoanScalarFieldEnum = {
 export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
 
 
+export const LoanNotificationScalarFieldEnum = {
+  id: 'id',
+  loanId: 'loanId',
+  dueDate: 'dueDate',
+  type: 'type',
+  recipient: 'recipient',
+  status: 'status',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  sentAt: 'sentAt',
+  failureReason: 'failureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoanNotificationScalarFieldEnum = (typeof LoanNotificationScalarFieldEnum)[keyof typeof LoanNotificationScalarFieldEnum]
+
+
 export const LoanDueDateChangeScalarFieldEnum = {
   id: 'id',
   loanId: 'loanId',
@@ -2342,16 +2433,19 @@ export const LoanDueDateChangeScalarFieldEnum = {
 export type LoanDueDateChangeScalarFieldEnum = (typeof LoanDueDateChangeScalarFieldEnum)[keyof typeof LoanDueDateChangeScalarFieldEnum]
 
 
-export const ReaderUnlockLogScalarFieldEnum = {
+export const ReaderBlockScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
   professorId: 'professorId',
-  librarianId: 'librarianId',
+  source: 'source',
+  createdByLibrarianId: 'createdByLibrarianId',
+  endedByLibrarianId: 'endedByLibrarianId',
   blockedAt: 'blockedAt',
-  unlockedAt: 'unlockedAt'
+  unblockedAt: 'unblockedAt',
+  reason: 'reason'
 } as const
 
-export type ReaderUnlockLogScalarFieldEnum = (typeof ReaderUnlockLogScalarFieldEnum)[keyof typeof ReaderUnlockLogScalarFieldEnum]
+export type ReaderBlockScalarFieldEnum = (typeof ReaderBlockScalarFieldEnum)[keyof typeof ReaderBlockScalarFieldEnum]
 
 
 export const LoanRuleScalarFieldEnum = {
@@ -2435,6 +2529,27 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'LoanStatus'
  */
 export type EnumLoanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LoanNotificationType'
+ */
+export type EnumLoanNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanNotificationType'>
+    
+
+
+/**
+ * Reference to a field of type 'LoanNotificationStatus'
+ */
+export type EnumLoanNotificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanNotificationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ReaderBlockSource'
+ */
+export type EnumReaderBlockSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReaderBlockSource'>
     
 
 
@@ -2620,8 +2735,9 @@ export type GlobalOmitConfig = {
   bookAuthor?: Prisma.BookAuthorOmit
   bookGenre?: Prisma.BookGenreOmit
   loan?: Prisma.LoanOmit
+  loanNotification?: Prisma.LoanNotificationOmit
   loanDueDateChange?: Prisma.LoanDueDateChangeOmit
-  readerUnlockLog?: Prisma.ReaderUnlockLogOmit
+  readerBlock?: Prisma.ReaderBlockOmit
   loanRule?: Prisma.LoanRuleOmit
   loanRuleChangeLog?: Prisma.LoanRuleChangeLogOmit
 }

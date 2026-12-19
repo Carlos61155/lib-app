@@ -371,8 +371,35 @@ interface Window {
         registrationNumber: string;
         status: "ACTIVE" | "BLOCKED";
         blockedAt: Date | null;
+        blockReason: string | null;
       }[]
     >;
+
+    searchReadersForBlocking: (filters: {
+      name?: string;
+      registrationNumber?: string;
+      cpf?: string;
+      type?: "STUDENT" | "PROFESSOR";
+      status?: "ACTIVE" | "BLOCKED";
+    }) => Promise<Awaited<ReturnType<import("./user/reader-block.service").ReaderBlockService["searchReaders"]>>>;
+
+    blockReader: (input: {
+      readerId: string;
+      readerType: "STUDENT" | "PROFESSOR";
+      reason: string;
+    }) => Promise<Awaited<ReturnType<import("./user/reader-block.service").ReaderBlockService["blockReader"]>>>;
+
+    searchBlockedReaders: (filters: {
+      name?: string;
+      registrationNumber?: string;
+      cpf?: string;
+      type?: "STUDENT" | "PROFESSOR";
+    }) => Promise<Awaited<ReturnType<import("./user/unlock.service").ReaderUnlockService["searchBlockedReaders"]>>>;
+
+    unlockReader: (input: {
+      readerId: string;
+      readerType: "STUDENT" | "PROFESSOR";
+    }) => Promise<Awaited<ReturnType<import("./user/unlock.service").ReaderUnlockService["unlockReader"]>>>;
 
     getUserDetails: (input: {
       readerId: string;

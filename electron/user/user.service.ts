@@ -26,7 +26,7 @@ export class UserService {
               registrationNumber: true,
               course: true,
               isActive: true,
-              blockedAt: true,
+              readerBlocks: { orderBy: { blockedAt: "asc" }, select: { id: true, source: true, reason: true, blockedAt: true, unblockedAt: true, endedBy: { select: { person: { select: { name: true } } } } } },
               person: { select: { name: true, cpf: true, email: true } },
               loans: {
                 where: { status: "IN_PROGRESS" },
@@ -44,14 +44,7 @@ export class UserService {
                   },
                 },
               },
-              unlockLogs: {
-                orderBy: { blockedAt: "asc" },
-                select: {
-                  blockedAt: true,
-                  unlockedAt: true,
-                  librarian: { select: { person: { select: { name: true } } } },
-                },
-              },
+
             },
           })
         : await prisma.professor.findUnique({
@@ -61,7 +54,7 @@ export class UserService {
               registrationNumber: true,
               department: true,
               isActive: true,
-              blockedAt: true,
+              readerBlocks: { orderBy: { blockedAt: "asc" }, select: { id: true, source: true, reason: true, blockedAt: true, unblockedAt: true, endedBy: { select: { person: { select: { name: true } } } } } },
               person: { select: { name: true, cpf: true, email: true } },
               loans: {
                 where: { status: "IN_PROGRESS" },
@@ -79,14 +72,7 @@ export class UserService {
                   },
                 },
               },
-              unlockLogs: {
-                orderBy: { blockedAt: "asc" },
-                select: {
-                  blockedAt: true,
-                  unlockedAt: true,
-                  librarian: { select: { person: { select: { name: true } } } },
-                },
-              },
+
             },
           });
 
@@ -102,61 +88,32 @@ export class UserService {
         ? { studentId: readerId }
         : { professorId: readerId };
     const blockHistory = await Promise.all(
-      reader.unlockLogs.map(async (log) => {
-        const sourceLoans = await prisma.loan.findMany({
-          where: {
-            ...readerFilter,
-            loanDate: { lte: log.blockedAt },
-            dueDate: { lt: log.blockedAt },
-            OR: [{ returnedAt: null }, { returnedAt: { gte: log.blockedAt } }],
-          },
-          select: {
-            id: true,
-            dueDate: true,
-            copy: {
-              select: {
-                inventoryCode: true,
-                book: { select: { title: true } },
+      reader.readerBlocks.map(async (block) => {
+        const sourceLoans = block.source === "OVERDUE"
+          ? await prisma.loan.findMany({
+              where: {
+                ...readerFilter,
+                loanDate: { lte: block.blockedAt },
+                dueDate: { lt: block.blockedAt },
+                OR: [{ returnedAt: null }, { returnedAt: { gte: block.blockedAt } }],
               },
-            },
-          },
-          orderBy: { dueDate: "asc" },
-        });
+              select: { id: true, dueDate: true, copy: { select: { inventoryCode: true, book: { select: { title: true } } } } },
+              orderBy: { dueDate: "asc" },
+            })
+          : [];
         return {
-          blockedAt: log.blockedAt,
-          unlockedAt: log.unlockedAt,
-          unlockedBy: log.librarian.person.name,
-          reason: sourceLoans.length
-            ? "Empréstimo(s) em atraso"
-            : "Não registrado",
+          blockedAt: block.blockedAt,
+          unlockedAt: block.unblockedAt,
+          unlockedBy: block.endedBy?.person.name ?? null,
+          reason: block.reason,
+          source: block.source,
           sourceLoans,
         };
       }),
     );
-
-    const overdueLoans = reader.blockedAt
-      ? await prisma.loan.findMany({
-          where: {
-            ...readerFilter,
-            loanDate: { lte: reader.blockedAt },
-            dueDate: { lt: reader.blockedAt },
-            OR: [
-              { returnedAt: null },
-              { returnedAt: { gte: reader.blockedAt } },
-            ],
-          },
-          select: {
-            id: true,
-            dueDate: true,
-            copy: {
-              select: {
-                inventoryCode: true,
-                book: { select: { title: true } },
-              },
-            },
-          },
-          orderBy: { dueDate: "asc" },
-        })
+    const activeBlock = reader.readerBlocks.find((block) => block.unblockedAt === null) ?? null;
+    const overdueLoans = activeBlock?.source === "OVERDUE"
+      ? blockHistory.find((block) => block.blockedAt.getTime() === activeBlock.blockedAt.getTime())?.sourceLoans ?? []
       : [];
     const today = startOfToday();
     const loans = reader.loans.map((loan) => ({
@@ -173,9 +130,10 @@ export class UserService {
       email: reader.person.email,
       registrationNumber: reader.registrationNumber,
       additionalInfo: "course" in reader ? reader.course : reader.department,
-      status: reader.isActive ? ("ACTIVE" as const) : ("BLOCKED" as const),
-      blockedAt: reader.blockedAt,
-      blockReason: reader.isActive ? null : "Empréstimo(s) em atraso",
+      status: activeBlock ? ("BLOCKED" as const) : ("ACTIVE" as const),
+      blockedAt: activeBlock?.blockedAt ?? null,
+      blockReason: activeBlock?.reason ?? null,
+      blockSource: activeBlock?.source ?? null,
       overdueLoans,
       loans,
       ongoingLoanCount: loans.length,
@@ -217,20 +175,13 @@ export class UserService {
 
     const results = await Promise.all(
       types.map(async (type) => {
-        const isActive =
-          filters.status === "ACTIVE"
-            ? true
-            : filters.status === "BLOCKED"
-              ? false
-              : undefined;
-
         if (type === "STUDENT") {
           const students = await prisma.student.findMany({
             where: {
               ...(filters.registrationNumber
                 ? { registrationNumber: filters.registrationNumber }
                 : {}),
-              ...(isActive !== undefined ? { isActive } : {}),
+              ...(filters.status === "BLOCKED" ? { readerBlocks: { some: { unblockedAt: null } } } : filters.status === "ACTIVE" ? { readerBlocks: { none: { unblockedAt: null } } } : {}),
               person: {
                 ...(filters.name ? { name: { contains: filters.name } } : {}),
                 ...(filters.cpf ? { cpf: filters.cpf } : {}),
@@ -239,22 +190,20 @@ export class UserService {
             select: {
               id: true,
               registrationNumber: true,
-              isActive: true,
-              blockedAt: true,
               person: { select: { name: true } },
+              readerBlocks: { where: { unblockedAt: null }, select: { blockedAt: true, reason: true } },
             },
           });
 
           return students.map((student) => ({
-            id: student.id,
-            name: student.person.name,
-            type: "STUDENT" as const,
-            registrationNumber: student.registrationNumber,
-            status: student.isActive
-              ? ("ACTIVE" as const)
-              : ("BLOCKED" as const),
-            blockedAt: student.blockedAt,
-          }));
+              id: student.id,
+              name: student.person.name,
+              type: "STUDENT" as const,
+              registrationNumber: student.registrationNumber,
+              status: student.readerBlocks.length ? ("BLOCKED" as const) : ("ACTIVE" as const),
+              blockedAt: student.readerBlocks[0]?.blockedAt ?? null,
+              blockReason: student.readerBlocks[0]?.reason ?? null,
+            }));
         }
 
         const professors = await prisma.professor.findMany({
@@ -262,7 +211,7 @@ export class UserService {
             ...(filters.registrationNumber
               ? { registrationNumber: filters.registrationNumber }
               : {}),
-            ...(isActive !== undefined ? { isActive } : {}),
+            ...(filters.status === "BLOCKED" ? { readerBlocks: { some: { unblockedAt: null } } } : filters.status === "ACTIVE" ? { readerBlocks: { none: { unblockedAt: null } } } : {}),
             person: {
               ...(filters.name ? { name: { contains: filters.name } } : {}),
               ...(filters.cpf ? { cpf: filters.cpf } : {}),
@@ -271,22 +220,20 @@ export class UserService {
           select: {
             id: true,
             registrationNumber: true,
-            isActive: true,
-            blockedAt: true,
             person: { select: { name: true } },
+            readerBlocks: { where: { unblockedAt: null }, select: { blockedAt: true, reason: true } },
           },
         });
 
         return professors.map((professor) => ({
-          id: professor.id,
-          name: professor.person.name,
-          type: "PROFESSOR" as const,
-          registrationNumber: professor.registrationNumber,
-          status: professor.isActive
-            ? ("ACTIVE" as const)
-            : ("BLOCKED" as const),
-          blockedAt: professor.blockedAt,
-        }));
+            id: professor.id,
+            name: professor.person.name,
+            type: "PROFESSOR" as const,
+            registrationNumber: professor.registrationNumber,
+            status: professor.readerBlocks.length ? ("BLOCKED" as const) : ("ACTIVE" as const),
+            blockedAt: professor.readerBlocks[0]?.blockedAt ?? null,
+            blockReason: professor.readerBlocks[0]?.reason ?? null,
+          }));
       }),
     );
 

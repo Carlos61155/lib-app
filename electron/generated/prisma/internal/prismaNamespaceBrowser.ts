@@ -69,8 +69,9 @@ export const ModelName = {
   BookAuthor: 'BookAuthor',
   BookGenre: 'BookGenre',
   Loan: 'Loan',
+  LoanNotification: 'LoanNotification',
   LoanDueDateChange: 'LoanDueDateChange',
-  ReaderUnlockLog: 'ReaderUnlockLog',
+  ReaderBlock: 'ReaderBlock',
   LoanRule: 'LoanRule',
   LoanRuleChangeLog: 'LoanRuleChangeLog'
 } as const
@@ -123,7 +124,6 @@ export const StudentScalarFieldEnum = {
   registrationNumber: 'registrationNumber',
   course: 'course',
   isActive: 'isActive',
-  blockedAt: 'blockedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -137,7 +137,6 @@ export const ProfessorScalarFieldEnum = {
   department: 'department',
   registrationNumber: 'registrationNumber',
   isActive: 'isActive',
-  blockedAt: 'blockedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -315,6 +314,24 @@ export const LoanScalarFieldEnum = {
 export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
 
 
+export const LoanNotificationScalarFieldEnum = {
+  id: 'id',
+  loanId: 'loanId',
+  dueDate: 'dueDate',
+  type: 'type',
+  recipient: 'recipient',
+  status: 'status',
+  attempts: 'attempts',
+  lastAttemptAt: 'lastAttemptAt',
+  sentAt: 'sentAt',
+  failureReason: 'failureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LoanNotificationScalarFieldEnum = (typeof LoanNotificationScalarFieldEnum)[keyof typeof LoanNotificationScalarFieldEnum]
+
+
 export const LoanDueDateChangeScalarFieldEnum = {
   id: 'id',
   loanId: 'loanId',
@@ -328,16 +345,19 @@ export const LoanDueDateChangeScalarFieldEnum = {
 export type LoanDueDateChangeScalarFieldEnum = (typeof LoanDueDateChangeScalarFieldEnum)[keyof typeof LoanDueDateChangeScalarFieldEnum]
 
 
-export const ReaderUnlockLogScalarFieldEnum = {
+export const ReaderBlockScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
   professorId: 'professorId',
-  librarianId: 'librarianId',
+  source: 'source',
+  createdByLibrarianId: 'createdByLibrarianId',
+  endedByLibrarianId: 'endedByLibrarianId',
   blockedAt: 'blockedAt',
-  unlockedAt: 'unlockedAt'
+  unblockedAt: 'unblockedAt',
+  reason: 'reason'
 } as const
 
-export type ReaderUnlockLogScalarFieldEnum = (typeof ReaderUnlockLogScalarFieldEnum)[keyof typeof ReaderUnlockLogScalarFieldEnum]
+export type ReaderBlockScalarFieldEnum = (typeof ReaderBlockScalarFieldEnum)[keyof typeof ReaderBlockScalarFieldEnum]
 
 
 export const LoanRuleScalarFieldEnum = {

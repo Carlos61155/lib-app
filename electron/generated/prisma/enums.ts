@@ -24,3 +24,28 @@ export const LoanStatus = {
 } as const
 
 export type LoanStatus = (typeof LoanStatus)[keyof typeof LoanStatus]
+
+
+export const LoanNotificationType = {
+  DUE_SOON: 'DUE_SOON',
+  OVERDUE: 'OVERDUE'
+} as const
+
+export type LoanNotificationType = (typeof LoanNotificationType)[keyof typeof LoanNotificationType]
+
+
+export const LoanNotificationStatus = {
+  SENT: 'SENT',
+  PENDING: 'PENDING',
+  UNDELIVERED: 'UNDELIVERED'
+} as const
+
+export type LoanNotificationStatus = (typeof LoanNotificationStatus)[keyof typeof LoanNotificationStatus]
+
+
+export const ReaderBlockSource = {
+  OVERDUE: 'OVERDUE',
+  MANUAL: 'MANUAL'
+} as const
+
+export type ReaderBlockSource = (typeof ReaderBlockSource)[keyof typeof ReaderBlockSource]

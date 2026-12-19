@@ -215,6 +215,57 @@ export type EnumLoanStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
 }
 
+export type EnumLoanNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationType | Prisma.EnumLoanNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationType[]
+  notIn?: $Enums.LoanNotificationType[]
+  not?: Prisma.NestedEnumLoanNotificationTypeFilter<$PrismaModel> | $Enums.LoanNotificationType
+}
+
+export type EnumLoanNotificationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationStatus | Prisma.EnumLoanNotificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationStatus[]
+  notIn?: $Enums.LoanNotificationStatus[]
+  not?: Prisma.NestedEnumLoanNotificationStatusFilter<$PrismaModel> | $Enums.LoanNotificationStatus
+}
+
+export type EnumLoanNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationType | Prisma.EnumLoanNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationType[]
+  notIn?: $Enums.LoanNotificationType[]
+  not?: Prisma.NestedEnumLoanNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.LoanNotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLoanNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLoanNotificationTypeFilter<$PrismaModel>
+}
+
+export type EnumLoanNotificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationStatus | Prisma.EnumLoanNotificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationStatus[]
+  notIn?: $Enums.LoanNotificationStatus[]
+  not?: Prisma.NestedEnumLoanNotificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.LoanNotificationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLoanNotificationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLoanNotificationStatusFilter<$PrismaModel>
+}
+
+export type EnumReaderBlockSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReaderBlockSource | Prisma.EnumReaderBlockSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.ReaderBlockSource[]
+  notIn?: $Enums.ReaderBlockSource[]
+  not?: Prisma.NestedEnumReaderBlockSourceFilter<$PrismaModel> | $Enums.ReaderBlockSource
+}
+
+export type EnumReaderBlockSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReaderBlockSource | Prisma.EnumReaderBlockSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.ReaderBlockSource[]
+  notIn?: $Enums.ReaderBlockSource[]
+  not?: Prisma.NestedEnumReaderBlockSourceWithAggregatesFilter<$PrismaModel> | $Enums.ReaderBlockSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReaderBlockSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReaderBlockSourceFilter<$PrismaModel>
+}
+
 export type EnumLoanProfileFilter<$PrismaModel = never> = {
   equals?: $Enums.LoanProfile | Prisma.EnumLoanProfileFieldRefInput<$PrismaModel>
   in?: $Enums.LoanProfile[]
@@ -448,6 +499,57 @@ export type NestedEnumLoanStatusWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLoanStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumLoanNotificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationType | Prisma.EnumLoanNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationType[]
+  notIn?: $Enums.LoanNotificationType[]
+  not?: Prisma.NestedEnumLoanNotificationTypeFilter<$PrismaModel> | $Enums.LoanNotificationType
+}
+
+export type NestedEnumLoanNotificationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationStatus | Prisma.EnumLoanNotificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationStatus[]
+  notIn?: $Enums.LoanNotificationStatus[]
+  not?: Prisma.NestedEnumLoanNotificationStatusFilter<$PrismaModel> | $Enums.LoanNotificationStatus
+}
+
+export type NestedEnumLoanNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationType | Prisma.EnumLoanNotificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationType[]
+  notIn?: $Enums.LoanNotificationType[]
+  not?: Prisma.NestedEnumLoanNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.LoanNotificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLoanNotificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLoanNotificationTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumLoanNotificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.LoanNotificationStatus | Prisma.EnumLoanNotificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.LoanNotificationStatus[]
+  notIn?: $Enums.LoanNotificationStatus[]
+  not?: Prisma.NestedEnumLoanNotificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.LoanNotificationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumLoanNotificationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumLoanNotificationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumReaderBlockSourceFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReaderBlockSource | Prisma.EnumReaderBlockSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.ReaderBlockSource[]
+  notIn?: $Enums.ReaderBlockSource[]
+  not?: Prisma.NestedEnumReaderBlockSourceFilter<$PrismaModel> | $Enums.ReaderBlockSource
+}
+
+export type NestedEnumReaderBlockSourceWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReaderBlockSource | Prisma.EnumReaderBlockSourceFieldRefInput<$PrismaModel>
+  in?: $Enums.ReaderBlockSource[]
+  notIn?: $Enums.ReaderBlockSource[]
+  not?: Prisma.NestedEnumReaderBlockSourceWithAggregatesFilter<$PrismaModel> | $Enums.ReaderBlockSource
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReaderBlockSourceFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReaderBlockSourceFilter<$PrismaModel>
 }
 
 export type NestedEnumLoanProfileFilter<$PrismaModel = never> = {
