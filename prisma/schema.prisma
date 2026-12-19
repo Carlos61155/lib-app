@@ -47,40 +47,44 @@ model Librarian {
   loanRuleChangeLogs      LoanRuleChangeLog[]
   loansMade               Loan[]                  @relation("LoanCreatedBy")
   loanDueDateChanges      LoanDueDateChange[]
-  readerBlocksCreated     ReaderBlock[] @relation("ReaderBlockCreatedBy")
-  readerBlocksEnded       ReaderBlock[] @relation("ReaderBlockEndedBy")
+  readerBlocksCreated     ReaderBlock[]           @relation("ReaderBlockCreatedBy")
+  readerBlocksEnded       ReaderBlock[]           @relation("ReaderBlockEndedBy")
+  waitlistEntriesCreated  BookWaitlistEntry[]
+  waitlistEvents          BookWaitlistEvent[]
 
   @@map("librarians")
 }
 
 model Student {
-  id                   String    @id @default(uuid())
-  personId             String    @unique @map("person_id")
-  registrationNumber   String    @unique @map("registration_number")
-  course               String
-  isActive             Boolean   @default(true) @map("is_active")
-  createdAt            DateTime  @default(now()) @map("created_at")
-  updatedAt            DateTime  @updatedAt @map("updated_at")
+  id                 String   @id @default(uuid())
+  personId           String   @unique @map("person_id")
+  registrationNumber String   @unique @map("registration_number")
+  course             String
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
 
-  person             Person            @relation(fields: [personId], references: [id], onDelete: Restrict)
-  loans              Loan[]
-  readerBlocks       ReaderBlock[]
+  person          Person              @relation(fields: [personId], references: [id], onDelete: Restrict)
+  loans           Loan[]
+  readerBlocks    ReaderBlock[]
+  waitlistEntries BookWaitlistEntry[]
 
   @@map("students")
 }
 
 model Professor {
-  id                   String    @id @default(uuid())
-  personId             String    @unique @map("person_id")
-  department           String
-  registrationNumber   String    @unique @map("registration_number")
-  isActive             Boolean   @default(true) @map("is_active")
-  createdAt            DateTime  @default(now()) @map("created_at")
-  updatedAt            DateTime  @updatedAt @map("updated_at")
+  id                 String   @id @default(uuid())
+  personId           String   @unique @map("person_id")
+  department         String
+  registrationNumber String   @unique @map("registration_number")
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
 
-  person             Person            @relation(fields: [personId], references: [id], onDelete: Restrict)
-  loans              Loan[]
-  readerBlocks       ReaderBlock[]
+  person          Person              @relation(fields: [personId], references: [id], onDelete: Restrict)
+  loans           Loan[]
+  readerBlocks    ReaderBlock[]
+  waitlistEntries BookWaitlistEntry[]
 
   @@map("professors")
 }
@@ -196,6 +200,8 @@ model Book {
   genres               BookGenre[]
   copies               Copy[]
   copyRegistrationLogs CopyRegistrationLog[]
+  waitlistEntries      BookWaitlistEntry[]
+  waitlistEvents       BookWaitlistEvent[]
 
   @@map("books")
 }
@@ -230,6 +236,7 @@ model Copy {
   book            Book                @relation(fields: [bookId], references: [id], onDelete: Restrict)
   registrationLog CopyRegistrationLog @relation(fields: [registrationLogId], references: [id], onDelete: Restrict)
   loans           Loan[]
+  waitlistEntries BookWaitlistEntry[] @relation("ReservedCopy")
 
   @@index([bookId, status])
   @@index([registrationLogId])
@@ -318,12 +325,97 @@ model Loan {
   librarian      Librarian           @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
   dueDateChanges LoanDueDateChange[]
   notifications  LoanNotification[]
+  waitlistEvents BookWaitlistEvent[]
 
   @@index([studentId, status])
   @@index([professorId, status])
   @@index([copyId, status])
   @@index([librarianId, createdAt])
   @@map("loans")
+}
+
+enum BookWaitlistStatus {
+  WAITING
+  RESERVED
+  ATTENDED
+  EXPIRED
+  BLOCKED
+  REMOVED
+
+  @@map("book_waitlist_status")
+}
+
+enum BookWaitlistEventType {
+  INCLUSION
+  NOTIFICATION
+  ATTENDANCE
+  EXPIRATION
+  BLOCKING
+  REMOVAL
+
+  @@map("book_waitlist_event_type")
+}
+
+model BookWaitlistNotificationAttempt {
+  id String @id @default(uuid())
+  entryId String @map("entry_id")
+  attemptNumber Int @map("attempt_number")
+  status String
+  recipient String
+  failureReason String? @map("failure_reason")
+  attemptedAt DateTime @default(now()) @map("attempted_at")
+  entry BookWaitlistEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+  @@unique([entryId, attemptNumber])
+  @@index([status, attemptedAt])
+  @@map("book_waitlist_notification_attempts")
+}
+
+model BookWaitlistEntry {
+  id                        String              @id @default(uuid())
+  bookId                    String              @map("book_id")
+  studentId                 String?             @map("student_id")
+  professorId               String?             @map("professor_id")
+  status                    BookWaitlistStatus  @default(WAITING)
+  position                  Int
+  createdByLibrarianId      String              @map("created_by_librarian_id")
+  reservedCopyId            String?             @map("reserved_copy_id")
+  notifiedAt                DateTime?           @map("notified_at")
+  pickupDeadline            DateTime?           @map("pickup_deadline")
+  notificationStatus        String?             @map("notification_status")
+  notificationAttempts      Int                 @default(0) @map("notification_attempts")
+  notificationFailureReason String?             @map("notification_failure_reason")
+  createdAt                 DateTime            @default(now()) @map("created_at")
+  updatedAt                 DateTime            @updatedAt @map("updated_at")
+  book                      Book                @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  student                   Student?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  professor                 Professor?          @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  createdByLibrarian        Librarian           @relation(fields: [createdByLibrarianId], references: [id], onDelete: Restrict)
+  reservedCopy              Copy?               @relation("ReservedCopy", fields: [reservedCopyId], references: [id], onDelete: Restrict)
+  events                    BookWaitlistEvent[]
+  notificationAttemptLogs   BookWaitlistNotificationAttempt[]
+  @@index([bookId, status, position])
+  @@index([studentId, status])
+  @@index([professorId, status])
+  @@map("book_waitlist_entries")
+}
+
+model BookWaitlistEvent {
+  id          String                @id @default(uuid())
+  bookId      String                @map("book_id")
+  entryId     String                @map("entry_id")
+  type        BookWaitlistEventType
+  librarianId String?               @map("librarian_id")
+  copyId      String?               @map("copy_id")
+  loanId      String?               @map("loan_id")
+  createdAt   DateTime              @default(now()) @map("created_at")
+  book        Book                  @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  entry       BookWaitlistEntry     @relation(fields: [entryId], references: [id], onDelete: Restrict)
+  librarian   Librarian?            @relation(fields: [librarianId], references: [id], onDelete: Restrict)
+  loan        Loan?                 @relation(fields: [loanId], references: [id], onDelete: Restrict)
+
+  @@index([bookId, createdAt])
+  @@index([entryId, createdAt])
+  @@map("book_waitlist_events")
 }
 
 enum LoanNotificationType {
@@ -387,20 +479,20 @@ enum ReaderBlockSource {
 }
 
 model ReaderBlock {
-  id                   String   @id @default(uuid())
-  studentId            String?  @map("student_id")
-  professorId          String?  @map("professor_id")
+  id                   String            @id @default(uuid())
+  studentId            String?           @map("student_id")
+  professorId          String?           @map("professor_id")
   source               ReaderBlockSource
-  createdByLibrarianId String?  @map("created_by_librarian_id")
-  endedByLibrarianId   String?  @map("ended_by_librarian_id")
-  blockedAt            DateTime @map("blocked_at")
-  unblockedAt          DateTime? @map("unblocked_at")
+  createdByLibrarianId String?           @map("created_by_librarian_id")
+  endedByLibrarianId   String?           @map("ended_by_librarian_id")
+  blockedAt            DateTime          @map("blocked_at")
+  unblockedAt          DateTime?         @map("unblocked_at")
   reason               String
 
-  student            Student?   @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  professor          Professor? @relation(fields: [professorId], references: [id], onDelete: Restrict)
-  createdBy          Librarian? @relation("ReaderBlockCreatedBy", fields: [createdByLibrarianId], references: [id], onDelete: Restrict)
-  endedBy            Librarian? @relation("ReaderBlockEndedBy", fields: [endedByLibrarianId], references: [id], onDelete: Restrict)
+  student   Student?   @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  professor Professor? @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  createdBy Librarian? @relation("ReaderBlockCreatedBy", fields: [createdByLibrarianId], references: [id], onDelete: Restrict)
+  endedBy   Librarian? @relation("ReaderBlockEndedBy", fields: [endedByLibrarianId], references: [id], onDelete: Restrict)
 
   @@index([studentId, blockedAt])
   @@index([professorId, blockedAt])

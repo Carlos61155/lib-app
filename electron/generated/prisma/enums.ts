@@ -26,6 +26,30 @@ export const LoanStatus = {
 export type LoanStatus = (typeof LoanStatus)[keyof typeof LoanStatus]
 
 
+export const BookWaitlistStatus = {
+  WAITING: 'WAITING',
+  RESERVED: 'RESERVED',
+  ATTENDED: 'ATTENDED',
+  EXPIRED: 'EXPIRED',
+  BLOCKED: 'BLOCKED',
+  REMOVED: 'REMOVED'
+} as const
+
+export type BookWaitlistStatus = (typeof BookWaitlistStatus)[keyof typeof BookWaitlistStatus]
+
+
+export const BookWaitlistEventType = {
+  INCLUSION: 'INCLUSION',
+  NOTIFICATION: 'NOTIFICATION',
+  ATTENDANCE: 'ATTENDANCE',
+  EXPIRATION: 'EXPIRATION',
+  BLOCKING: 'BLOCKING',
+  REMOVAL: 'REMOVAL'
+} as const
+
+export type BookWaitlistEventType = (typeof BookWaitlistEventType)[keyof typeof BookWaitlistEventType]
+
+
 export const LoanNotificationType = {
   DUE_SOON: 'DUE_SOON',
   OVERDUE: 'OVERDUE'

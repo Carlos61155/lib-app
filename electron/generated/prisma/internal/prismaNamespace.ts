@@ -415,6 +415,9 @@ export const ModelName = {
   BookAuthor: 'BookAuthor',
   BookGenre: 'BookGenre',
   Loan: 'Loan',
+  BookWaitlistNotificationAttempt: 'BookWaitlistNotificationAttempt',
+  BookWaitlistEntry: 'BookWaitlistEntry',
+  BookWaitlistEvent: 'BookWaitlistEvent',
   LoanNotification: 'LoanNotification',
   LoanDueDateChange: 'LoanDueDateChange',
   ReaderBlock: 'ReaderBlock',
@@ -435,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "loanNotification" | "loanDueDateChange" | "readerBlock" | "loanRule" | "loanRuleChangeLog"
+    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "bookWaitlistNotificationAttempt" | "bookWaitlistEntry" | "bookWaitlistEvent" | "loanNotification" | "loanDueDateChange" | "readerBlock" | "loanRule" | "loanRuleChangeLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1771,6 +1774,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BookWaitlistNotificationAttempt: {
+      payload: Prisma.$BookWaitlistNotificationAttemptPayload<ExtArgs>
+      fields: Prisma.BookWaitlistNotificationAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BookWaitlistNotificationAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BookWaitlistNotificationAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.BookWaitlistNotificationAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BookWaitlistNotificationAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.BookWaitlistNotificationAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.BookWaitlistNotificationAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.BookWaitlistNotificationAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BookWaitlistNotificationAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.BookWaitlistNotificationAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>
+        }
+        update: {
+          args: Prisma.BookWaitlistNotificationAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.BookWaitlistNotificationAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BookWaitlistNotificationAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BookWaitlistNotificationAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.BookWaitlistNotificationAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistNotificationAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.BookWaitlistNotificationAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookWaitlistNotificationAttempt>
+        }
+        groupBy: {
+          args: Prisma.BookWaitlistNotificationAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookWaitlistNotificationAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BookWaitlistNotificationAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookWaitlistNotificationAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
+    BookWaitlistEntry: {
+      payload: Prisma.$BookWaitlistEntryPayload<ExtArgs>
+      fields: Prisma.BookWaitlistEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BookWaitlistEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BookWaitlistEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.BookWaitlistEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BookWaitlistEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>
+        }
+        findMany: {
+          args: Prisma.BookWaitlistEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>[]
+        }
+        create: {
+          args: Prisma.BookWaitlistEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>
+        }
+        createMany: {
+          args: Prisma.BookWaitlistEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BookWaitlistEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.BookWaitlistEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>
+        }
+        update: {
+          args: Prisma.BookWaitlistEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.BookWaitlistEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BookWaitlistEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BookWaitlistEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.BookWaitlistEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.BookWaitlistEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookWaitlistEntry>
+        }
+        groupBy: {
+          args: Prisma.BookWaitlistEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookWaitlistEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BookWaitlistEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookWaitlistEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    BookWaitlistEvent: {
+      payload: Prisma.$BookWaitlistEventPayload<ExtArgs>
+      fields: Prisma.BookWaitlistEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BookWaitlistEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BookWaitlistEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>
+        }
+        findFirst: {
+          args: Prisma.BookWaitlistEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BookWaitlistEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>
+        }
+        findMany: {
+          args: Prisma.BookWaitlistEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>[]
+        }
+        create: {
+          args: Prisma.BookWaitlistEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>
+        }
+        createMany: {
+          args: Prisma.BookWaitlistEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BookWaitlistEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>[]
+        }
+        delete: {
+          args: Prisma.BookWaitlistEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>
+        }
+        update: {
+          args: Prisma.BookWaitlistEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.BookWaitlistEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BookWaitlistEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BookWaitlistEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.BookWaitlistEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookWaitlistEventPayload>
+        }
+        aggregate: {
+          args: Prisma.BookWaitlistEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookWaitlistEvent>
+        }
+        groupBy: {
+          args: Prisma.BookWaitlistEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookWaitlistEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BookWaitlistEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookWaitlistEventCountAggregateOutputType> | number
+        }
+      }
+    }
     LoanNotification: {
       payload: Prisma.$LoanNotificationPayload<ExtArgs>
       fields: Prisma.LoanNotificationFieldRefs
@@ -2402,6 +2627,54 @@ export const LoanScalarFieldEnum = {
 export type LoanScalarFieldEnum = (typeof LoanScalarFieldEnum)[keyof typeof LoanScalarFieldEnum]
 
 
+export const BookWaitlistNotificationAttemptScalarFieldEnum = {
+  id: 'id',
+  entryId: 'entryId',
+  attemptNumber: 'attemptNumber',
+  status: 'status',
+  recipient: 'recipient',
+  failureReason: 'failureReason',
+  attemptedAt: 'attemptedAt'
+} as const
+
+export type BookWaitlistNotificationAttemptScalarFieldEnum = (typeof BookWaitlistNotificationAttemptScalarFieldEnum)[keyof typeof BookWaitlistNotificationAttemptScalarFieldEnum]
+
+
+export const BookWaitlistEntryScalarFieldEnum = {
+  id: 'id',
+  bookId: 'bookId',
+  studentId: 'studentId',
+  professorId: 'professorId',
+  status: 'status',
+  position: 'position',
+  createdByLibrarianId: 'createdByLibrarianId',
+  reservedCopyId: 'reservedCopyId',
+  notifiedAt: 'notifiedAt',
+  pickupDeadline: 'pickupDeadline',
+  notificationStatus: 'notificationStatus',
+  notificationAttempts: 'notificationAttempts',
+  notificationFailureReason: 'notificationFailureReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookWaitlistEntryScalarFieldEnum = (typeof BookWaitlistEntryScalarFieldEnum)[keyof typeof BookWaitlistEntryScalarFieldEnum]
+
+
+export const BookWaitlistEventScalarFieldEnum = {
+  id: 'id',
+  bookId: 'bookId',
+  entryId: 'entryId',
+  type: 'type',
+  librarianId: 'librarianId',
+  copyId: 'copyId',
+  loanId: 'loanId',
+  createdAt: 'createdAt'
+} as const
+
+export type BookWaitlistEventScalarFieldEnum = (typeof BookWaitlistEventScalarFieldEnum)[keyof typeof BookWaitlistEventScalarFieldEnum]
+
+
 export const LoanNotificationScalarFieldEnum = {
   id: 'id',
   loanId: 'loanId',
@@ -2529,6 +2802,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'LoanStatus'
  */
 export type EnumLoanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BookWaitlistStatus'
+ */
+export type EnumBookWaitlistStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookWaitlistStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BookWaitlistEventType'
+ */
+export type EnumBookWaitlistEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookWaitlistEventType'>
     
 
 
@@ -2735,6 +3022,9 @@ export type GlobalOmitConfig = {
   bookAuthor?: Prisma.BookAuthorOmit
   bookGenre?: Prisma.BookGenreOmit
   loan?: Prisma.LoanOmit
+  bookWaitlistNotificationAttempt?: Prisma.BookWaitlistNotificationAttemptOmit
+  bookWaitlistEntry?: Prisma.BookWaitlistEntryOmit
+  bookWaitlistEvent?: Prisma.BookWaitlistEventOmit
   loanNotification?: Prisma.LoanNotificationOmit
   loanDueDateChange?: Prisma.LoanDueDateChangeOmit
   readerBlock?: Prisma.ReaderBlockOmit

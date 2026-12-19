@@ -297,6 +297,8 @@ export type BookWhereInput = {
   genres?: Prisma.BookGenreListRelationFilter
   copies?: Prisma.CopyListRelationFilter
   copyRegistrationLogs?: Prisma.CopyRegistrationLogListRelationFilter
+  waitlistEntries?: Prisma.BookWaitlistEntryListRelationFilter
+  waitlistEvents?: Prisma.BookWaitlistEventListRelationFilter
 }
 
 export type BookOrderByWithRelationInput = {
@@ -319,6 +321,8 @@ export type BookOrderByWithRelationInput = {
   genres?: Prisma.BookGenreOrderByRelationAggregateInput
   copies?: Prisma.CopyOrderByRelationAggregateInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogOrderByRelationAggregateInput
+  waitlistEntries?: Prisma.BookWaitlistEntryOrderByRelationAggregateInput
+  waitlistEvents?: Prisma.BookWaitlistEventOrderByRelationAggregateInput
 }
 
 export type BookWhereUniqueInput = Prisma.AtLeast<{
@@ -344,6 +348,8 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   genres?: Prisma.BookGenreListRelationFilter
   copies?: Prisma.CopyListRelationFilter
   copyRegistrationLogs?: Prisma.CopyRegistrationLogListRelationFilter
+  waitlistEntries?: Prisma.BookWaitlistEntryListRelationFilter
+  waitlistEvents?: Prisma.BookWaitlistEventListRelationFilter
 }, "id" | "isbn">
 
 export type BookOrderByWithAggregationInput = {
@@ -408,6 +414,8 @@ export type BookCreateInput = {
   genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateInput = {
@@ -430,6 +438,8 @@ export type BookUncheckedCreateInput = {
   genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookUpdateInput = {
@@ -452,6 +462,8 @@ export type BookUpdateInput = {
   genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateInput = {
@@ -474,6 +486,8 @@ export type BookUncheckedUpdateInput = {
   genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateManyInput = {
@@ -671,6 +685,34 @@ export type BookUpdateOneRequiredWithoutGenresNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutGenresInput, Prisma.BookUpdateWithoutGenresInput>, Prisma.BookUncheckedUpdateWithoutGenresInput>
 }
 
+export type BookCreateNestedOneWithoutWaitlistEntriesInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEntriesInput, Prisma.BookUncheckedCreateWithoutWaitlistEntriesInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutWaitlistEntriesInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneRequiredWithoutWaitlistEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEntriesInput, Prisma.BookUncheckedCreateWithoutWaitlistEntriesInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutWaitlistEntriesInput
+  upsert?: Prisma.BookUpsertWithoutWaitlistEntriesInput
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutWaitlistEntriesInput, Prisma.BookUpdateWithoutWaitlistEntriesInput>, Prisma.BookUncheckedUpdateWithoutWaitlistEntriesInput>
+}
+
+export type BookCreateNestedOneWithoutWaitlistEventsInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEventsInput, Prisma.BookUncheckedCreateWithoutWaitlistEventsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutWaitlistEventsInput
+  connect?: Prisma.BookWhereUniqueInput
+}
+
+export type BookUpdateOneRequiredWithoutWaitlistEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEventsInput, Prisma.BookUncheckedCreateWithoutWaitlistEventsInput>
+  connectOrCreate?: Prisma.BookCreateOrConnectWithoutWaitlistEventsInput
+  upsert?: Prisma.BookUpsertWithoutWaitlistEventsInput
+  connect?: Prisma.BookWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookUpdateToOneWithWhereWithoutWaitlistEventsInput, Prisma.BookUpdateWithoutWaitlistEventsInput>, Prisma.BookUncheckedUpdateWithoutWaitlistEventsInput>
+}
+
 export type BookCreateWithoutRegistrationLogsInput = {
   id?: string
   title: string
@@ -690,6 +732,8 @@ export type BookCreateWithoutRegistrationLogsInput = {
   genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutRegistrationLogsInput = {
@@ -711,6 +755,8 @@ export type BookUncheckedCreateWithoutRegistrationLogsInput = {
   genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutRegistrationLogsInput = {
@@ -748,6 +794,8 @@ export type BookUpdateWithoutRegistrationLogsInput = {
   genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutRegistrationLogsInput = {
@@ -769,6 +817,8 @@ export type BookUncheckedUpdateWithoutRegistrationLogsInput = {
   genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateWithoutCopiesInput = {
@@ -790,6 +840,8 @@ export type BookCreateWithoutCopiesInput = {
   authors?: Prisma.BookAuthorCreateNestedManyWithoutBookInput
   genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutCopiesInput = {
@@ -811,6 +863,8 @@ export type BookUncheckedCreateWithoutCopiesInput = {
   authors?: Prisma.BookAuthorUncheckedCreateNestedManyWithoutBookInput
   genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutCopiesInput = {
@@ -848,6 +902,8 @@ export type BookUpdateWithoutCopiesInput = {
   authors?: Prisma.BookAuthorUpdateManyWithoutBookNestedInput
   genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutCopiesInput = {
@@ -869,6 +925,8 @@ export type BookUncheckedUpdateWithoutCopiesInput = {
   authors?: Prisma.BookAuthorUncheckedUpdateManyWithoutBookNestedInput
   genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateWithoutCopyRegistrationLogsInput = {
@@ -890,6 +948,8 @@ export type BookCreateWithoutCopyRegistrationLogsInput = {
   authors?: Prisma.BookAuthorCreateNestedManyWithoutBookInput
   genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutCopyRegistrationLogsInput = {
@@ -911,6 +971,8 @@ export type BookUncheckedCreateWithoutCopyRegistrationLogsInput = {
   authors?: Prisma.BookAuthorUncheckedCreateNestedManyWithoutBookInput
   genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutCopyRegistrationLogsInput = {
@@ -948,6 +1010,8 @@ export type BookUpdateWithoutCopyRegistrationLogsInput = {
   authors?: Prisma.BookAuthorUpdateManyWithoutBookNestedInput
   genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutCopyRegistrationLogsInput = {
@@ -969,6 +1033,8 @@ export type BookUncheckedUpdateWithoutCopyRegistrationLogsInput = {
   authors?: Prisma.BookAuthorUncheckedUpdateManyWithoutBookNestedInput
   genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateWithoutAuthorsInput = {
@@ -990,6 +1056,8 @@ export type BookCreateWithoutAuthorsInput = {
   genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutAuthorsInput = {
@@ -1011,6 +1079,8 @@ export type BookUncheckedCreateWithoutAuthorsInput = {
   genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutAuthorsInput = {
@@ -1048,6 +1118,8 @@ export type BookUpdateWithoutAuthorsInput = {
   genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutAuthorsInput = {
@@ -1069,6 +1141,8 @@ export type BookUncheckedUpdateWithoutAuthorsInput = {
   genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
 }
 
 export type BookCreateWithoutGenresInput = {
@@ -1090,6 +1164,8 @@ export type BookCreateWithoutGenresInput = {
   authors?: Prisma.BookAuthorCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
 }
 
 export type BookUncheckedCreateWithoutGenresInput = {
@@ -1111,6 +1187,8 @@ export type BookUncheckedCreateWithoutGenresInput = {
   authors?: Prisma.BookAuthorUncheckedCreateNestedManyWithoutBookInput
   copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
 }
 
 export type BookCreateOrConnectWithoutGenresInput = {
@@ -1148,6 +1226,8 @@ export type BookUpdateWithoutGenresInput = {
   authors?: Prisma.BookAuthorUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
 }
 
 export type BookUncheckedUpdateWithoutGenresInput = {
@@ -1169,6 +1249,224 @@ export type BookUncheckedUpdateWithoutGenresInput = {
   authors?: Prisma.BookAuthorUncheckedUpdateManyWithoutBookNestedInput
   copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
   copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
+}
+
+export type BookCreateWithoutWaitlistEntriesInput = {
+  id?: string
+  title: string
+  isbn: string
+  publisher: string
+  yearOfPublication: number
+  subTitle?: string | null
+  edition?: string | null
+  numberOfPages?: number | null
+  language?: string | null
+  synopsis?: string | null
+  coverPath?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrationLogs?: Prisma.RegistrationBookLogCreateNestedManyWithoutBookInput
+  authors?: Prisma.BookAuthorCreateNestedManyWithoutBookInput
+  genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
+  copies?: Prisma.CopyCreateNestedManyWithoutBookInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutWaitlistEntriesInput = {
+  id?: string
+  title: string
+  isbn: string
+  publisher: string
+  yearOfPublication: number
+  subTitle?: string | null
+  edition?: string | null
+  numberOfPages?: number | null
+  language?: string | null
+  synopsis?: string | null
+  coverPath?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrationLogs?: Prisma.RegistrationBookLogUncheckedCreateNestedManyWithoutBookInput
+  authors?: Prisma.BookAuthorUncheckedCreateNestedManyWithoutBookInput
+  genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
+  copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutWaitlistEntriesInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEntriesInput, Prisma.BookUncheckedCreateWithoutWaitlistEntriesInput>
+}
+
+export type BookUpsertWithoutWaitlistEntriesInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutWaitlistEntriesInput, Prisma.BookUncheckedUpdateWithoutWaitlistEntriesInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEntriesInput, Prisma.BookUncheckedCreateWithoutWaitlistEntriesInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutWaitlistEntriesInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutWaitlistEntriesInput, Prisma.BookUncheckedUpdateWithoutWaitlistEntriesInput>
+}
+
+export type BookUpdateWithoutWaitlistEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  yearOfPublication?: Prisma.IntFieldUpdateOperationsInput | number
+  subTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numberOfPages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationLogs?: Prisma.RegistrationBookLogUpdateManyWithoutBookNestedInput
+  authors?: Prisma.BookAuthorUpdateManyWithoutBookNestedInput
+  genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
+  copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutWaitlistEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  yearOfPublication?: Prisma.IntFieldUpdateOperationsInput | number
+  subTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numberOfPages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationLogs?: Prisma.RegistrationBookLogUncheckedUpdateManyWithoutBookNestedInput
+  authors?: Prisma.BookAuthorUncheckedUpdateManyWithoutBookNestedInput
+  genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
+  copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutBookNestedInput
+}
+
+export type BookCreateWithoutWaitlistEventsInput = {
+  id?: string
+  title: string
+  isbn: string
+  publisher: string
+  yearOfPublication: number
+  subTitle?: string | null
+  edition?: string | null
+  numberOfPages?: number | null
+  language?: string | null
+  synopsis?: string | null
+  coverPath?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrationLogs?: Prisma.RegistrationBookLogCreateNestedManyWithoutBookInput
+  authors?: Prisma.BookAuthorCreateNestedManyWithoutBookInput
+  genres?: Prisma.BookGenreCreateNestedManyWithoutBookInput
+  copies?: Prisma.CopyCreateNestedManyWithoutBookInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryCreateNestedManyWithoutBookInput
+}
+
+export type BookUncheckedCreateWithoutWaitlistEventsInput = {
+  id?: string
+  title: string
+  isbn: string
+  publisher: string
+  yearOfPublication: number
+  subTitle?: string | null
+  edition?: string | null
+  numberOfPages?: number | null
+  language?: string | null
+  synopsis?: string | null
+  coverPath?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  registrationLogs?: Prisma.RegistrationBookLogUncheckedCreateNestedManyWithoutBookInput
+  authors?: Prisma.BookAuthorUncheckedCreateNestedManyWithoutBookInput
+  genres?: Prisma.BookGenreUncheckedCreateNestedManyWithoutBookInput
+  copies?: Prisma.CopyUncheckedCreateNestedManyWithoutBookInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedCreateNestedManyWithoutBookInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedCreateNestedManyWithoutBookInput
+}
+
+export type BookCreateOrConnectWithoutWaitlistEventsInput = {
+  where: Prisma.BookWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEventsInput, Prisma.BookUncheckedCreateWithoutWaitlistEventsInput>
+}
+
+export type BookUpsertWithoutWaitlistEventsInput = {
+  update: Prisma.XOR<Prisma.BookUpdateWithoutWaitlistEventsInput, Prisma.BookUncheckedUpdateWithoutWaitlistEventsInput>
+  create: Prisma.XOR<Prisma.BookCreateWithoutWaitlistEventsInput, Prisma.BookUncheckedCreateWithoutWaitlistEventsInput>
+  where?: Prisma.BookWhereInput
+}
+
+export type BookUpdateToOneWithWhereWithoutWaitlistEventsInput = {
+  where?: Prisma.BookWhereInput
+  data: Prisma.XOR<Prisma.BookUpdateWithoutWaitlistEventsInput, Prisma.BookUncheckedUpdateWithoutWaitlistEventsInput>
+}
+
+export type BookUpdateWithoutWaitlistEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  yearOfPublication?: Prisma.IntFieldUpdateOperationsInput | number
+  subTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numberOfPages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationLogs?: Prisma.RegistrationBookLogUpdateManyWithoutBookNestedInput
+  authors?: Prisma.BookAuthorUpdateManyWithoutBookNestedInput
+  genres?: Prisma.BookGenreUpdateManyWithoutBookNestedInput
+  copies?: Prisma.CopyUpdateManyWithoutBookNestedInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUpdateManyWithoutBookNestedInput
+}
+
+export type BookUncheckedUpdateWithoutWaitlistEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  isbn?: Prisma.StringFieldUpdateOperationsInput | string
+  publisher?: Prisma.StringFieldUpdateOperationsInput | string
+  yearOfPublication?: Prisma.IntFieldUpdateOperationsInput | number
+  subTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  edition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numberOfPages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  language?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationLogs?: Prisma.RegistrationBookLogUncheckedUpdateManyWithoutBookNestedInput
+  authors?: Prisma.BookAuthorUncheckedUpdateManyWithoutBookNestedInput
+  genres?: Prisma.BookGenreUncheckedUpdateManyWithoutBookNestedInput
+  copies?: Prisma.CopyUncheckedUpdateManyWithoutBookNestedInput
+  copyRegistrationLogs?: Prisma.CopyRegistrationLogUncheckedUpdateManyWithoutBookNestedInput
+  waitlistEntries?: Prisma.BookWaitlistEntryUncheckedUpdateManyWithoutBookNestedInput
 }
 
 
@@ -1182,6 +1480,8 @@ export type BookCountOutputType = {
   genres: number
   copies: number
   copyRegistrationLogs: number
+  waitlistEntries: number
+  waitlistEvents: number
 }
 
 export type BookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1190,6 +1490,8 @@ export type BookCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   genres?: boolean | BookCountOutputTypeCountGenresArgs
   copies?: boolean | BookCountOutputTypeCountCopiesArgs
   copyRegistrationLogs?: boolean | BookCountOutputTypeCountCopyRegistrationLogsArgs
+  waitlistEntries?: boolean | BookCountOutputTypeCountWaitlistEntriesArgs
+  waitlistEvents?: boolean | BookCountOutputTypeCountWaitlistEventsArgs
 }
 
 /**
@@ -1237,6 +1539,20 @@ export type BookCountOutputTypeCountCopyRegistrationLogsArgs<ExtArgs extends run
   where?: Prisma.CopyRegistrationLogWhereInput
 }
 
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountWaitlistEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookWaitlistEntryWhereInput
+}
+
+/**
+ * BookCountOutputType without action
+ */
+export type BookCountOutputTypeCountWaitlistEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookWaitlistEventWhereInput
+}
+
 
 export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1258,6 +1574,8 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   genres?: boolean | Prisma.Book$genresArgs<ExtArgs>
   copies?: boolean | Prisma.Book$copiesArgs<ExtArgs>
   copyRegistrationLogs?: boolean | Prisma.Book$copyRegistrationLogsArgs<ExtArgs>
+  waitlistEntries?: boolean | Prisma.Book$waitlistEntriesArgs<ExtArgs>
+  waitlistEvents?: boolean | Prisma.Book$waitlistEventsArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["book"]>
 
@@ -1319,6 +1637,8 @@ export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   genres?: boolean | Prisma.Book$genresArgs<ExtArgs>
   copies?: boolean | Prisma.Book$copiesArgs<ExtArgs>
   copyRegistrationLogs?: boolean | Prisma.Book$copyRegistrationLogsArgs<ExtArgs>
+  waitlistEntries?: boolean | Prisma.Book$waitlistEntriesArgs<ExtArgs>
+  waitlistEvents?: boolean | Prisma.Book$waitlistEventsArgs<ExtArgs>
   _count?: boolean | Prisma.BookCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1332,6 +1652,8 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     genres: Prisma.$BookGenrePayload<ExtArgs>[]
     copies: Prisma.$CopyPayload<ExtArgs>[]
     copyRegistrationLogs: Prisma.$CopyRegistrationLogPayload<ExtArgs>[]
+    waitlistEntries: Prisma.$BookWaitlistEntryPayload<ExtArgs>[]
+    waitlistEvents: Prisma.$BookWaitlistEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1747,6 +2069,8 @@ export interface Prisma__BookClient<T, Null = never, ExtArgs extends runtime.Typ
   genres<T extends Prisma.Book$genresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$genresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookGenrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   copies<T extends Prisma.Book$copiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$copiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CopyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   copyRegistrationLogs<T extends Prisma.Book$copyRegistrationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$copyRegistrationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CopyRegistrationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  waitlistEntries<T extends Prisma.Book$waitlistEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$waitlistEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookWaitlistEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  waitlistEvents<T extends Prisma.Book$waitlistEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Book$waitlistEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookWaitlistEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2298,6 +2622,54 @@ export type Book$copyRegistrationLogsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.CopyRegistrationLogScalarFieldEnum | Prisma.CopyRegistrationLogScalarFieldEnum[]
+}
+
+/**
+ * Book.waitlistEntries
+ */
+export type Book$waitlistEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookWaitlistEntry
+   */
+  select?: Prisma.BookWaitlistEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookWaitlistEntry
+   */
+  omit?: Prisma.BookWaitlistEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookWaitlistEntryInclude<ExtArgs> | null
+  where?: Prisma.BookWaitlistEntryWhereInput
+  orderBy?: Prisma.BookWaitlistEntryOrderByWithRelationInput | Prisma.BookWaitlistEntryOrderByWithRelationInput[]
+  cursor?: Prisma.BookWaitlistEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookWaitlistEntryScalarFieldEnum | Prisma.BookWaitlistEntryScalarFieldEnum[]
+}
+
+/**
+ * Book.waitlistEvents
+ */
+export type Book$waitlistEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BookWaitlistEvent
+   */
+  select?: Prisma.BookWaitlistEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BookWaitlistEvent
+   */
+  omit?: Prisma.BookWaitlistEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookWaitlistEventInclude<ExtArgs> | null
+  where?: Prisma.BookWaitlistEventWhereInput
+  orderBy?: Prisma.BookWaitlistEventOrderByWithRelationInput | Prisma.BookWaitlistEventOrderByWithRelationInput[]
+  cursor?: Prisma.BookWaitlistEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookWaitlistEventScalarFieldEnum | Prisma.BookWaitlistEventScalarFieldEnum[]
 }
 
 /**

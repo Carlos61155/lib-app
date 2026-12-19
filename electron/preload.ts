@@ -178,6 +178,20 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   createLoan: (input: CreateLoanInput) =>
     ipcRenderer.invoke("loan:create", input),
+  searchWaitlistBooks: (query: string) =>
+    ipcRenderer.invoke("waitlist:search-books", { query }),
+  listBookWaitlist: (bookId: string) =>
+    ipcRenderer.invoke("waitlist:list", bookId),
+  previewWaitlistEntry: (input: {
+    bookId: string;
+    registrationNumber: string;
+  }) => ipcRenderer.invoke("waitlist:preview", input),
+  addWaitlistEntry: (input: { bookId: string; registrationNumber: string }) =>
+    ipcRenderer.invoke("waitlist:add", input),
+  removeWaitlistEntry: (input: { entryId: string; confirmed: true }) =>
+    ipcRenderer.invoke("waitlist:remove", input),
+  listUndeliveredWaitlistNotifications: () =>
+    ipcRenderer.invoke("waitlist:list-undelivered"),
 
   searchCopies: (filters: {
     inventoryCode?: string;

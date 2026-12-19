@@ -278,6 +278,53 @@ interface Window {
         ReturnType<import("./loan/loan.service").LoanService["createLoan"]>
       >
     >;
+    searchWaitlistBooks: (
+      query: string,
+    ) => Promise<
+      Awaited<
+        ReturnType<
+          import("./waitlist/waitlist.service").WaitlistService["searchBooks"]
+        >
+      >
+    >;
+    listBookWaitlist: (
+      bookId: string,
+    ) => Promise<
+      Awaited<
+        ReturnType<
+          import("./waitlist/waitlist.service").WaitlistService["list"]
+        >
+      >
+    >;
+    previewWaitlistEntry: (input: {
+      bookId: string;
+      registrationNumber: string;
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./waitlist/waitlist.service").WaitlistService["preview"]
+        >
+      >
+    >;
+    addWaitlistEntry: (input: {
+      bookId: string;
+      registrationNumber: string;
+    }) => Promise<
+      Awaited<
+        ReturnType<import("./waitlist/waitlist.service").WaitlistService["add"]>
+      >
+    >;
+    removeWaitlistEntry: (input: {
+      entryId: string;
+      confirmed: true;
+    }) => Promise<{ success: true }>;
+    listUndeliveredWaitlistNotifications: () => Promise<
+      Awaited<
+        ReturnType<
+          import("./waitlist/waitlist.service").WaitlistService["listUndelivered"]
+        >
+      >
+    >;
 
     searchCopies: (filters: {
       inventoryCode?: string;
@@ -381,25 +428,49 @@ interface Window {
       cpf?: string;
       type?: "STUDENT" | "PROFESSOR";
       status?: "ACTIVE" | "BLOCKED";
-    }) => Promise<Awaited<ReturnType<import("./user/reader-block.service").ReaderBlockService["searchReaders"]>>>;
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./user/reader-block.service").ReaderBlockService["searchReaders"]
+        >
+      >
+    >;
 
     blockReader: (input: {
       readerId: string;
       readerType: "STUDENT" | "PROFESSOR";
       reason: string;
-    }) => Promise<Awaited<ReturnType<import("./user/reader-block.service").ReaderBlockService["blockReader"]>>>;
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./user/reader-block.service").ReaderBlockService["blockReader"]
+        >
+      >
+    >;
 
     searchBlockedReaders: (filters: {
       name?: string;
       registrationNumber?: string;
       cpf?: string;
       type?: "STUDENT" | "PROFESSOR";
-    }) => Promise<Awaited<ReturnType<import("./user/unlock.service").ReaderUnlockService["searchBlockedReaders"]>>>;
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./user/unlock.service").ReaderUnlockService["searchBlockedReaders"]
+        >
+      >
+    >;
 
     unlockReader: (input: {
       readerId: string;
       readerType: "STUDENT" | "PROFESSOR";
-    }) => Promise<Awaited<ReturnType<import("./user/unlock.service").ReaderUnlockService["unlockReader"]>>>;
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./user/unlock.service").ReaderUnlockService["unlockReader"]
+        >
+      >
+    >;
 
     getUserDetails: (input: {
       readerId: string;

@@ -172,6 +172,7 @@ export class LoanService {
               id: true,
               inventoryCode: true,
               status: true,
+              bookId: true,
               book: {
                 select: {
                   title: true,
@@ -185,7 +186,21 @@ export class LoanService {
             throw new Error("LOAN_COPY_NOT_FOUND");
           }
 
-          if (copy.status !== "AVAILABLE") {
+          const reservation =
+            copy.status === "RESERVED"
+              ? await tx.bookWaitlistEntry.findFirst({
+                  where: {
+                    bookId: copy.bookId,
+                    reservedCopyId: copy.id,
+                    status: "RESERVED",
+                    ...(readerType === "STUDENT"
+                      ? { studentId: readerId }
+                      : { professorId: readerId }),
+                  },
+                  select: { id: true },
+                })
+              : null;
+          if (copy.status !== "AVAILABLE" && !reservation) {
             throw new Error("LOAN_COPY_UNAVAILABLE");
           }
 
@@ -230,7 +245,7 @@ export class LoanService {
           const updatedCopy = await tx.copy.updateMany({
             where: {
               id: copy.id,
-              status: "AVAILABLE",
+              status: copy.status,
             },
             data: {
               status: "LOANED",
@@ -239,6 +254,31 @@ export class LoanService {
 
           if (updatedCopy.count !== 1) {
             throw new Error("LOAN_COPY_UNAVAILABLE");
+          }
+
+          if (reservation) {
+            await tx.bookWaitlistEntry.update({
+              where: { id: reservation.id },
+              data: { status: "ATTENDED" },
+            });
+            await tx.bookWaitlistEvent.create({
+              data: {
+                bookId: copy.bookId,
+                entryId: reservation.id,
+                librarianId,
+                copyId: copy.id,
+                loanId: loan.id,
+                type: "ATTENDANCE",
+              },
+            });
+            const activeQueue = await tx.bookWaitlistEntry.findMany({
+              where: { bookId: copy.bookId, status: { in: ["WAITING", "RESERVED"] } },
+              orderBy: [{ position: "asc" }, { createdAt: "asc" }],
+              select: { id: true },
+            });
+            for (const [index, item] of activeQueue.entries()) {
+              await tx.bookWaitlistEntry.update({ where: { id: item.id }, data: { position: index + 1 } });
+            }
           }
 
           return {
@@ -255,10 +295,14 @@ export class LoanService {
         },
       );
     } catch (error) {
-      if (error instanceof Error && error.message === "LOAN_READER_HAS_OVERDUE") {
-        const readerFilter = readerType === "STUDENT"
-          ? { studentId: readerId }
-          : { professorId: readerId };
+      if (
+        error instanceof Error &&
+        error.message === "LOAN_READER_HAS_OVERDUE"
+      ) {
+        const readerFilter =
+          readerType === "STUDENT"
+            ? { studentId: readerId }
+            : { professorId: readerId };
         const current = await prisma.readerBlock.findFirst({
           where: { ...readerFilter, unblockedAt: null },
           select: { id: true },

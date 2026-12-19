@@ -108,6 +108,21 @@ export type BookGenre = Prisma.BookGenreModel
  */
 export type Loan = Prisma.LoanModel
 /**
+ * Model BookWaitlistNotificationAttempt
+ * 
+ */
+export type BookWaitlistNotificationAttempt = Prisma.BookWaitlistNotificationAttemptModel
+/**
+ * Model BookWaitlistEntry
+ * 
+ */
+export type BookWaitlistEntry = Prisma.BookWaitlistEntryModel
+/**
+ * Model BookWaitlistEvent
+ * 
+ */
+export type BookWaitlistEvent = Prisma.BookWaitlistEventModel
+/**
  * Model LoanNotification
  * 
  */
