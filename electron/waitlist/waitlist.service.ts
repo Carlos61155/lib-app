@@ -184,6 +184,34 @@ export class WaitlistService {
         data: { position: index + 1 },
       });
   }
+
+  async promoteReturnedCopy(
+    tx: Prisma.TransactionClient,
+    bookId: string,
+    copyId: string,
+    loanId: string,
+    librarianId: string,
+  ) {
+    await this.compactPositions(tx, bookId);
+    const book = await tx.book.findUnique({
+      where: { id: bookId },
+      select: { isActive: true },
+    });
+    const next = book?.isActive
+      ? await this.promoteNext(tx, bookId, copyId, loanId, librarianId)
+      : null;
+    if (!book?.isActive)
+      await tx.copy.update({
+        where: { id: copyId },
+        data: { status: "AVAILABLE" },
+      });
+    await this.compactPositions(tx, bookId);
+    return next;
+  }
+
+  async notifyReservedEntry(entryId: string) {
+    await this.sendNotification(entryId);
+  }
   private async validate(
     bookId: string,
     registrationNumber: string,

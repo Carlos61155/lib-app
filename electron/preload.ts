@@ -124,6 +124,11 @@ type UpdateLoanDueDateInput = {
   reason: string;
 };
 
+type ReturnLoanInput = {
+  inventoryCode: string;
+  conservationCondition?: "NEW" | "GOOD" | "FAIR" | "POOR";
+};
+
 contextBridge.exposeInMainWorld("authAPI", {
   login: (accessCode: string, password: string) =>
     ipcRenderer.invoke("auth:login", { accessCode, password }),
@@ -178,6 +183,8 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   createLoan: (input: CreateLoanInput) =>
     ipcRenderer.invoke("loan:create", input),
+  returnLoan: (input: ReturnLoanInput) =>
+    ipcRenderer.invoke("loan:return-copy", input),
   searchWaitlistBooks: (query: string) =>
     ipcRenderer.invoke("waitlist:search-books", { query }),
   listBookWaitlist: (bookId: string) =>

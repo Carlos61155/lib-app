@@ -2618,9 +2618,13 @@ export const LoanScalarFieldEnum = {
   loanDate: 'loanDate',
   dueDate: 'dueDate',
   returnedAt: 'returnedAt',
+  overdueDays: 'overdueDays',
+  penaltyDays: 'penaltyDays',
+  returnedByLibrarianId: 'returnedByLibrarianId',
   status: 'status',
   renewalCount: 'renewalCount',
   loanPeriodDaysAtLoan: 'loanPeriodDaysAtLoan',
+  blockingDaysPerOverdueDayAtLoan: 'blockingDaysPerOverdueDayAtLoan',
   createdAt: 'createdAt'
 } as const
 
