@@ -1,6 +1,7 @@
 import { Prisma } from "../generated/prisma/client";
 import { prisma } from "../database";
-import { CreateLoanSchema } from "./loan.schemas";
+import { CreateLoanSchema, ReturnLoanSchema } from "./loan.schemas";
+import { WaitlistService } from "../waitlist/waitlist.service";
 import {
   SearchOngoingLoansSchema,
   UpdateLoanDueDateSchema,
@@ -54,6 +55,127 @@ function localDay(date: Date): Date {
 }
 
 export class LoanService {
+  private readonly waitlistService = new WaitlistService();
+
+  async returnCopy(input: unknown, librarianId: string) {
+    const parsed = ReturnLoanSchema.safeParse(input);
+    if (!parsed.success)
+      throw new Error(
+        parsed.error.issues[0]?.message ?? "LOAN_RETURN_INPUT_INVALID",
+      );
+    const inventoryCode = parsed.data.inventoryCode;
+    let notificationEntryId: string | null = null;
+    const result = await prisma.$transaction(
+      async (tx) => {
+        const loan = await tx.loan.findFirst({
+          where: { status: "IN_PROGRESS", copy: { inventoryCode } },
+          select: {
+            id: true,
+            dueDate: true,
+            copyId: true,
+            studentId: true,
+            professorId: true,
+            blockingDaysPerOverdueDayAtLoan: true,
+            copy: {
+              select: {
+                bookId: true,
+                status: true,
+                conservationCondition: true,
+              },
+            },
+          },
+        });
+        if (!loan) {
+          const copy = await tx.copy.findUnique({
+            where: { inventoryCode },
+            select: { id: true },
+          });
+          if (!copy) throw new Error("LOAN_COPY_NOT_FOUND");
+          throw new Error("LOAN_NOT_IN_PROGRESS");
+        }
+        if (loan.copy.status !== "LOANED")
+          throw new Error("LOAN_COPY_STATUS_INVALID");
+        const returnedAt = new Date();
+        const today = localDay(returnedAt);
+        const due = localDay(loan.dueDate);
+        const overdueDays = Math.max(
+          0,
+          Math.floor((today.getTime() - due.getTime()) / 86400000),
+        );
+        const penaltyDays = overdueDays * loan.blockingDaysPerOverdueDayAtLoan;
+        const readerFilter = loan.studentId
+          ? { studentId: loan.studentId }
+          : loan.professorId
+            ? { professorId: loan.professorId }
+            : null;
+        if (!readerFilter) throw new Error("LOAN_READER_NOT_FOUND");
+        const updated = await tx.loan.updateMany({
+          where: { id: loan.id, status: "IN_PROGRESS" },
+          data: {
+            status: "RETURNED",
+            returnedAt,
+            returnedByLibrarianId: librarianId,
+            overdueDays,
+            penaltyDays,
+          },
+        });
+        if (updated.count !== 1) throw new Error("LOAN_NOT_IN_PROGRESS");
+        if (overdueDays > 0) {
+          const activeBlock = await tx.readerBlock.findFirst({
+            where: { ...readerFilter, unblockedAt: null },
+            select: { id: true },
+          });
+          if (!activeBlock) {
+            await tx.readerBlock.create({
+              data: {
+                ...readerFilter,
+                source: "OVERDUE",
+                blockedAt: returnedAt,
+                reason: `Atraso de ${overdueDays} dia(s); penalidade de ${penaltyDays} dia(s) de bloqueio.`,
+              },
+            });
+          }
+        }
+        const copyUpdate = await tx.copy.updateMany({
+          where: { id: loan.copyId, status: "LOANED" },
+          data: {
+            status: "AVAILABLE",
+            ...(parsed.data.conservationCondition
+              ? { conservationCondition: parsed.data.conservationCondition }
+              : {}),
+          },
+        });
+        if (copyUpdate.count !== 1) throw new Error("LOAN_COPY_STATUS_INVALID");
+        await tx.loanNotification.updateMany({
+          where: { loanId: loan.id, status: "PENDING" },
+          data: {
+            status: "UNDELIVERED",
+            failureReason: "Empréstimo devolvido; aviso cancelado.",
+          },
+        });
+        notificationEntryId = await this.waitlistService.promoteReturnedCopy(
+          tx,
+          loan.copy.bookId,
+          loan.copyId,
+          loan.id,
+          librarianId,
+        );
+        return {
+          loanId: loan.id,
+          status: "RETURNED",
+          returnedAt,
+          overdueDays,
+          penaltyDays,
+          copyStatus: notificationEntryId ? "RESERVED" : "AVAILABLE",
+        };
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+    );
+    if (notificationEntryId)
+      await this.waitlistService.notifyReservedEntry(notificationEntryId);
+    return result;
+  }
+
   async createLoan(input: unknown, librarianId: string) {
     const parsed = CreateLoanSchema.safeParse(input);
 
@@ -132,6 +254,7 @@ export class LoanService {
             select: {
               loanPeriodDays: true,
               maxSimultaneousLoans: true,
+              blockingDaysPerOverdueDay: true,
             },
           });
 
@@ -222,6 +345,7 @@ export class LoanService {
               status: "IN_PROGRESS",
               renewalCount: 0,
               loanPeriodDaysAtLoan: rule.loanPeriodDays,
+              blockingDaysPerOverdueDayAtLoan: rule.blockingDaysPerOverdueDay,
             },
             select: {
               id: true,
@@ -272,12 +396,18 @@ export class LoanService {
               },
             });
             const activeQueue = await tx.bookWaitlistEntry.findMany({
-              where: { bookId: copy.bookId, status: { in: ["WAITING", "RESERVED"] } },
+              where: {
+                bookId: copy.bookId,
+                status: { in: ["WAITING", "RESERVED"] },
+              },
               orderBy: [{ position: "asc" }, { createdAt: "asc" }],
               select: { id: true },
             });
             for (const [index, item] of activeQueue.entries()) {
-              await tx.bookWaitlistEntry.update({ where: { id: item.id }, data: { position: index + 1 } });
+              await tx.bookWaitlistEntry.update({
+                where: { id: item.id },
+                data: { position: index + 1 },
+              });
             }
           }
 

@@ -22,6 +22,11 @@ export function registerLoanHandlers(
     return loanService.createLoan(input, librarianId);
   });
 
+  ipcMain.handle("loan:return-copy", async (event, input: unknown) => {
+    const librarianId = await requireActiveLibrarian(event);
+    return loanService.returnCopy(input, librarianId);
+  });
+
   ipcMain.handle("loan:search-ongoing", async (event, filters: unknown) => {
     await requireActiveLibrarian(event);
     return loanService.searchOngoingLoans(filters);

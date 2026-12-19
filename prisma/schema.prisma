@@ -46,6 +46,7 @@ model Librarian {
   copyRegistrationsMade   CopyRegistrationLog[]   @relation("CopyRegistrationCreatedBy")
   loanRuleChangeLogs      LoanRuleChangeLog[]
   loansMade               Loan[]                  @relation("LoanCreatedBy")
+  loansReturned           Loan[]                  @relation("LoanReturnedBy")
   loanDueDateChanges      LoanDueDateChange[]
   readerBlocksCreated     ReaderBlock[]           @relation("ReaderBlockCreatedBy")
   readerBlocksEnded       ReaderBlock[]           @relation("ReaderBlockEndedBy")
@@ -306,26 +307,31 @@ enum LoanStatus {
 }
 
 model Loan {
-  id                   String     @id @default(uuid())
-  studentId            String?    @map("student_id")
-  professorId          String?    @map("professor_id")
-  copyId               String     @map("copy_id")
-  librarianId          String     @map("librarian_id")
-  loanDate             DateTime   @map("loan_date")
-  dueDate              DateTime   @map("due_date")
-  returnedAt           DateTime?  @map("returned_at")
-  status               LoanStatus @default(IN_PROGRESS)
-  renewalCount         Int        @default(0) @map("renewal_count")
-  loanPeriodDaysAtLoan Int        @map("loan_period_days_at_loan")
-  createdAt            DateTime   @default(now()) @map("created_at")
+  id                              String     @id @default(uuid())
+  studentId                       String?    @map("student_id")
+  professorId                     String?    @map("professor_id")
+  copyId                          String     @map("copy_id")
+  librarianId                     String     @map("librarian_id")
+  loanDate                        DateTime   @map("loan_date")
+  dueDate                         DateTime   @map("due_date")
+  returnedAt                      DateTime?  @map("returned_at")
+  overdueDays                     Int?       @map("overdue_days")
+  penaltyDays                     Int?       @map("penalty_days")
+  returnedByLibrarianId           String?    @map("returned_by_librarian_id")
+  status                          LoanStatus @default(IN_PROGRESS)
+  renewalCount                    Int        @default(0) @map("renewal_count")
+  loanPeriodDaysAtLoan            Int        @map("loan_period_days_at_loan")
+  blockingDaysPerOverdueDayAtLoan Int        @map("blocking_days_per_overdue_day_at_loan")
+  createdAt                       DateTime   @default(now()) @map("created_at")
 
-  student        Student?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  professor      Professor?          @relation(fields: [professorId], references: [id], onDelete: Restrict)
-  copy           Copy                @relation(fields: [copyId], references: [id], onDelete: Restrict)
-  librarian      Librarian           @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
-  dueDateChanges LoanDueDateChange[]
-  notifications  LoanNotification[]
-  waitlistEvents BookWaitlistEvent[]
+  student             Student?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  professor           Professor?          @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  copy                Copy                @relation(fields: [copyId], references: [id], onDelete: Restrict)
+  librarian           Librarian           @relation("LoanCreatedBy", fields: [librarianId], references: [id], onDelete: Restrict)
+  returnedByLibrarian Librarian?          @relation("LoanReturnedBy", fields: [returnedByLibrarianId], references: [id], onDelete: Restrict)
+  dueDateChanges      LoanDueDateChange[]
+  notifications       LoanNotification[]
+  waitlistEvents      BookWaitlistEvent[]
 
   @@index([studentId, status])
   @@index([professorId, status])
@@ -357,42 +363,44 @@ enum BookWaitlistEventType {
 }
 
 model BookWaitlistNotificationAttempt {
-  id String @id @default(uuid())
-  entryId String @map("entry_id")
-  attemptNumber Int @map("attempt_number")
-  status String
-  recipient String
-  failureReason String? @map("failure_reason")
-  attemptedAt DateTime @default(now()) @map("attempted_at")
-  entry BookWaitlistEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+  id            String            @id @default(uuid())
+  entryId       String            @map("entry_id")
+  attemptNumber Int               @map("attempt_number")
+  status        String
+  recipient     String
+  failureReason String?           @map("failure_reason")
+  attemptedAt   DateTime          @default(now()) @map("attempted_at")
+  entry         BookWaitlistEntry @relation(fields: [entryId], references: [id], onDelete: Restrict)
+
   @@unique([entryId, attemptNumber])
   @@index([status, attemptedAt])
   @@map("book_waitlist_notification_attempts")
 }
 
 model BookWaitlistEntry {
-  id                        String              @id @default(uuid())
-  bookId                    String              @map("book_id")
-  studentId                 String?             @map("student_id")
-  professorId               String?             @map("professor_id")
-  status                    BookWaitlistStatus  @default(WAITING)
+  id                        String                            @id @default(uuid())
+  bookId                    String                            @map("book_id")
+  studentId                 String?                           @map("student_id")
+  professorId               String?                           @map("professor_id")
+  status                    BookWaitlistStatus                @default(WAITING)
   position                  Int
-  createdByLibrarianId      String              @map("created_by_librarian_id")
-  reservedCopyId            String?             @map("reserved_copy_id")
-  notifiedAt                DateTime?           @map("notified_at")
-  pickupDeadline            DateTime?           @map("pickup_deadline")
-  notificationStatus        String?             @map("notification_status")
-  notificationAttempts      Int                 @default(0) @map("notification_attempts")
-  notificationFailureReason String?             @map("notification_failure_reason")
-  createdAt                 DateTime            @default(now()) @map("created_at")
-  updatedAt                 DateTime            @updatedAt @map("updated_at")
-  book                      Book                @relation(fields: [bookId], references: [id], onDelete: Restrict)
-  student                   Student?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  professor                 Professor?          @relation(fields: [professorId], references: [id], onDelete: Restrict)
-  createdByLibrarian        Librarian           @relation(fields: [createdByLibrarianId], references: [id], onDelete: Restrict)
-  reservedCopy              Copy?               @relation("ReservedCopy", fields: [reservedCopyId], references: [id], onDelete: Restrict)
+  createdByLibrarianId      String                            @map("created_by_librarian_id")
+  reservedCopyId            String?                           @map("reserved_copy_id")
+  notifiedAt                DateTime?                         @map("notified_at")
+  pickupDeadline            DateTime?                         @map("pickup_deadline")
+  notificationStatus        String?                           @map("notification_status")
+  notificationAttempts      Int                               @default(0) @map("notification_attempts")
+  notificationFailureReason String?                           @map("notification_failure_reason")
+  createdAt                 DateTime                          @default(now()) @map("created_at")
+  updatedAt                 DateTime                          @updatedAt @map("updated_at")
+  book                      Book                              @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  student                   Student?                          @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  professor                 Professor?                        @relation(fields: [professorId], references: [id], onDelete: Restrict)
+  createdByLibrarian        Librarian                         @relation(fields: [createdByLibrarianId], references: [id], onDelete: Restrict)
+  reservedCopy              Copy?                             @relation("ReservedCopy", fields: [reservedCopyId], references: [id], onDelete: Restrict)
   events                    BookWaitlistEvent[]
   notificationAttemptLogs   BookWaitlistNotificationAttempt[]
+
   @@index([bookId, status, position])
   @@index([studentId, status])
   @@index([professorId, status])
