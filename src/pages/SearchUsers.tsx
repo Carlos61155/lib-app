@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { AlertCircle, BookUser, ChevronLeft, ChevronRight, Info, LoaderCircle, Search, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { AlertCircle, BookUser, ChevronLeft, ChevronRight, Info, LoaderCircle, Search } from 'lucide-react'
 import { DashboardLayout } from '@/components/DashboardLayout'
 import { pageCardClass, pageContentClass, pageDescriptionClass, pageFieldClass, pageLabelClass, pagePrimaryButtonClass, pageSecondaryButtonClass, pageTitleClass } from '@/lib/pageStyles'
 
@@ -16,8 +17,8 @@ function formatDate(value: Date | string | null) {
 
 export default function SearchUsers() {
   const [filters, setFilters] = useState(emptyFilters)
+  const navigate = useNavigate()
   const [readers, setReaders] = useState<Reader[] | null>(null)
-  const [selectedReader, setSelectedReader] = useState<Reader | null>(null)
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; registrationNumber?: string; cpf?: string }>({})
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -36,7 +37,6 @@ export default function SearchUsers() {
   async function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError('')
-    setSelectedReader(null)
     setReaders(null)
     setPage(1)
     setHasSearched(true)
@@ -77,7 +77,6 @@ export default function SearchUsers() {
     setFilters(emptyFilters)
     setFieldErrors({})
     setReaders(null)
-    setSelectedReader(null)
     setError('')
     setHasSearched(false)
     setPage(1)
@@ -125,7 +124,7 @@ export default function SearchUsers() {
       : readers?.length ? <section aria-labelledby="search-users-results" className={`${pageCardClass} mt-4`}>
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2"><div><h2 id="search-users-results" className="text-[13px] font-bold text-[#19294c]">Resultados da busca</h2><p className="text-[11px] text-[#718096]"><span className="font-bold text-[#315bbd]">{readers.length}</span> {readers.length === 1 ? 'usuário encontrado' : 'usuários encontrados'}</p></div><span className="text-[11px] text-[#718096]">Ordenados por nome</span></div>
         <div className="overflow-x-auto"><table className="w-full min-w-[650px] border-collapse text-left text-[11px] text-[#52627f]"><thead><tr className="bg-[#f1f3f7] text-[9px] font-semibold uppercase text-[#718096]"><th scope="col" className="px-3 py-2.5">Nome</th><th scope="col" className="px-3 py-2.5">Tipo</th><th scope="col" className="px-3 py-2.5">Matrícula</th><th scope="col" className="px-3 py-2.5">Situação</th><th scope="col" className="px-3 py-2.5">Data de bloqueio</th><th scope="col" className="px-3 py-2.5"><span className="sr-only">Ações</span></th></tr></thead>
-          <tbody>{visibleReaders.map((reader) => <tr key={`${reader.type}-${reader.id}`} className="border-b border-[#e6e9ef] last:border-0 hover:bg-[#fafbfe]"><td className="px-3 py-3 font-semibold text-[#19294c]">{reader.name}</td><td className="px-3 py-3">{reader.type === 'STUDENT' ? 'aluno' : 'professor'}</td><td className="px-3 py-3">{reader.registrationNumber}</td><td className="px-3 py-3"><span className={`inline-flex min-w-[74px] justify-center rounded-full px-3 py-1 text-[10px] font-semibold ${reader.status === 'ACTIVE' ? 'bg-[#e5f5ee] text-[#16804d]' : 'bg-[#fdebec] text-[#b42331]'}`}>{reader.status === 'ACTIVE' ? 'ativo' : 'bloqueado'}</span></td><td className="px-3 py-3">{formatDate(reader.blockedAt)}</td><td className="px-3 py-3 text-right"><button type="button" onClick={() => setSelectedReader(reader)} className="inline-flex items-center gap-1 rounded px-1 py-1 text-[10px] font-semibold text-[#315bbd] hover:bg-[#eef3ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315bbd]/30">Ver detalhes<ChevronRight aria-hidden="true" className="size-3.5" /></button></td></tr>)}</tbody>
+          <tbody>{visibleReaders.map((reader) => <tr key={`${reader.type}-${reader.id}`} className="border-b border-[#e6e9ef] last:border-0 hover:bg-[#fafbfe]"><td className="px-3 py-3 font-semibold text-[#19294c]">{reader.name}</td><td className="px-3 py-3">{reader.type === 'STUDENT' ? 'aluno' : 'professor'}</td><td className="px-3 py-3">{reader.registrationNumber}</td><td className="px-3 py-3"><span className={`inline-flex min-w-[74px] justify-center rounded-full px-3 py-1 text-[10px] font-semibold ${reader.status === 'ACTIVE' ? 'bg-[#e5f5ee] text-[#16804d]' : 'bg-[#fdebec] text-[#b42331]'}`}>{reader.status === 'ACTIVE' ? 'ativo' : 'bloqueado'}</span></td><td className="px-3 py-3">{formatDate(reader.blockedAt)}</td><td className="px-3 py-3 text-right"><button type="button" onClick={() => navigate(`/users/search/${reader.type}/${reader.id}`)} className="inline-flex items-center gap-1 rounded px-1 py-1 text-[10px] font-semibold text-[#315bbd] hover:bg-[#eef3ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#315bbd]/30">Ver detalhes<ChevronRight aria-hidden="true" className="size-3.5" /></button></td></tr>)}</tbody>
         </table></div>
         {pageCount > 1 && <nav aria-label="Paginação dos resultados" className="mt-3 flex justify-end gap-1"><button type="button" disabled={page === 1} onClick={() => setPage((current) => current - 1)} aria-label="Página anterior" className={`${pageSecondaryButtonClass} min-h-[32px] px-2 disabled:opacity-50`}><ChevronLeft aria-hidden="true" className="size-4" /></button>{Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button key={number} type="button" aria-current={page === number ? 'page' : undefined} onClick={() => setPage(number)} className={`${page === number ? 'bg-[#315bbd] text-white' : 'border border-[#c6cedb] bg-white text-[#19294c] hover:bg-[#f7f9fc]'} size-8 rounded-[6px] text-[11px] font-semibold`}>{number}</button>)}<button type="button" disabled={page === pageCount} onClick={() => setPage((current) => current + 1)} aria-label="Próxima página" className={`${pageSecondaryButtonClass} min-h-[32px] px-2 disabled:opacity-50`}><ChevronRight aria-hidden="true" className="size-4" /></button></nav>}
       </section> : <section aria-live="polite" className="mt-4 flex min-h-[260px] flex-col items-center justify-center rounded-[12px] border border-dashed border-[#c6cedb] bg-white px-5 py-8 text-center">
@@ -134,12 +133,5 @@ export default function SearchUsers() {
         <p className="mt-1 max-w-[420px] text-[10px] leading-4 text-[#718096]">{hasSearched ? 'Use nome, matrícula, CPF, tipo ou situação para localizar um leitor de sua escolha.' : 'Os usuários encontrados aparecerão aqui com sua situação atualizada.'}</p>
       </section>}
 
-    {selectedReader && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19294c]/35 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedReader(null) }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="user-details-title" className={`${pageCardClass} w-full max-w-[560px]`}>
-        <div className="mb-5 flex items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#315bbd]">Usuários</p><h2 id="user-details-title" className={`mt-1 ${pageTitleClass}`}>Detalhes do usuário</h2></div><button type="button" onClick={() => setSelectedReader(null)} aria-label="Fechar detalhes" className="rounded p-1 text-[#718096] hover:bg-[#f1f3f7]"><X aria-hidden="true" className="size-5" /></button></div>
-        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><dt className="text-[10px] font-semibold uppercase text-[#718096]">Nome</dt><dd className="mt-1 text-[12px] font-semibold text-[#19294c]">{selectedReader.name}</dd></div><div><dt className="text-[10px] font-semibold uppercase text-[#718096]">Tipo</dt><dd className="mt-1 text-[12px] text-[#19294c]">{selectedReader.type === 'STUDENT' ? 'aluno' : 'professor'}</dd></div><div><dt className="text-[10px] font-semibold uppercase text-[#718096]">Matrícula</dt><dd className="mt-1 text-[12px] text-[#19294c]">{selectedReader.registrationNumber}</dd></div><div><dt className="text-[10px] font-semibold uppercase text-[#718096]">Situação</dt><dd className="mt-1 text-[12px] text-[#19294c]">{selectedReader.status === 'ACTIVE' ? 'ativo' : 'bloqueado'}</dd></div><div><dt className="text-[10px] font-semibold uppercase text-[#718096]">Data de bloqueio</dt><dd className="mt-1 text-[12px] text-[#19294c]">{formatDate(selectedReader.blockedAt)}</dd></div></dl>
-        <div className="mt-5 flex justify-end border-t border-[#e6e9ef] pt-4"><button type="button" onClick={() => setSelectedReader(null)} className={pageSecondaryButtonClass}>Fechar</button></div>
-      </section>
-    </div>}
   </div></DashboardLayout>
 }
