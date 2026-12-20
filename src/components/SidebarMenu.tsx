@@ -10,6 +10,7 @@ import {
   UsersRound,
   LibraryBig,
   Handshake,
+  ContactRound,
 } from 'lucide-react'
 
 type NavigationItem = {
@@ -21,6 +22,7 @@ type NavigationItem = {
 
 const navigationItems: NavigationItem[] = [
   { label: 'Usuários', icon: UsersRound, children: [{ label: 'Buscar usuário', to: '/users/search' }, { label: 'Cadastrar usuário', to: '/users/register' }, { label: 'Desbloquear usuários', to: '/users/unlock' }] },
+  { label: 'Bibliotecários', icon: ContactRound, children: [{ label: 'Cadastrar bibliotecário', to: '/librarians/register' }] },
   { label: 'Autores', icon: UserRound, children: [{ label: 'Cadastrar autor', to: '/authors/register' }] },
   { label: 'Gêneros', icon: Tags, children: [{ label: 'Cadastrar gênero', to: '/genres/register' }] },
   { label: 'Livros', icon: BookOpen, children: [

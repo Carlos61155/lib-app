@@ -105,8 +105,13 @@ function registrationErrorMessage(error: unknown) {
   return 'Não foi possível cadastrar o usuário. Confira os dados e tente novamente.'
 }
 
-export function UserRegistrationForm({ onSuccess }: { onSuccess: (data: RegistrationSuccessData) => void }) {
-  const [profile, setProfile] = useState<Profile>('Aluno')
+export function UserRegistrationForm({ onSuccess, initialProfile = 'Aluno', fixedProfile = false }: {
+  onSuccess: (data: RegistrationSuccessData) => void
+  initialProfile?: Profile
+  fixedProfile?: boolean
+}) {
+  const [profile, setProfile] = useState<Profile>(initialProfile)
+  const availableProfiles = fixedProfile ? [initialProfile] : profiles.filter((option) => option !== 'Bibliotecário')
   const form = useForm<RegistrationValues>({
     defaultValues: { name: '', cpf: '', email: '', registrationNumber: '', course: '', department: '' },
     mode: 'onSubmit',
@@ -147,15 +152,15 @@ export function UserRegistrationForm({ onSuccess }: { onSuccess: (data: Registra
     <section className={`mx-auto w-full max-w-[1000px] ${pageCardClass}`}>
       <FormProvider {...form}>
         <form aria-label="Cadastrar usuário" noValidate className="space-y-[12px]" onSubmit={form.handleSubmit(onSubmit)}>
-          <fieldset>
+          {!fixedProfile && <fieldset>
             <legend className="mb-[7px] text-[12px] font-semibold leading-4 text-[#19294c]">Perfil *</legend>
             <div className="flex flex-wrap gap-2">
-              {profiles.map((option) => {
+              {availableProfiles.map((option) => {
                 const isSelected = profile === option
                 return <button key={option} type="button" aria-pressed={isSelected} onClick={() => changeProfile(option)} className={`min-h-[38px] rounded-[8px] border px-4 text-[11px] font-semibold transition-colors ${isSelected ? 'border-[#315bbd] bg-[#315bbd] text-white' : 'border-[#c6cedb] bg-white text-[#19294c]'}`}>{option}</button>
               })}
             </div>
-          </fieldset>
+          </fieldset>}
 
           {profile === 'Bibliotecário' ? <LibrarianFields /> : <StudentProfessorFields profile={profile} />}
 

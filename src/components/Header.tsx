@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react'
 
 const pageLabels: Record<string, string[]> = {
   '/users/register': ['Usuários', 'Cadastrar usuário'],
+  '/librarians/register': ['Bibliotecários', 'Cadastrar bibliotecário'],
   '/users/search': ['Usuários', 'Buscar Usuário'],
   '/users/unlock': ['Usuários', 'Desbloquear usuários'],
   '/authors/register': ['Autores', 'Cadastrar autor'],
