@@ -1,6 +1,10 @@
 import { Prisma } from "../generated/prisma/client";
 import { prisma } from "../database";
-import { CreateLoanSchema, ReturnLoanSchema } from "./loan.schemas";
+import {
+  CreateLoanSchema,
+  RenewLoanSchema,
+  ReturnLoanSchema,
+} from "./loan.schemas";
 import { WaitlistService } from "../waitlist/waitlist.service";
 import {
   SearchOngoingLoansSchema,
@@ -56,6 +60,182 @@ function localDay(date: Date): Date {
 
 export class LoanService {
   private readonly waitlistService = new WaitlistService();
+
+  async renewCopy(input: unknown, librarianId: string) {
+    const parsed = RenewLoanSchema.safeParse(input);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      throw new Error(issue?.message ?? "LOAN_RENEWAL_INPUT_INVALID");
+    }
+
+    const { inventoryCode } = parsed.data;
+    const today = startOfToday();
+    return prisma.$transaction(
+      async (tx) => {
+        const loan = await tx.loan.findFirst({
+          where: { copy: { inventoryCode }, status: "IN_PROGRESS" },
+          select: {
+            id: true,
+            loanDate: true,
+            dueDate: true,
+            renewalCount: true,
+            studentId: true,
+            professorId: true,
+            copyId: true,
+            copy: {
+              select: {
+                status: true,
+                bookId: true,
+                inventoryCode: true,
+                book: { select: { title: true } },
+              },
+            },
+            student: {
+              select: {
+                isActive: true,
+                registrationNumber: true,
+                person: { select: { name: true, email: true } },
+              },
+            },
+            professor: {
+              select: {
+                isActive: true,
+                registrationNumber: true,
+                person: { select: { name: true, email: true } },
+              },
+            },
+          },
+        });
+        if (!loan) {
+          const copy = await tx.copy.findUnique({
+            where: { inventoryCode },
+            select: { id: true },
+          });
+          if (!copy) throw new Error("LOAN_COPY_NOT_FOUND");
+          throw new Error("LOAN_NOT_IN_PROGRESS");
+        }
+        if (loan.copy.status !== "LOANED")
+          throw new Error("LOAN_COPY_STATUS_INVALID");
+        if (localDay(loan.dueDate) < today)
+          throw new Error("LOAN_OVERDUE_CANNOT_RENEW");
+
+        const readerType = loan.studentId ? "STUDENT" : "PROFESSOR";
+        const readerId = loan.studentId ?? loan.professorId;
+        const reader = loan.student ?? loan.professor;
+        if (!readerId || !reader) throw new Error("LOAN_READER_NOT_FOUND");
+        if (!reader.isActive) throw new Error("LOAN_READER_BLOCKED");
+
+        const readerFilter =
+          readerType === "STUDENT"
+            ? { studentId: readerId }
+            : { professorId: readerId };
+        const [activeBlock, overdueLoan, rule, waitingEntry] =
+          await Promise.all([
+            tx.readerBlock.findFirst({
+              where: { ...readerFilter, unblockedAt: null },
+              select: { id: true },
+            }),
+            tx.loan.findFirst({
+              where: {
+                ...readerFilter,
+                status: "IN_PROGRESS",
+                dueDate: { lt: today },
+              },
+              select: { id: true },
+            }),
+            tx.loanRule.findUnique({
+              where: { profile: readerType },
+              select: { maxRenewals: true, renewalPeriodDays: true },
+            }),
+            tx.bookWaitlistEntry.findFirst({
+              where: {
+                bookId: loan.copy.bookId,
+                status: { in: ["WAITING", "RESERVED"] },
+              },
+              select: { id: true },
+            }),
+          ]);
+        if (activeBlock || overdueLoan) throw new Error("LOAN_READER_BLOCKED");
+        if (!rule) throw new Error("LOAN_RULE_NOT_FOUND");
+        if (loan.renewalCount >= rule.maxRenewals)
+          throw new Error("LOAN_RENEWAL_LIMIT_REACHED");
+        if (waitingEntry) throw new Error("LOAN_BOOK_HAS_WAITLIST");
+
+        const previousDueDate = loan.dueDate;
+        const newDueDate = addDays(
+          localDay(previousDueDate),
+          rule.renewalPeriodDays,
+        );
+        const renewedAt = new Date();
+        const updated = await tx.loan.updateMany({
+          where: {
+            id: loan.id,
+            status: "IN_PROGRESS",
+            dueDate: previousDueDate,
+            renewalCount: loan.renewalCount,
+          },
+          data: { dueDate: newDueDate, renewalCount: { increment: 1 } },
+        });
+        if (updated.count !== 1) throw new Error("LOAN_NOT_IN_PROGRESS");
+
+        await tx.loanRenewal.create({
+          data: {
+            loanId: loan.id,
+            librarianId,
+            previousDueDate,
+            newDueDate,
+            renewedAt,
+          },
+        });
+        await tx.loanNotification.updateMany({
+          where: {
+            loanId: loan.id,
+            dueDate: previousDueDate,
+            status: "PENDING",
+          },
+          data: {
+            status: "UNDELIVERED",
+            failureReason:
+              "Empréstimo renovado; avisos da data anterior substituídos.",
+          },
+        });
+        await tx.loanNotification.upsert({
+          where: {
+            loanId_dueDate_type: {
+              loanId: loan.id,
+              dueDate: newDueDate,
+              type: "DUE_SOON",
+            },
+          },
+          create: {
+            loanId: loan.id,
+            dueDate: newDueDate,
+            type: "DUE_SOON",
+            recipient: reader.person.email,
+            status: "PENDING",
+          },
+          update: {},
+        });
+
+        return {
+          loanId: loan.id,
+          inventoryCode: loan.copy.inventoryCode,
+          bookTitle: loan.copy.book.title,
+          reader: {
+            name: reader.person.name,
+            type: readerType,
+            registrationNumber: reader.registrationNumber,
+          },
+          previousDueDate,
+          newDueDate,
+          renewalCount: loan.renewalCount + 1,
+          renewedAt,
+          copyStatus: loan.copy.status,
+        };
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
+    );
+  }
 
   async returnCopy(input: unknown, librarianId: string) {
     const parsed = ReturnLoanSchema.safeParse(input);

@@ -185,6 +185,8 @@ contextBridge.exposeInMainWorld("authAPI", {
     ipcRenderer.invoke("loan:create", input),
   returnLoan: (input: ReturnLoanInput) =>
     ipcRenderer.invoke("loan:return-copy", input),
+  renewLoan: (input: { inventoryCode: string }) =>
+    ipcRenderer.invoke("loan:renew-copy", input),
   searchWaitlistBooks: (query: string) =>
     ipcRenderer.invoke("waitlist:search-books", { query }),
   listBookWaitlist: (bookId: string) =>

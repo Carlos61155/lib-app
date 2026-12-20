@@ -157,6 +157,11 @@ export type LoanNotification = Prisma.LoanNotificationModel
  */
 export type LoanDueDateChange = Prisma.LoanDueDateChangeModel
 /**
+ * Model LoanRenewal
+ * 
+ */
+export type LoanRenewal = Prisma.LoanRenewalModel
+/**
  * Model ReaderBlock
  * 
  */
