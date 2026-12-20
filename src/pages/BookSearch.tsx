@@ -35,6 +35,8 @@ function formatError(error: unknown) {
 function BookDetailsView({ bookId }: { bookId: string }) {
   const navigate = useNavigate()
   const [book, setBook] = useState<BookDetails | null>(null)
+  const [waitlistCount, setWaitlistCount] = useState<number | null>(null)
+  const [waitlistError, setWaitlistError] = useState(false)
   const [coverDataUrl, setCoverDataUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -44,6 +46,8 @@ function BookDetailsView({ bookId }: { bookId: string }) {
     setLoading(true)
     setError('')
     setCoverDataUrl(null)
+    setWaitlistCount(null)
+    setWaitlistError(false)
     window.authAPI.getBookSearchDetails(bookId).then(async (result) => {
       if (cancelled) return
       setBook(result)
@@ -62,6 +66,11 @@ function BookDetailsView({ bookId }: { bookId: string }) {
     }).finally(() => {
       if (!cancelled) setLoading(false)
     })
+    window.authAPI.listBookWaitlist(bookId).then((entries) => {
+      if (!cancelled) setWaitlistCount(entries.length)
+    }).catch(() => {
+      if (!cancelled) setWaitlistError(true)
+    })
     return () => { cancelled = true }
   }, [bookId])
 
@@ -74,7 +83,8 @@ function BookDetailsView({ bookId }: { bookId: string }) {
     {loading ? <div role="status" className={`${pageCardClass} flex min-h-[220px] items-center justify-center gap-2 text-[12px] text-[#718096]`}><LoaderCircle aria-hidden="true" className="size-4 animate-spin" />Carregando livro...</div>
       : error ? <div role="alert" className={`${pageCardClass} border border-[#f1c4c8] text-[12px] text-[#a52836]`}>{error}</div>
         : book ? <>
-          <header className="mb-4"><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#315bbd]">Acervo</p><h1 className={`mt-1 ${pageTitleClass}`}>{book.title}</h1>{book.subTitle && <p className={`mt-1 ${pageDescriptionClass}`}>{book.subTitle}</p>}</header>
+          <header className="mb-4 flex flex-wrap items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#315bbd]">Acervo</p><h1 className={`mt-1 ${pageTitleClass}`}>{book.title}</h1>{book.subTitle && <p className={`mt-1 ${pageDescriptionClass}`}>{book.subTitle}</p>}</div><button type="button" disabled={book.availableCopies > 0 || waitlistCount === null} onClick={() => navigate(`/books/search/${book.id}/waitlist`)} title={book.availableCopies > 0 ? 'A lista só é usada quando não há exemplares disponíveis.' : waitlistError ? 'Não foi possível consultar a fila.' : undefined} className="inline-flex min-h-[38px] items-center justify-center rounded-[8px] border border-[#315bbd] bg-white px-4 text-[11px] font-semibold text-[#315bbd] transition hover:bg-[#eef3ff] disabled:cursor-not-allowed disabled:opacity-50">{book.availableCopies > 0 ? 'Lista de espera indisponível' : waitlistError ? 'Fila indisponível' : waitlistCount === null ? 'Carregando fila...' : `Lista de espera · ${waitlistCount} na fila`}</button></header>
+          {waitlistError && book.availableCopies === 0 && <p role="alert" className="mb-3 rounded-[8px] border border-[#f1c4c8] bg-[#fff5f5] px-3 py-2 text-[11px] text-[#a52836]">Não foi possível consultar a lista de espera. Tente abrir os detalhes do livro novamente.</p>}
           <section className={pageCardClass}>
             <div className="flex flex-wrap items-start justify-between gap-3"><h2 className="text-[14px] font-bold text-[#19294c]">Detalhes do livro</h2><span className={`inline-flex rounded-full px-3 py-1 text-[10px] font-semibold ${book.isActive ? 'bg-[#e5f5ee] text-[#096644]' : 'bg-[#fdebec] text-[#b42331]'}`}>{book.isActive ? 'Ativo' : 'Inativo'}</span></div>
             <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-[112px_minmax(0,1fr)]">

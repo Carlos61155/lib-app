@@ -62,6 +62,20 @@ export const router = createHashRouter([
         },
       },
       {
+        path: '/books/search/:bookId/waitlist',
+        lazy: async () => {
+          const { default: Waitlist } = await import('../pages/Waitlist')
+          return { Component: Waitlist }
+        },
+      },
+      {
+        path: '/books/search/:bookId/waitlist/history',
+        lazy: async () => {
+          const { WaitlistHistory } = await import('../pages/Waitlist')
+          return { Component: WaitlistHistory }
+        },
+      },
+      {
         path: '/books/search/:bookId',
         lazy: async () => {
           const { default: BookSearch } = await import('../pages/BookSearch')
