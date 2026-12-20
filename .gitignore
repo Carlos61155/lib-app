@@ -44,3 +44,4 @@ src/utils/*
 AGENTS.md
 .agents/*
 .agent/*
+.goal/

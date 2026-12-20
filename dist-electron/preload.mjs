@@ -24,6 +24,8 @@ electron.contextBridge.exposeInMainWorld("authAPI", {
   listLoanRules: () => electron.ipcRenderer.invoke("loan-rules:list"),
   updateLoanRule: (input) => electron.ipcRenderer.invoke("loan-rules:update", input),
   createLoan: (input) => electron.ipcRenderer.invoke("loan:create", input),
+  returnLoan: (input) => electron.ipcRenderer.invoke("loan:return-copy", input),
+  renewLoan: (input) => electron.ipcRenderer.invoke("loan:renew-copy", input),
   searchWaitlistBooks: (query) => electron.ipcRenderer.invoke("waitlist:search-books", { query }),
   listBookWaitlist: (bookId) => electron.ipcRenderer.invoke("waitlist:list", bookId),
   previewWaitlistEntry: (input) => electron.ipcRenderer.invoke("waitlist:preview", input),
