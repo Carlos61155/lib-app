@@ -420,6 +420,7 @@ export const ModelName = {
   BookWaitlistEvent: 'BookWaitlistEvent',
   LoanNotification: 'LoanNotification',
   LoanDueDateChange: 'LoanDueDateChange',
+  LoanRenewal: 'LoanRenewal',
   ReaderBlock: 'ReaderBlock',
   LoanRule: 'LoanRule',
   LoanRuleChangeLog: 'LoanRuleChangeLog'
@@ -438,7 +439,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "bookWaitlistNotificationAttempt" | "bookWaitlistEntry" | "bookWaitlistEvent" | "loanNotification" | "loanDueDateChange" | "readerBlock" | "loanRule" | "loanRuleChangeLog"
+    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "bookWaitlistNotificationAttempt" | "bookWaitlistEntry" | "bookWaitlistEvent" | "loanNotification" | "loanDueDateChange" | "loanRenewal" | "readerBlock" | "loanRule" | "loanRuleChangeLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2144,6 +2145,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LoanRenewal: {
+      payload: Prisma.$LoanRenewalPayload<ExtArgs>
+      fields: Prisma.LoanRenewalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LoanRenewalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LoanRenewalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>
+        }
+        findFirst: {
+          args: Prisma.LoanRenewalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LoanRenewalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>
+        }
+        findMany: {
+          args: Prisma.LoanRenewalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>[]
+        }
+        create: {
+          args: Prisma.LoanRenewalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>
+        }
+        createMany: {
+          args: Prisma.LoanRenewalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LoanRenewalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>[]
+        }
+        delete: {
+          args: Prisma.LoanRenewalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>
+        }
+        update: {
+          args: Prisma.LoanRenewalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>
+        }
+        deleteMany: {
+          args: Prisma.LoanRenewalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LoanRenewalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LoanRenewalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>[]
+        }
+        upsert: {
+          args: Prisma.LoanRenewalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LoanRenewalPayload>
+        }
+        aggregate: {
+          args: Prisma.LoanRenewalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLoanRenewal>
+        }
+        groupBy: {
+          args: Prisma.LoanRenewalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoanRenewalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LoanRenewalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LoanRenewalCountAggregateOutputType> | number
+        }
+      }
+    }
     ReaderBlock: {
       payload: Prisma.$ReaderBlockPayload<ExtArgs>
       fields: Prisma.ReaderBlockFieldRefs
@@ -2710,6 +2785,18 @@ export const LoanDueDateChangeScalarFieldEnum = {
 export type LoanDueDateChangeScalarFieldEnum = (typeof LoanDueDateChangeScalarFieldEnum)[keyof typeof LoanDueDateChangeScalarFieldEnum]
 
 
+export const LoanRenewalScalarFieldEnum = {
+  id: 'id',
+  loanId: 'loanId',
+  librarianId: 'librarianId',
+  previousDueDate: 'previousDueDate',
+  newDueDate: 'newDueDate',
+  renewedAt: 'renewedAt'
+} as const
+
+export type LoanRenewalScalarFieldEnum = (typeof LoanRenewalScalarFieldEnum)[keyof typeof LoanRenewalScalarFieldEnum]
+
+
 export const ReaderBlockScalarFieldEnum = {
   id: 'id',
   studentId: 'studentId',
@@ -3031,6 +3118,7 @@ export type GlobalOmitConfig = {
   bookWaitlistEvent?: Prisma.BookWaitlistEventOmit
   loanNotification?: Prisma.LoanNotificationOmit
   loanDueDateChange?: Prisma.LoanDueDateChangeOmit
+  loanRenewal?: Prisma.LoanRenewalOmit
   readerBlock?: Prisma.ReaderBlockOmit
   loanRule?: Prisma.LoanRuleOmit
   loanRuleChangeLog?: Prisma.LoanRuleChangeLogOmit

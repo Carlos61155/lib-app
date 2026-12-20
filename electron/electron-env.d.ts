@@ -278,6 +278,11 @@ interface Window {
         ReturnType<import("./loan/loan.service").LoanService["createLoan"]>
       >
     >;
+    renewLoan: (input: { inventoryCode: string }) => Promise<
+      Awaited<
+        ReturnType<import("./loan/loan.service").LoanService["renewCopy"]>
+      >
+    >;
     searchWaitlistBooks: (
       query: string,
     ) => Promise<

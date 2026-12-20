@@ -14,6 +14,16 @@ export const CreateLoanSchema = z
 
 export type CreateLoanInput = z.infer<typeof CreateLoanSchema>;
 
+export const RenewLoanSchema = z
+  .object({
+    inventoryCode: z
+      .string()
+      .trim()
+      .min(1, "LOAN_INVENTORY_CODE_REQUIRED")
+      .max(40, "LOAN_INVENTORY_CODE_INVALID"),
+  })
+  .strict();
+
 export const ReturnLoanSchema = z
   .object({
     inventoryCode: z

@@ -74,6 +74,7 @@ export const ModelName = {
   BookWaitlistEvent: 'BookWaitlistEvent',
   LoanNotification: 'LoanNotification',
   LoanDueDateChange: 'LoanDueDateChange',
+  LoanRenewal: 'LoanRenewal',
   ReaderBlock: 'ReaderBlock',
   LoanRule: 'LoanRule',
   LoanRuleChangeLog: 'LoanRuleChangeLog'
@@ -398,6 +399,18 @@ export const LoanDueDateChangeScalarFieldEnum = {
 } as const
 
 export type LoanDueDateChangeScalarFieldEnum = (typeof LoanDueDateChangeScalarFieldEnum)[keyof typeof LoanDueDateChangeScalarFieldEnum]
+
+
+export const LoanRenewalScalarFieldEnum = {
+  id: 'id',
+  loanId: 'loanId',
+  librarianId: 'librarianId',
+  previousDueDate: 'previousDueDate',
+  newDueDate: 'newDueDate',
+  renewedAt: 'renewedAt'
+} as const
+
+export type LoanRenewalScalarFieldEnum = (typeof LoanRenewalScalarFieldEnum)[keyof typeof LoanRenewalScalarFieldEnum]
 
 
 export const ReaderBlockScalarFieldEnum = {

@@ -326,6 +326,7 @@ export type LoanWhereInput = {
   librarian?: Prisma.XOR<Prisma.LibrarianScalarRelationFilter, Prisma.LibrarianWhereInput>
   returnedByLibrarian?: Prisma.XOR<Prisma.LibrarianNullableScalarRelationFilter, Prisma.LibrarianWhereInput> | null
   dueDateChanges?: Prisma.LoanDueDateChangeListRelationFilter
+  renewals?: Prisma.LoanRenewalListRelationFilter
   notifications?: Prisma.LoanNotificationListRelationFilter
   waitlistEvents?: Prisma.BookWaitlistEventListRelationFilter
 }
@@ -353,6 +354,7 @@ export type LoanOrderByWithRelationInput = {
   librarian?: Prisma.LibrarianOrderByWithRelationInput
   returnedByLibrarian?: Prisma.LibrarianOrderByWithRelationInput
   dueDateChanges?: Prisma.LoanDueDateChangeOrderByRelationAggregateInput
+  renewals?: Prisma.LoanRenewalOrderByRelationAggregateInput
   notifications?: Prisma.LoanNotificationOrderByRelationAggregateInput
   waitlistEvents?: Prisma.BookWaitlistEventOrderByRelationAggregateInput
 }
@@ -383,6 +385,7 @@ export type LoanWhereUniqueInput = Prisma.AtLeast<{
   librarian?: Prisma.XOR<Prisma.LibrarianScalarRelationFilter, Prisma.LibrarianWhereInput>
   returnedByLibrarian?: Prisma.XOR<Prisma.LibrarianNullableScalarRelationFilter, Prisma.LibrarianWhereInput> | null
   dueDateChanges?: Prisma.LoanDueDateChangeListRelationFilter
+  renewals?: Prisma.LoanRenewalListRelationFilter
   notifications?: Prisma.LoanNotificationListRelationFilter
   waitlistEvents?: Prisma.BookWaitlistEventListRelationFilter
 }, "id">
@@ -451,6 +454,7 @@ export type LoanCreateInput = {
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -473,6 +477,7 @@ export type LoanUncheckedCreateInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -495,6 +500,7 @@ export type LoanUpdateInput = {
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -517,6 +523,7 @@ export type LoanUncheckedUpdateInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -924,6 +931,20 @@ export type LoanUpdateOneRequiredWithoutDueDateChangesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LoanUpdateToOneWithWhereWithoutDueDateChangesInput, Prisma.LoanUpdateWithoutDueDateChangesInput>, Prisma.LoanUncheckedUpdateWithoutDueDateChangesInput>
 }
 
+export type LoanCreateNestedOneWithoutRenewalsInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutRenewalsInput, Prisma.LoanUncheckedCreateWithoutRenewalsInput>
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutRenewalsInput
+  connect?: Prisma.LoanWhereUniqueInput
+}
+
+export type LoanUpdateOneRequiredWithoutRenewalsNestedInput = {
+  create?: Prisma.XOR<Prisma.LoanCreateWithoutRenewalsInput, Prisma.LoanUncheckedCreateWithoutRenewalsInput>
+  connectOrCreate?: Prisma.LoanCreateOrConnectWithoutRenewalsInput
+  upsert?: Prisma.LoanUpsertWithoutRenewalsInput
+  connect?: Prisma.LoanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LoanUpdateToOneWithWhereWithoutRenewalsInput, Prisma.LoanUpdateWithoutRenewalsInput>, Prisma.LoanUncheckedUpdateWithoutRenewalsInput>
+}
+
 export type LoanCreateWithoutLibrarianInput = {
   id?: string
   loanDate: Date | string
@@ -941,6 +962,7 @@ export type LoanCreateWithoutLibrarianInput = {
   copy: Prisma.CopyCreateNestedOneWithoutLoansInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -962,6 +984,7 @@ export type LoanUncheckedCreateWithoutLibrarianInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -992,6 +1015,7 @@ export type LoanCreateWithoutReturnedByLibrarianInput = {
   copy: Prisma.CopyCreateNestedOneWithoutLoansInput
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -1013,6 +1037,7 @@ export type LoanUncheckedCreateWithoutReturnedByLibrarianInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -1097,6 +1122,7 @@ export type LoanCreateWithoutStudentInput = {
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -1118,6 +1144,7 @@ export type LoanUncheckedCreateWithoutStudentInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -1164,6 +1191,7 @@ export type LoanCreateWithoutProfessorInput = {
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -1185,6 +1213,7 @@ export type LoanUncheckedCreateWithoutProfessorInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -1231,6 +1260,7 @@ export type LoanCreateWithoutCopyInput = {
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -1252,6 +1282,7 @@ export type LoanUncheckedCreateWithoutCopyInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -1299,6 +1330,7 @@ export type LoanCreateWithoutWaitlistEventsInput = {
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
 }
 
@@ -1320,6 +1352,7 @@ export type LoanUncheckedCreateWithoutWaitlistEventsInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
 }
 
@@ -1357,6 +1390,7 @@ export type LoanUpdateWithoutWaitlistEventsInput = {
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
 }
 
@@ -1378,6 +1412,7 @@ export type LoanUncheckedUpdateWithoutWaitlistEventsInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
 }
 
@@ -1399,6 +1434,7 @@ export type LoanCreateWithoutNotificationsInput = {
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
   dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
 
@@ -1420,6 +1456,7 @@ export type LoanUncheckedCreateWithoutNotificationsInput = {
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
 
@@ -1457,6 +1494,7 @@ export type LoanUpdateWithoutNotificationsInput = {
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
 
@@ -1478,6 +1516,7 @@ export type LoanUncheckedUpdateWithoutNotificationsInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
 
@@ -1498,6 +1537,7 @@ export type LoanCreateWithoutDueDateChangesInput = {
   copy: Prisma.CopyCreateNestedOneWithoutLoansInput
   librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
   returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
+  renewals?: Prisma.LoanRenewalCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
 }
@@ -1519,6 +1559,7 @@ export type LoanUncheckedCreateWithoutDueDateChangesInput = {
   loanPeriodDaysAtLoan: number
   blockingDaysPerOverdueDayAtLoan: number
   createdAt?: Date | string
+  renewals?: Prisma.LoanRenewalUncheckedCreateNestedManyWithoutLoanInput
   notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
 }
@@ -1556,6 +1597,7 @@ export type LoanUpdateWithoutDueDateChangesInput = {
   copy?: Prisma.CopyUpdateOneRequiredWithoutLoansNestedInput
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -1577,6 +1619,111 @@ export type LoanUncheckedUpdateWithoutDueDateChangesInput = {
   loanPeriodDaysAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
+  notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
+}
+
+export type LoanCreateWithoutRenewalsInput = {
+  id?: string
+  loanDate: Date | string
+  dueDate: Date | string
+  returnedAt?: Date | string | null
+  overdueDays?: number | null
+  penaltyDays?: number | null
+  status?: $Enums.LoanStatus
+  renewalCount?: number
+  loanPeriodDaysAtLoan: number
+  blockingDaysPerOverdueDayAtLoan: number
+  createdAt?: Date | string
+  student?: Prisma.StudentCreateNestedOneWithoutLoansInput
+  professor?: Prisma.ProfessorCreateNestedOneWithoutLoansInput
+  copy: Prisma.CopyCreateNestedOneWithoutLoansInput
+  librarian: Prisma.LibrarianCreateNestedOneWithoutLoansMadeInput
+  returnedByLibrarian?: Prisma.LibrarianCreateNestedOneWithoutLoansReturnedInput
+  dueDateChanges?: Prisma.LoanDueDateChangeCreateNestedManyWithoutLoanInput
+  notifications?: Prisma.LoanNotificationCreateNestedManyWithoutLoanInput
+  waitlistEvents?: Prisma.BookWaitlistEventCreateNestedManyWithoutLoanInput
+}
+
+export type LoanUncheckedCreateWithoutRenewalsInput = {
+  id?: string
+  studentId?: string | null
+  professorId?: string | null
+  copyId: string
+  librarianId: string
+  loanDate: Date | string
+  dueDate: Date | string
+  returnedAt?: Date | string | null
+  overdueDays?: number | null
+  penaltyDays?: number | null
+  returnedByLibrarianId?: string | null
+  status?: $Enums.LoanStatus
+  renewalCount?: number
+  loanPeriodDaysAtLoan: number
+  blockingDaysPerOverdueDayAtLoan: number
+  createdAt?: Date | string
+  dueDateChanges?: Prisma.LoanDueDateChangeUncheckedCreateNestedManyWithoutLoanInput
+  notifications?: Prisma.LoanNotificationUncheckedCreateNestedManyWithoutLoanInput
+  waitlistEvents?: Prisma.BookWaitlistEventUncheckedCreateNestedManyWithoutLoanInput
+}
+
+export type LoanCreateOrConnectWithoutRenewalsInput = {
+  where: Prisma.LoanWhereUniqueInput
+  create: Prisma.XOR<Prisma.LoanCreateWithoutRenewalsInput, Prisma.LoanUncheckedCreateWithoutRenewalsInput>
+}
+
+export type LoanUpsertWithoutRenewalsInput = {
+  update: Prisma.XOR<Prisma.LoanUpdateWithoutRenewalsInput, Prisma.LoanUncheckedUpdateWithoutRenewalsInput>
+  create: Prisma.XOR<Prisma.LoanCreateWithoutRenewalsInput, Prisma.LoanUncheckedCreateWithoutRenewalsInput>
+  where?: Prisma.LoanWhereInput
+}
+
+export type LoanUpdateToOneWithWhereWithoutRenewalsInput = {
+  where?: Prisma.LoanWhereInput
+  data: Prisma.XOR<Prisma.LoanUpdateWithoutRenewalsInput, Prisma.LoanUncheckedUpdateWithoutRenewalsInput>
+}
+
+export type LoanUpdateWithoutRenewalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  loanDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  overdueDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  penaltyDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumLoanStatusFieldUpdateOperationsInput | $Enums.LoanStatus
+  renewalCount?: Prisma.IntFieldUpdateOperationsInput | number
+  loanPeriodDaysAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
+  blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  student?: Prisma.StudentUpdateOneWithoutLoansNestedInput
+  professor?: Prisma.ProfessorUpdateOneWithoutLoansNestedInput
+  copy?: Prisma.CopyUpdateOneRequiredWithoutLoansNestedInput
+  librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
+  returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
+  dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
+  waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
+}
+
+export type LoanUncheckedUpdateWithoutRenewalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  professorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  copyId?: Prisma.StringFieldUpdateOperationsInput | string
+  librarianId?: Prisma.StringFieldUpdateOperationsInput | string
+  loanDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  returnedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  overdueDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  penaltyDays?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  returnedByLibrarianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumLoanStatusFieldUpdateOperationsInput | $Enums.LoanStatus
+  renewalCount?: Prisma.IntFieldUpdateOperationsInput | number
+  loanPeriodDaysAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
+  blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -1634,6 +1781,7 @@ export type LoanUpdateWithoutLibrarianInput = {
   copy?: Prisma.CopyUpdateOneRequiredWithoutLoansNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -1655,6 +1803,7 @@ export type LoanUncheckedUpdateWithoutLibrarianInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -1694,6 +1843,7 @@ export type LoanUpdateWithoutReturnedByLibrarianInput = {
   copy?: Prisma.CopyUpdateOneRequiredWithoutLoansNestedInput
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -1715,6 +1865,7 @@ export type LoanUncheckedUpdateWithoutReturnedByLibrarianInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -1772,6 +1923,7 @@ export type LoanUpdateWithoutStudentInput = {
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -1793,6 +1945,7 @@ export type LoanUncheckedUpdateWithoutStudentInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -1850,6 +2003,7 @@ export type LoanUpdateWithoutProfessorInput = {
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -1871,6 +2025,7 @@ export type LoanUncheckedUpdateWithoutProfessorInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -1928,6 +2083,7 @@ export type LoanUpdateWithoutCopyInput = {
   librarian?: Prisma.LibrarianUpdateOneRequiredWithoutLoansMadeNestedInput
   returnedByLibrarian?: Prisma.LibrarianUpdateOneWithoutLoansReturnedNestedInput
   dueDateChanges?: Prisma.LoanDueDateChangeUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUpdateManyWithoutLoanNestedInput
 }
@@ -1949,6 +2105,7 @@ export type LoanUncheckedUpdateWithoutCopyInput = {
   blockingDaysPerOverdueDayAtLoan?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDateChanges?: Prisma.LoanDueDateChangeUncheckedUpdateManyWithoutLoanNestedInput
+  renewals?: Prisma.LoanRenewalUncheckedUpdateManyWithoutLoanNestedInput
   notifications?: Prisma.LoanNotificationUncheckedUpdateManyWithoutLoanNestedInput
   waitlistEvents?: Prisma.BookWaitlistEventUncheckedUpdateManyWithoutLoanNestedInput
 }
@@ -1978,12 +2135,14 @@ export type LoanUncheckedUpdateManyWithoutCopyInput = {
 
 export type LoanCountOutputType = {
   dueDateChanges: number
+  renewals: number
   notifications: number
   waitlistEvents: number
 }
 
 export type LoanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   dueDateChanges?: boolean | LoanCountOutputTypeCountDueDateChangesArgs
+  renewals?: boolean | LoanCountOutputTypeCountRenewalsArgs
   notifications?: boolean | LoanCountOutputTypeCountNotificationsArgs
   waitlistEvents?: boolean | LoanCountOutputTypeCountWaitlistEventsArgs
 }
@@ -2003,6 +2162,13 @@ export type LoanCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type LoanCountOutputTypeCountDueDateChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LoanDueDateChangeWhereInput
+}
+
+/**
+ * LoanCountOutputType without action
+ */
+export type LoanCountOutputTypeCountRenewalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LoanRenewalWhereInput
 }
 
 /**
@@ -2043,6 +2209,7 @@ export type LoanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   librarian?: boolean | Prisma.LibrarianDefaultArgs<ExtArgs>
   returnedByLibrarian?: boolean | Prisma.Loan$returnedByLibrarianArgs<ExtArgs>
   dueDateChanges?: boolean | Prisma.Loan$dueDateChangesArgs<ExtArgs>
+  renewals?: boolean | Prisma.Loan$renewalsArgs<ExtArgs>
   notifications?: boolean | Prisma.Loan$notificationsArgs<ExtArgs>
   waitlistEvents?: boolean | Prisma.Loan$waitlistEventsArgs<ExtArgs>
   _count?: boolean | Prisma.LoanCountOutputTypeDefaultArgs<ExtArgs>
@@ -2123,6 +2290,7 @@ export type LoanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   librarian?: boolean | Prisma.LibrarianDefaultArgs<ExtArgs>
   returnedByLibrarian?: boolean | Prisma.Loan$returnedByLibrarianArgs<ExtArgs>
   dueDateChanges?: boolean | Prisma.Loan$dueDateChangesArgs<ExtArgs>
+  renewals?: boolean | Prisma.Loan$renewalsArgs<ExtArgs>
   notifications?: boolean | Prisma.Loan$notificationsArgs<ExtArgs>
   waitlistEvents?: boolean | Prisma.Loan$waitlistEventsArgs<ExtArgs>
   _count?: boolean | Prisma.LoanCountOutputTypeDefaultArgs<ExtArgs>
@@ -2151,6 +2319,7 @@ export type $LoanPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     librarian: Prisma.$LibrarianPayload<ExtArgs>
     returnedByLibrarian: Prisma.$LibrarianPayload<ExtArgs> | null
     dueDateChanges: Prisma.$LoanDueDateChangePayload<ExtArgs>[]
+    renewals: Prisma.$LoanRenewalPayload<ExtArgs>[]
     notifications: Prisma.$LoanNotificationPayload<ExtArgs>[]
     waitlistEvents: Prisma.$BookWaitlistEventPayload<ExtArgs>[]
   }
@@ -2571,6 +2740,7 @@ export interface Prisma__LoanClient<T, Null = never, ExtArgs extends runtime.Typ
   librarian<T extends Prisma.LibrarianDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LibrarianDefaultArgs<ExtArgs>>): Prisma.Prisma__LibrarianClient<runtime.Types.Result.GetResult<Prisma.$LibrarianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   returnedByLibrarian<T extends Prisma.Loan$returnedByLibrarianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$returnedByLibrarianArgs<ExtArgs>>): Prisma.Prisma__LibrarianClient<runtime.Types.Result.GetResult<Prisma.$LibrarianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dueDateChanges<T extends Prisma.Loan$dueDateChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$dueDateChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanDueDateChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  renewals<T extends Prisma.Loan$renewalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$renewalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanRenewalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.Loan$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LoanNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   waitlistEvents<T extends Prisma.Loan$waitlistEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Loan$waitlistEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookWaitlistEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -3095,6 +3265,30 @@ export type Loan$dueDateChangesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.LoanDueDateChangeScalarFieldEnum | Prisma.LoanDueDateChangeScalarFieldEnum[]
+}
+
+/**
+ * Loan.renewals
+ */
+export type Loan$renewalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LoanRenewal
+   */
+  select?: Prisma.LoanRenewalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LoanRenewal
+   */
+  omit?: Prisma.LoanRenewalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LoanRenewalInclude<ExtArgs> | null
+  where?: Prisma.LoanRenewalWhereInput
+  orderBy?: Prisma.LoanRenewalOrderByWithRelationInput | Prisma.LoanRenewalOrderByWithRelationInput[]
+  cursor?: Prisma.LoanRenewalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LoanRenewalScalarFieldEnum | Prisma.LoanRenewalScalarFieldEnum[]
 }
 
 /**
