@@ -138,6 +138,13 @@ export const router = createHashRouter([
           return { Component: EditLoanDueDate }
         },
       },
+      {
+        path: '/loans/receive-copy',
+        lazy: async () => {
+          const { default: ReceiveCopy } = await import('../pages/ReceiveCopy')
+          return { Component: ReceiveCopy }
+        },
+      },
       { path: '/home', element: <Navigate replace to="/users/register" /> },
       { path: '/authors', element: <Navigate replace to="/authors/register" /> },
       { path: '/genres', element: <Navigate replace to="/genres/register" /> },
