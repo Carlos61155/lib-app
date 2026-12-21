@@ -45,6 +45,10 @@ electron.contextBridge.exposeInMainWorld("authAPI", {
   blockReader: (input) => electron.ipcRenderer.invoke("user:block-reader", input),
   unlockReader: (input) => electron.ipcRenderer.invoke("user:unlock", input),
   searchOngoingLoans: (filters) => electron.ipcRenderer.invoke("loan:search-ongoing", filters),
+  searchOverdueLoans: (filters) => electron.ipcRenderer.invoke("loan:search-overdue", filters ?? {}),
   updateLoanDueDate: (input) => electron.ipcRenderer.invoke("loan:update-due-date", input),
-  listUndeliveredLoanNotifications: () => electron.ipcRenderer.invoke("loan-notifications:list-undelivered")
+  listUndeliveredLoanNotifications: () => electron.ipcRenderer.invoke("loan-notifications:list-undelivered"),
+  searchHighDemandBooks: (filters) => electron.ipcRenderer.invoke("book-demand:search", filters),
+  getBookDemandRule: () => electron.ipcRenderer.invoke("book-demand:get-rule"),
+  updateBookDemandRule: (input) => electron.ipcRenderer.invoke("book-demand:update-rule", input)
 });
