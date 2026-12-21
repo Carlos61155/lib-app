@@ -247,6 +247,14 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   searchOngoingLoans: (filters: SearchOngoingLoansFilters) =>
     ipcRenderer.invoke("loan:search-ongoing", filters),
+  searchOverdueLoans: (filters?: {
+    readerType?: "STUDENT" | "PROFESSOR";
+    minOverdueDays?: number;
+    readerStatus?: "ACTIVE" | "BLOCKED";
+    text?: string;
+    sortBy?: "OVERDUE_DAYS" | "TITLE" | "READER" | "PENALTY_DAYS";
+    sortDirection?: "asc" | "desc";
+  }) => ipcRenderer.invoke("loan:search-overdue", filters ?? {}),
 
   updateLoanDueDate: (input: UpdateLoanDueDateInput) =>
     ipcRenderer.invoke("loan:update-due-date", input),

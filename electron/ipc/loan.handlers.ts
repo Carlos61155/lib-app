@@ -37,6 +37,11 @@ export function registerLoanHandlers(
     return loanService.searchOngoingLoans(filters);
   });
 
+  ipcMain.handle("loan:search-overdue", async (event, filters: unknown) => {
+    await requireActiveLibrarian(event);
+    return loanService.searchOverdueLoans(filters);
+  });
+
   ipcMain.handle("loan:update-due-date", async (event, input: unknown) => {
     const librarianId = await requireActiveLibrarian(event);
     return loanService.updateDueDate(input, librarianId);

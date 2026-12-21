@@ -7,6 +7,7 @@ import {
 } from "./loan.schemas";
 import { WaitlistService } from "../waitlist/waitlist.service";
 import {
+  SearchOverdueLoansSchema,
   SearchOngoingLoansSchema,
   UpdateLoanDueDateSchema,
 } from "../loan/due-date.schemas";
@@ -724,6 +725,142 @@ export class LoanService {
         },
       },
     });
+  }
+
+  async searchOverdueLoans(input: unknown) {
+    const parsed = SearchOverdueLoansSchema.safeParse(input ?? {});
+    if (!parsed.success) throw new Error("LOAN_OVERDUE_SEARCH_INPUT_INVALID");
+
+    const filters = parsed.data;
+    const today = startOfToday();
+    const loans = await prisma.loan.findMany({
+      where: { status: "IN_PROGRESS", dueDate: { lt: today } },
+      select: {
+        id: true,
+        loanDate: true,
+        dueDate: true,
+        blockingDaysPerOverdueDayAtLoan: true,
+        studentId: true,
+        professorId: true,
+        student: {
+          select: {
+            id: true,
+            isActive: true,
+            registrationNumber: true,
+            person: { select: { name: true } },
+            readerBlocks: {
+              where: { unblockedAt: null },
+              select: { id: true },
+              take: 1,
+            },
+          },
+        },
+        professor: {
+          select: {
+            id: true,
+            isActive: true,
+            registrationNumber: true,
+            person: { select: { name: true } },
+            readerBlocks: {
+              where: { unblockedAt: null },
+              select: { id: true },
+              take: 1,
+            },
+          },
+        },
+        copy: {
+          select: { inventoryCode: true, book: { select: { title: true } } },
+        },
+        notifications: {
+          where: { type: "OVERDUE" },
+          orderBy: [{ createdAt: "desc" }],
+          select: {
+            dueDate: true,
+            status: true,
+            sentAt: true,
+            lastAttemptAt: true,
+          },
+        },
+      },
+    });
+
+    const dayMs = 86_400_000;
+    const current = loans
+      .map((loan) => {
+        const reader = loan.student ?? loan.professor;
+        if (!reader) return null;
+        const type = loan.studentId
+          ? ("STUDENT" as const)
+          : ("PROFESSOR" as const);
+        const overdueDays = Math.floor(
+          (localDay(today).getTime() - localDay(loan.dueDate).getTime()) /
+            dayMs,
+        );
+        const status =
+          reader.isActive && reader.readerBlocks.length === 0
+            ? ("ACTIVE" as const)
+            : ("BLOCKED" as const);
+        const text = filters.text?.toLocaleLowerCase();
+        if (filters.readerType && type !== filters.readerType) return null;
+        if (filters.readerStatus && status !== filters.readerStatus)
+          return null;
+        if (filters.minOverdueDays && overdueDays < filters.minOverdueDays)
+          return null;
+        if (
+          text &&
+          ![
+            reader.person.name,
+            loan.copy.book.title,
+            loan.copy.inventoryCode,
+          ].some((value) => value.toLocaleLowerCase().includes(text))
+        )
+          return null;
+        const notice = loan.notifications.find(
+          (item) => item.dueDate.getTime() === loan.dueDate.getTime(),
+        );
+        return {
+          id: loan.id,
+          inventoryCode: loan.copy.inventoryCode,
+          bookTitle: loan.copy.book.title,
+          reader: { id: reader.id, name: reader.person.name, type, status },
+          loanDate: loan.loanDate,
+          dueDate: loan.dueDate,
+          overdueDays,
+          estimatedPenaltyDays:
+            overdueDays * loan.blockingDaysPerOverdueDayAtLoan,
+          notification: notice
+            ? {
+                status: notice.status,
+                lastNotifiedAt: notice.sentAt ?? notice.lastAttemptAt,
+              }
+            : null,
+        };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+
+    const sortBy = filters.sortBy ?? "OVERDUE_DAYS";
+    const direction =
+      filters.sortDirection ?? (sortBy === "OVERDUE_DAYS" ? "desc" : "asc");
+    const multiplier = direction === "asc" ? 1 : -1;
+    current.sort((a, b) => {
+      if (sortBy === "OVERDUE_DAYS")
+        return (
+          b.overdueDays - a.overdueDays ||
+          a.reader.name.localeCompare(b.reader.name, "pt-BR")
+        );
+      const comparison =
+        sortBy === "TITLE"
+          ? a.bookTitle.localeCompare(b.bookTitle, "pt-BR")
+          : sortBy === "READER"
+            ? a.reader.name.localeCompare(b.reader.name, "pt-BR")
+            : a.estimatedPenaltyDays - b.estimatedPenaltyDays;
+      return (
+        comparison * multiplier ||
+        b.overdueDays - a.overdueDays ||
+        a.reader.name.localeCompare(b.reader.name, "pt-BR")
+      );
+    });
+    return current;
   }
 
   async updateDueDate(input: unknown, librarianId: string) {
