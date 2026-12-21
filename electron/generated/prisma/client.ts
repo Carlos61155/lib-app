@@ -176,3 +176,8 @@ export type LoanRule = Prisma.LoanRuleModel
  * 
  */
 export type LoanRuleChangeLog = Prisma.LoanRuleChangeLogModel
+/**
+ * Model BookDemandRule
+ * 
+ */
+export type BookDemandRule = Prisma.BookDemandRuleModel

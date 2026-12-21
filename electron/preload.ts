@@ -253,4 +253,10 @@ contextBridge.exposeInMainWorld("authAPI", {
 
   listUndeliveredLoanNotifications: () =>
     ipcRenderer.invoke("loan-notifications:list-undelivered"),
+
+  searchHighDemandBooks: (filters?: { startDate: string; endDate: string }) =>
+    ipcRenderer.invoke("book-demand:search", filters),
+  getBookDemandRule: () => ipcRenderer.invoke("book-demand:get-rule"),
+  updateBookDemandRule: (input: { maxCopies: number; minPressure: number }) =>
+    ipcRenderer.invoke("book-demand:update-rule", input),
 });

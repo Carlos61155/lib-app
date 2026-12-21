@@ -423,7 +423,8 @@ export const ModelName = {
   LoanRenewal: 'LoanRenewal',
   ReaderBlock: 'ReaderBlock',
   LoanRule: 'LoanRule',
-  LoanRuleChangeLog: 'LoanRuleChangeLog'
+  LoanRuleChangeLog: 'LoanRuleChangeLog',
+  BookDemandRule: 'BookDemandRule'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -439,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "bookWaitlistNotificationAttempt" | "bookWaitlistEntry" | "bookWaitlistEvent" | "loanNotification" | "loanDueDateChange" | "loanRenewal" | "readerBlock" | "loanRule" | "loanRuleChangeLog"
+    modelProps: "person" | "librarian" | "student" | "professor" | "accessLog" | "registrationLog" | "author" | "registrationAuthorLog" | "genre" | "registrationGenreLog" | "book" | "registrationBookLog" | "copy" | "copyRegistrationLog" | "copyCodeSequence" | "bookAuthor" | "bookGenre" | "loan" | "bookWaitlistNotificationAttempt" | "bookWaitlistEntry" | "bookWaitlistEvent" | "loanNotification" | "loanDueDateChange" | "loanRenewal" | "readerBlock" | "loanRule" | "loanRuleChangeLog" | "bookDemandRule"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2441,6 +2442,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BookDemandRule: {
+      payload: Prisma.$BookDemandRulePayload<ExtArgs>
+      fields: Prisma.BookDemandRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BookDemandRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BookDemandRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>
+        }
+        findFirst: {
+          args: Prisma.BookDemandRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BookDemandRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>
+        }
+        findMany: {
+          args: Prisma.BookDemandRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>[]
+        }
+        create: {
+          args: Prisma.BookDemandRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>
+        }
+        createMany: {
+          args: Prisma.BookDemandRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BookDemandRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>[]
+        }
+        delete: {
+          args: Prisma.BookDemandRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>
+        }
+        update: {
+          args: Prisma.BookDemandRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.BookDemandRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BookDemandRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BookDemandRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.BookDemandRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BookDemandRulePayload>
+        }
+        aggregate: {
+          args: Prisma.BookDemandRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBookDemandRule>
+        }
+        groupBy: {
+          args: Prisma.BookDemandRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookDemandRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BookDemandRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BookDemandRuleCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2839,6 +2914,16 @@ export const LoanRuleChangeLogScalarFieldEnum = {
 export type LoanRuleChangeLogScalarFieldEnum = (typeof LoanRuleChangeLogScalarFieldEnum)[keyof typeof LoanRuleChangeLogScalarFieldEnum]
 
 
+export const BookDemandRuleScalarFieldEnum = {
+  id: 'id',
+  maxCopies: 'maxCopies',
+  minPressure: 'minPressure',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookDemandRuleScalarFieldEnum = (typeof BookDemandRuleScalarFieldEnum)[keyof typeof BookDemandRuleScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3122,6 +3207,7 @@ export type GlobalOmitConfig = {
   readerBlock?: Prisma.ReaderBlockOmit
   loanRule?: Prisma.LoanRuleOmit
   loanRuleChangeLog?: Prisma.LoanRuleChangeLogOmit
+  bookDemandRule?: Prisma.BookDemandRuleOmit
 }
 
 /* Types for Logging */
