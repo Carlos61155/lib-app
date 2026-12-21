@@ -23,6 +23,19 @@ export const SearchOngoingLoansSchema = z
   })
   .strict();
 
+export const SearchOverdueLoansSchema = z
+  .object({
+    readerType: z.enum(["STUDENT", "PROFESSOR"]).optional(),
+    minOverdueDays: z.number().int().min(1).max(36500).optional(),
+    readerStatus: z.enum(["ACTIVE", "BLOCKED"]).optional(),
+    text: z.string().trim().min(2).max(120).optional(),
+    sortBy: z
+      .enum(["OVERDUE_DAYS", "TITLE", "READER", "PENALTY_DAYS"])
+      .optional(),
+    sortDirection: z.enum(["asc", "desc"]).optional(),
+  })
+  .strict();
+
 export const UpdateLoanDueDateSchema = z
   .object({
     loanId: z.string().uuid("LOAN_ID_INVALID"),

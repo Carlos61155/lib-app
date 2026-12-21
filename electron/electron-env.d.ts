@@ -278,7 +278,9 @@ interface Window {
         ReturnType<import("./loan/loan.service").LoanService["createLoan"]>
       >
     >;
-    renewLoan: (input: { inventoryCode: string }) => Promise<
+    renewLoan: (input: {
+      inventoryCode: string;
+    }) => Promise<
       Awaited<
         ReturnType<import("./loan/loan.service").LoanService["renewCopy"]>
       >
@@ -495,6 +497,21 @@ interface Window {
       Awaited<
         ReturnType<
           import("./loan/loan.service").LoanService["searchOngoingLoans"]
+        >
+      >
+    >;
+
+    searchOverdueLoans: (filters?: {
+      readerType?: "STUDENT" | "PROFESSOR";
+      minOverdueDays?: number;
+      readerStatus?: "ACTIVE" | "BLOCKED";
+      text?: string;
+      sortBy?: "OVERDUE_DAYS" | "TITLE" | "READER" | "PENALTY_DAYS";
+      sortDirection?: "asc" | "desc";
+    }) => Promise<
+      Awaited<
+        ReturnType<
+          import("./loan/loan.service").LoanService["searchOverdueLoans"]
         >
       >
     >;
