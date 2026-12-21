@@ -77,7 +77,8 @@ export const ModelName = {
   LoanRenewal: 'LoanRenewal',
   ReaderBlock: 'ReaderBlock',
   LoanRule: 'LoanRule',
-  LoanRuleChangeLog: 'LoanRuleChangeLog'
+  LoanRuleChangeLog: 'LoanRuleChangeLog',
+  BookDemandRule: 'BookDemandRule'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -453,6 +454,16 @@ export const LoanRuleChangeLogScalarFieldEnum = {
 } as const
 
 export type LoanRuleChangeLogScalarFieldEnum = (typeof LoanRuleChangeLogScalarFieldEnum)[keyof typeof LoanRuleChangeLogScalarFieldEnum]
+
+
+export const BookDemandRuleScalarFieldEnum = {
+  id: 'id',
+  maxCopies: 'maxCopies',
+  minPressure: 'minPressure',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookDemandRuleScalarFieldEnum = (typeof BookDemandRuleScalarFieldEnum)[keyof typeof BookDemandRuleScalarFieldEnum]
 
 
 export const SortOrder = {

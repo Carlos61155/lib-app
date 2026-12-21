@@ -559,3 +559,12 @@ model LoanRuleChangeLog {
   @@index([librarianId, createdAt])
   @@map("loan_rule_change_logs")
 }
+
+model BookDemandRule {
+  id          Int      @id @default(1)
+  maxCopies   Int      @map("max_copies")
+  minPressure Float    @map("min_pressure")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("book_demand_rules")
+}
