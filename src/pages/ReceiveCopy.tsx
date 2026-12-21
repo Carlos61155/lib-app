@@ -24,9 +24,9 @@ type ReturnResult = {
   penaltyDays: number
   copyStatus: 'AVAILABLE' | 'RESERVED'
 }
-type UndeliveredWaitlist = Awaited<ReturnType<typeof window.authAPI.listUndeliveredWaitlistNotifications>>[number]
+type WaitlistEntry = Awaited<ReturnType<typeof window.authAPI.listBookWaitlist>>[number]
 type ReturnSelection = { loan: Loan; copy: CopyDetails }
-type CompletedReturn = { selection: ReturnSelection; result: ReturnResult; failedNotification: UndeliveredWaitlist | null; notificationLookupFailed: boolean }
+type CompletedReturn = { selection: ReturnSelection; result: ReturnResult; reservation: WaitlistEntry | null; reservationLookupFailed: boolean }
 type SessionReturn = { id: string; time: string; inventoryCode: string; title: string; reader: string; status: string }
 type Condition = 'NEW' | 'GOOD' | 'FAIR' | 'POOR'
 
@@ -87,6 +87,10 @@ function readerType(loan: Loan) {
 
 function readerRegistration(loan: Loan) {
   return loan.student?.registrationNumber ?? loan.professor?.registrationNumber ?? '—'
+}
+
+function waitlistReaderName(entry: WaitlistEntry) {
+  return entry.student?.person.name ?? entry.professor?.person.name ?? 'Próximo leitor'
 }
 
 function returnErrorMessage(error: unknown) {
@@ -167,17 +171,21 @@ export default function ReceiveCopy() {
         inventoryCode: selection.copy.inventoryCode,
         ...(condition ? { conservationCondition: condition as Condition } : {}),
       })
-      let failedNotification: UndeliveredWaitlist | null = null
-      let notificationLookupFailed = false
+      let reservation: WaitlistEntry | null = null
+      let reservationLookupFailed = false
       if (result.copyStatus === 'RESERVED') {
         try {
-          const undelivered = await window.authAPI.listUndeliveredWaitlistNotifications()
-          failedNotification = undelivered.find((entry) => entry.reservedCopyId === selection.copy.id) ?? null
+          const books = await window.authAPI.searchWaitlistBooks(selection.copy.book.isbn)
+          const book = books.find((entry) => entry.isbn === selection.copy.book.isbn)
+          if (!book) throw new Error('WAITLIST_BOOK_DETAILS_NOT_FOUND')
+          const entries = await window.authAPI.listBookWaitlist(book.id)
+          reservation = entries.find((entry) => entry.status === 'RESERVED' && entry.reservedCopyId === selection.copy.id) ?? null
+          if (!reservation) reservationLookupFailed = true
         } catch {
-          notificationLookupFailed = true
+          reservationLookupFailed = true
         }
       }
-      const completedReturn = { selection, result, failedNotification, notificationLookupFailed }
+      const completedReturn = { selection, result, reservation, reservationLookupFailed }
       setCompleted(completedReturn)
       const reader = `${readerName(selection.loan)} · ${readerType(selection.loan)}`
       setSessionReturns((current) => [{
@@ -292,9 +300,11 @@ export default function ReceiveCopy() {
       <div className="mb-4 flex items-center gap-3 rounded-[8px] border border-[#a8e0bd] bg-[#f0faf4] px-4 py-3 text-[#176b3b]"><CheckCircle2 aria-hidden="true" className="size-5 shrink-0" /><div><h2 className="text-[13px] font-bold">Devolução registrada{completed.result.overdueDays > 0 ? ' com atraso' : ''}</h2><p className="text-[11px]">{completed.result.copyStatus === 'RESERVED' ? 'O exemplar não ficou disponível: foi reservado para a lista de espera.' : `O exemplar ${completed.selection.copy.inventoryCode} voltou a ficar disponível.`}</p></div></div>
       <dl className="grid gap-4 sm:grid-cols-3"><Detail label="Exemplar" value={`${completed.selection.copy.inventoryCode} · ${completed.selection.copy.book.title}`} /><Detail label="Leitor" value={`${readerName(completed.selection.loan)} · ${readerType(completed.selection.loan)}`} /><Detail label="Data da devolução" value={formatDateTime(completed.result.returnedAt)} /><Detail label="Situação do exemplar" value={completed.result.copyStatus === 'RESERVED' ? 'Reservado' : 'Disponível'} /><Detail label="Situação do empréstimo" value="Devolvido" />{completed.result.overdueDays > 0 && <Detail label="Atraso e bloqueio" value={`${completed.result.overdueDays} ${completed.result.overdueDays === 1 ? 'dia' : 'dias'} de atraso · ${completed.result.penaltyDays} ${completed.result.penaltyDays === 1 ? 'dia' : 'dias'} de bloqueio`} />}</dl>
       {completed.result.overdueDays > 0 && <p className="mt-3 rounded-[8px] border border-[#ffd28a] bg-[#fff8eb] px-3 py-2 text-[10px] leading-4 text-[#895313]">A devolução regulariza o atraso, mas não desbloqueia o leitor. Faça o desbloqueio em Usuários &gt; Desbloquear usuários.</p>}
-      {completed.result.copyStatus === 'RESERVED' && completed.failedNotification && <div className="mt-3 rounded-[8px] border border-[#ffd28a] bg-[#fff8eb] px-3 py-2 text-[10px] leading-4 text-[#895313]"><p className="font-bold">Não foi possível avisar o próximo da fila</p><p>A devolução está registrada. A notificação não entregue fica visível em Lista de espera.</p></div>}
-      {completed.result.copyStatus === 'RESERVED' && !completed.failedNotification && <p className="mt-3 rounded-[8px] border border-[#d9c5ff] bg-[#f7f1ff] px-3 py-2 text-[10px] leading-4 text-[#6038a8]">Exemplar reservado para a fila de espera. <span className="font-semibold">TODO(backend):</span> o retorno atual não informa o leitor promovido nem o resultado da notificação desta reserva.</p>}
-      {completed.notificationLookupFailed && <p role="status" className="mt-3 text-[10px] text-[#718096]">A devolução foi registrada. Não foi possível consultar o estado da notificação da fila.</p>}
+      {completed.result.copyStatus === 'RESERVED' && completed.reservation && <div className={`mt-3 rounded-[8px] border px-3 py-2 text-[10px] leading-4 ${completed.reservation.notificationStatus === 'UNDELIVERED' ? 'border-[#ffd28a] bg-[#fff8eb] text-[#895313]' : 'border-[#d9c5ff] bg-[#f7f1ff] text-[#6038a8]'}`}>
+        <p className="font-bold">{completed.reservation.notificationStatus === 'UNDELIVERED' ? 'Não foi possível avisar o próximo da fila' : `Exemplar ${completed.selection.copy.inventoryCode} reservado para ${waitlistReaderName(completed.reservation)}`}</p>
+        <p>{completed.reservation.notificationStatus === 'UNDELIVERED' ? 'A devolução está registrada. A notificação não entregue fica visível em Lista de espera.' : `${completed.reservation.position}º da fila${completed.reservation.pickupDeadline ? ` · prazo de retirada ${formatDateTime(completed.reservation.pickupDeadline)}` : ''} · ${completed.reservation.notificationStatus === 'SENT' ? 'aviso enviado por e-mail' : 'aviso pendente'}.`}</p>
+      </div>}
+      {completed.result.copyStatus === 'RESERVED' && completed.reservationLookupFailed && <p role="status" className="mt-3 text-[10px] text-[#718096]">A devolução foi registrada e o exemplar ficou reservado. Não foi possível carregar os detalhes da reserva.</p>}
       <div className="mt-4 flex justify-end border-t border-[#e6e9ef] pt-3"><Link to={`/copies/search/${completed.selection.copy.id}`} className={pageSecondaryButtonClass}>Ver exemplar</Link><button type="button" onClick={receiveAnother} className={`ml-2 ${pagePrimaryButtonClass}`}>Receber outro exemplar</button></div>
     </section>}
 
