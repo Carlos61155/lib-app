@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertCircle, BookOpen, Check, CheckCircle2, LoaderCircle, Search } from 'lucide-react'
 import { DashboardLayout } from '@/components/DashboardLayout'
@@ -118,6 +118,17 @@ export default function ReceiveCopy() {
   const [returnError, setReturnError] = useState('')
   const [completed, setCompleted] = useState<CompletedReturn | null>(null)
   const [sessionReturns, setSessionReturns] = useState<SessionReturn[]>([])
+  const [librarianName, setLibrarianName] = useState('Carregando...')
+
+  useEffect(() => {
+    let cancelled = false
+    void window.authAPI.getSession().then((session) => {
+      if (!cancelled) setLibrarianName(session?.user.name ?? 'Não disponível')
+    }).catch(() => {
+      if (!cancelled) setLibrarianName('Não disponível')
+    })
+    return () => { cancelled = true }
+  }, [])
 
   async function submitCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -298,7 +309,8 @@ export default function ReceiveCopy() {
 
     {completed && <section aria-live="polite" className={pageCardClass}>
       <div className="mb-4 flex items-center gap-3 rounded-[8px] border border-[#a8e0bd] bg-[#f0faf4] px-4 py-3 text-[#176b3b]"><CheckCircle2 aria-hidden="true" className="size-5 shrink-0" /><div><h2 className="text-[13px] font-bold">Devolução registrada{completed.result.overdueDays > 0 ? ' com atraso' : ''}</h2><p className="text-[11px]">{completed.result.copyStatus === 'RESERVED' ? 'O exemplar não ficou disponível: foi reservado para a lista de espera.' : `O exemplar ${completed.selection.copy.inventoryCode} voltou a ficar disponível.`}</p></div></div>
-      <dl className="grid gap-4 sm:grid-cols-3"><Detail label="Exemplar" value={`${completed.selection.copy.inventoryCode} · ${completed.selection.copy.book.title}`} /><Detail label="Leitor" value={`${readerName(completed.selection.loan)} · ${readerType(completed.selection.loan)}`} /><Detail label="Data da devolução" value={formatDateTime(completed.result.returnedAt)} /><Detail label="Situação do exemplar" value={completed.result.copyStatus === 'RESERVED' ? 'Reservado' : 'Disponível'} /><Detail label="Situação do empréstimo" value="Devolvido" />{completed.result.overdueDays > 0 && <Detail label="Atraso e bloqueio" value={`${completed.result.overdueDays} ${completed.result.overdueDays === 1 ? 'dia' : 'dias'} de atraso · ${completed.result.penaltyDays} ${completed.result.penaltyDays === 1 ? 'dia' : 'dias'} de bloqueio`} />}</dl>
+      <dl className="grid gap-4 sm:grid-cols-3"><Detail label="Exemplar" value={`${completed.selection.copy.inventoryCode} · ${completed.selection.copy.book.title}`} /><Detail label="Leitor" value={`${readerName(completed.selection.loan)} · ${readerType(completed.selection.loan)}`} /><Detail label="Data da devolução" value={formatDateTime(completed.result.returnedAt)} /><Detail label="Situação do exemplar" value={completed.result.copyStatus === 'RESERVED' ? 'Reservado' : 'Disponível'} /><Detail label="Situação do empréstimo" value="Devolvido" /><Detail label="Registrado por" value={librarianName} />{completed.result.overdueDays > 0 && <Detail label="Atraso e bloqueio" value={`${completed.result.overdueDays} ${completed.result.overdueDays === 1 ? 'dia' : 'dias'} de atraso · ${completed.result.penaltyDays} ${completed.result.penaltyDays === 1 ? 'dia' : 'dias'} de bloqueio`} />}</dl>
+      <p className="mt-3 text-[10px] text-[#718096]">Os avisos pendentes deste empréstimo foram cancelados.</p>
       {completed.result.overdueDays > 0 && <p className="mt-3 rounded-[8px] border border-[#ffd28a] bg-[#fff8eb] px-3 py-2 text-[10px] leading-4 text-[#895313]">A devolução regulariza o atraso, mas não desbloqueia o leitor. Faça o desbloqueio em Usuários &gt; Desbloquear usuários.</p>}
       {completed.result.copyStatus === 'RESERVED' && completed.reservation && <div className={`mt-3 rounded-[8px] border px-3 py-2 text-[10px] leading-4 ${completed.reservation.notificationStatus === 'UNDELIVERED' ? 'border-[#ffd28a] bg-[#fff8eb] text-[#895313]' : 'border-[#d9c5ff] bg-[#f7f1ff] text-[#6038a8]'}`}>
         <p className="font-bold">{completed.reservation.notificationStatus === 'UNDELIVERED' ? 'Não foi possível avisar o próximo da fila' : `Exemplar ${completed.selection.copy.inventoryCode} reservado para ${waitlistReaderName(completed.reservation)}`}</p>
