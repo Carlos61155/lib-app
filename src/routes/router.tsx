@@ -159,6 +159,13 @@ export const router = createHashRouter([
           return { Component: HighDemandBooks }
         },
       },
+      {
+        path: '/loans/overdue-copies',
+        lazy: async () => {
+          const { default: OverdueCopies } = await import('../pages/OverdueCopies')
+          return { Component: OverdueCopies }
+        },
+      },
       { path: '/home', element: <Navigate replace to="/users/register" /> },
       { path: '/authors', element: <Navigate replace to="/authors/register" /> },
       { path: '/genres', element: <Navigate replace to="/genres/register" /> },
