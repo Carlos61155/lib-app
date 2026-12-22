@@ -152,6 +152,13 @@ export const router = createHashRouter([
           return { Component: RenewCopy }
         },
       },
+      {
+        path: '/books/high-demand',
+        lazy: async () => {
+          const { default: HighDemandBooks } = await import('../pages/HighDemandBooks')
+          return { Component: HighDemandBooks }
+        },
+      },
       { path: '/home', element: <Navigate replace to="/users/register" /> },
       { path: '/authors', element: <Navigate replace to="/authors/register" /> },
       { path: '/genres', element: <Navigate replace to="/genres/register" /> },

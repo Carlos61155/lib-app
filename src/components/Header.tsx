@@ -11,6 +11,7 @@ const pageLabels: Record<string, string[]> = {
   '/genres/register': ['Gêneros', 'Cadastrar gênero'],
   '/books/register': ['Livros', 'Cadastrar livro'],
   '/books/search': ['Livros', 'Buscar Livro'],
+  '/books/high-demand': ['Livros', 'Livros com alta demanda'],
   '/copies/register': ['Exemplares', 'Cadastrar exemplar'],
   '/copies/search': ['Exemplares', 'Buscar exemplar'],
   '/loans/edit-due-date': ['Empréstimos', 'Editar data de devolução'],

@@ -28,6 +28,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Livros', icon: BookOpen, children: [
     { label: 'Buscar Livro', to: '/books/search' },
     { label: 'Cadastrar livro', to: '/books/register' },
+    { label: 'Livros com alta demanda', to: '/books/high-demand' },
   ] },
   {
     label: 'Exemplares',
