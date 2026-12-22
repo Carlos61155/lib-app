@@ -16857,9 +16857,13 @@ class CopyService {
   }
 }
 const sessions = /* @__PURE__ */ new Map();
+let demoUserId = null;
 const SESSION_IDLE_TIMEOUT_MS = 15 * 60 * 1e3;
 function getSession(senderId) {
-  return sessions.get(senderId);
+  return sessions.get(senderId) ?? (demoUserId ? { userId: demoUserId, lastActivityAt: Date.now() } : void 0);
+}
+function enableDemoSessions(userId) {
+  demoUserId = userId;
 }
 function setSession(senderId, userId) {
   sessions.set(senderId, { userId, lastActivityAt: Date.now() });
@@ -16871,12 +16875,12 @@ async function requireActiveLibrarian(event) {
   if (event.senderFrame !== event.sender.mainFrame) {
     throw new Error("UNAUTHORIZED");
   }
-  const session = sessions.get(event.sender.id);
+  const session = getSession(event.sender.id);
   if (!session) {
     throw new Error("NOT_AUTHENTICATED");
   }
   if (Date.now() - session.lastActivityAt >= SESSION_IDLE_TIMEOUT_MS) {
-    sessions.delete(event.sender.id);
+    deleteSession(event.sender.id);
     throw new Error("SESSION_EXPIRED");
   }
   const librarian = await prisma.librarian.findUnique({
@@ -19716,7 +19720,7 @@ if (!app.isPackaged) {
   app.commandLine.appendSwitch("remote-debugging-port", "9222");
 }
 let win;
-function createWindow() {
+function createWindow(demoMode = false) {
   win = new BrowserWindow({
     title: "Libapp",
     autoHideMenuBar: true,
@@ -19734,9 +19738,14 @@ function createWindow() {
     win = null;
   });
   if (VITE_DEV_SERVER_URL) {
-    win.loadURL(VITE_DEV_SERVER_URL);
+    win.loadURL(
+      demoMode ? `${VITE_DEV_SERVER_URL}#/users/register` : VITE_DEV_SERVER_URL
+    );
   } else {
-    win.loadFile(path__default.join(RENDERER_DIST, "index.html"));
+    win.loadFile(
+      path__default.join(RENDERER_DIST, "index.html"),
+      demoMode ? { hash: "/users/register" } : void 0
+    );
   }
 }
 app.on("window-all-closed", () => {
@@ -19765,20 +19774,27 @@ app.whenReady().then(async () => {
   Menu.setApplicationMenu(null);
   const provisioningEnvPath = app.isPackaged ? path__default.join(app.getPath("userData"), ".env") : path__default.join(app.getAppPath(), ".env");
   loadDotEnv({ path: provisioningEnvPath });
+  const demoMode = process.env.LIBAPP_DEMO_MODE === "true";
+  if (demoMode && app.isPackaged) {
+    throw new Error("DEMO_MODE_IS_DEVELOPMENT_ONLY");
+  }
   const configuredDatabaseUrl = process.env.DATABASE_URL;
   const packagedDatabasePath = path__default.join(
     app.getPath("userData"),
     "lib-app.db"
   );
-  const databaseUrl = app.isPackaged ? toSqliteFileUrl(packagedDatabasePath) : configuredDatabaseUrl ? resolveDevelopmentDatabaseUrl(configuredDatabaseUrl) : configuredDatabaseUrl;
+  const demoDatabasePath = path__default.join(app.getAppPath(), "prisma", "demo.db");
+  const databaseUrl = demoMode ? toSqliteFileUrl(demoDatabasePath) : app.isPackaged ? toSqliteFileUrl(packagedDatabasePath) : configuredDatabaseUrl ? resolveDevelopmentDatabaseUrl(configuredDatabaseUrl) : configuredDatabaseUrl;
   if (!databaseUrl) {
     throw new Error("DATABASE_URL is required while running in development.");
   }
   if (app.isPackaged) {
     await mkdir(path__default.dirname(packagedDatabasePath), { recursive: true });
+  } else if (demoMode) {
+    await mkdir(path__default.dirname(demoDatabasePath), { recursive: true });
   } else if (configuredDatabaseUrl == null ? void 0 : configuredDatabaseUrl.startsWith("file:")) {
-    const databasePath = configuredDatabaseUrl.slice("file:".length).split("?")[0];
-    const absoluteDatabasePath = path__default.isAbsolute(databasePath) ? databasePath : path__default.resolve(app.getAppPath(), databasePath);
+    const configuredPath = configuredDatabaseUrl.slice("file:".length).split("?")[0];
+    const absoluteDatabasePath = path__default.isAbsolute(configuredPath) ? configuredPath : path__default.resolve(app.getAppPath(), configuredPath);
     await mkdir(path__default.dirname(absoluteDatabasePath), { recursive: true });
   }
   await initializeDatabase(databaseUrl);
@@ -19798,19 +19814,28 @@ app.whenReady().then(async () => {
   setInterval(runLoanNotificationCheck, 60 * 60 * 1e3);
   void waitlistService.process();
   setInterval(() => void waitlistService.process(), 60 * 1e3);
-  const librarianCreated = await authService.provisionInitialLibrarian({
-    name: process.env.INITIAL_LIBRARIAN_NAME,
-    email: process.env.INITIAL_LIBRARIAN_EMAIL,
-    cpf: process.env.INITIAL_LIBRARIAN_CPF,
-    accessCode: process.env.INITIAL_LIBRARIAN_ACCESS_CODE,
-    password: process.env.INITIAL_LIBRARIAN_PASSWORD
-  });
-  if (librarianCreated) {
-    console.info(
-      "Created the initial librarian account from the provisioning environment."
-    );
+  if (demoMode) {
+    const demoLibrarian = await prisma.librarian.findUnique({
+      where: { accessCode: "BIBLIOTECA-DEMO" }
+    });
+    if (!demoLibrarian) throw new Error("DEMO_DATABASE_NOT_PREPARED");
+    enableDemoSessions(demoLibrarian.id);
+    console.info("Running isolated demo database with automatic local session.");
+  } else {
+    const librarianCreated = await authService.provisionInitialLibrarian({
+      name: process.env.INITIAL_LIBRARIAN_NAME,
+      email: process.env.INITIAL_LIBRARIAN_EMAIL,
+      cpf: process.env.INITIAL_LIBRARIAN_CPF,
+      accessCode: process.env.INITIAL_LIBRARIAN_ACCESS_CODE,
+      password: process.env.INITIAL_LIBRARIAN_PASSWORD
+    });
+    if (librarianCreated) {
+      console.info(
+        "Created the initial librarian account from the provisioning environment."
+      );
+    }
   }
-  createWindow();
+  createWindow(demoMode);
 }).catch((error2) => {
   console.error("Failed to initialize the SQLite database:", error2);
   const message = error2 instanceof Error ? error2.message : String(error2);

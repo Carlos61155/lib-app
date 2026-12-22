@@ -6,11 +6,18 @@ type UserSession = {
 };
 
 const sessions = new Map<number, UserSession>();
+let demoUserId: string | null = null;
 
 export const SESSION_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
 
 export function getSession(senderId: number): UserSession | undefined {
-  return sessions.get(senderId);
+  return sessions.get(senderId) ?? (demoUserId
+    ? { userId: demoUserId, lastActivityAt: Date.now() }
+    : undefined);
+}
+
+export function enableDemoSessions(userId: string): void {
+  demoUserId = userId;
 }
 
 export function setSession(senderId: number, userId: string): void {
@@ -28,13 +35,13 @@ export async function requireActiveLibrarian(
     throw new Error("UNAUTHORIZED");
   }
 
-  const session = sessions.get(event.sender.id);
+  const session = getSession(event.sender.id);
   if (!session) {
     throw new Error("NOT_AUTHENTICATED");
   }
 
   if (Date.now() - session.lastActivityAt >= SESSION_IDLE_TIMEOUT_MS) {
-    sessions.delete(event.sender.id);
+    deleteSession(event.sender.id);
     throw new Error("SESSION_EXPIRED");
   }
 

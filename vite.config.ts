@@ -6,26 +6,32 @@ import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [
-    tsconfigPaths(),
-    tailwindcss(),
-    react(),
-    electron({
-      main: {
-        entry: "electron/main.ts",
-        vite: {
-          build: {
-            rollupOptions: {
-              external: ["bcrypt", "better-sqlite3"],
+export default defineConfig(({ mode }) => {
+  if (mode === "demo") {
+    process.env.LIBAPP_DEMO_MODE = "true";
+  }
+
+  return {
+    plugins: [
+      tsconfigPaths(),
+      tailwindcss(),
+      react(),
+      electron({
+        main: {
+          entry: "electron/main.ts",
+          vite: {
+            build: {
+              rollupOptions: {
+                external: ["bcrypt", "better-sqlite3"],
+              },
             },
           },
         },
-      },
-      preload: {
-        input: path.join(__dirname, "electron/preload.ts"),
-      },
-      renderer: process.env.NODE_ENV === "test" ? undefined : {},
-    }),
-  ],
+        preload: {
+          input: path.join(__dirname, "electron/preload.ts"),
+        },
+        renderer: process.env.NODE_ENV === "test" ? undefined : {},
+      }),
+    ],
+  };
 });
