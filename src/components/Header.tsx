@@ -15,6 +15,7 @@ const pageLabels: Record<string, string[]> = {
   '/copies/search': ['Exemplares', 'Buscar exemplar'],
   '/loans/edit-due-date': ['Empréstimos', 'Editar data de devolução'],
   '/loans/receive-copy': ['Empréstimos', 'Receber exemplar'],
+  '/loans/renew-copy': ['Empréstimos', 'Renovar exemplar'],
   '/loan-rules': ['Regras de empréstimo'],
 }
 

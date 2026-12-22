@@ -145,6 +145,13 @@ export const router = createHashRouter([
           return { Component: ReceiveCopy }
         },
       },
+      {
+        path: '/loans/renew-copy',
+        lazy: async () => {
+          const { default: RenewCopy } = await import('../pages/RenewCopy')
+          return { Component: RenewCopy }
+        },
+      },
       { path: '/home', element: <Navigate replace to="/users/register" /> },
       { path: '/authors', element: <Navigate replace to="/authors/register" /> },
       { path: '/genres', element: <Navigate replace to="/genres/register" /> },
